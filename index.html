@@ -8316,6 +8316,24 @@
         if (e.key === 'ArrowLeft') stepAwardLightbox(-1);
       }
     });
-  </script>
+ <script>
+  (function cleanAuthHashFromUrl() {
+    const rawHash = window.location.hash || "";
+    const isAuthHash =
+      rawHash === "#" ||
+      rawHash.includes("access_token=") ||
+      rawHash.includes("refresh_token=") ||
+      rawHash.includes("type=signup") ||
+      rawHash.includes("type=recovery") ||
+      rawHash.includes("error=");
+
+    if (!isAuthHash) return;
+
+    setTimeout(() => {
+      const cleanUrl = window.location.pathname + window.location.search;
+      window.history.replaceState(null, document.title, cleanUrl);
+    }, 400);
+  })();
+</script>
 </body>
 </html>
