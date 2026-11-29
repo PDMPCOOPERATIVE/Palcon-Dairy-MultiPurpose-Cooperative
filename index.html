@@ -8316,24 +8316,29 @@
         if (e.key === 'ArrowLeft') stepAwardLightbox(-1);
       }
     });
- <script>
-  (function cleanAuthHashFromUrl() {
-    const rawHash = window.location.hash || "";
-    const isAuthHash =
-      rawHash === "#" ||
-      rawHash.includes("access_token=") ||
-      rawHash.includes("refresh_token=") ||
-      rawHash.includes("type=signup") ||
-      rawHash.includes("type=recovery") ||
-      rawHash.includes("error=");
+  </script>
 
-    if (!isAuthHash) return;
+  <script>
+    (function cleanAuthHashFromUrl() {
+      function stripTrailingOrAuthHash() {
+        const rawHash = window.location.hash || "";
+        const isAuthOrEmptyHash =
+          rawHash === "#" ||
+          rawHash.includes("access_token=") ||
+          rawHash.includes("refresh_token=") ||
+          rawHash.includes("type=signup") ||
+          rawHash.includes("type=recovery") ||
+          rawHash.includes("error=");
 
-    setTimeout(() => {
-      const cleanUrl = window.location.pathname + window.location.search;
-      window.history.replaceState(null, document.title, cleanUrl);
-    }, 400);
-  })();
-</script>
+        if (isAuthOrEmptyHash || window.location.href.endsWith("#")) {
+          const cleanUrl = window.location.pathname + window.location.search;
+          window.history.replaceState(null, document.title, cleanUrl);
+        }
+      }
+
+      setTimeout(stripTrailingOrAuthHash, 400);
+      window.addEventListener("hashchange", stripTrailingOrAuthHash);
+    })();
+  </script>
 </body>
 </html>
