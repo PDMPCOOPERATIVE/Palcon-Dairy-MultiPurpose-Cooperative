@@ -613,11 +613,26 @@
             <h2 class="text-xl font-extrabold text-brand-900">Coop Store Orders</h2>
             <p class="text-xs text-gray-500">Track pickup status, milk payout deductions, and completed orders.</p>
           </div>
-          <button type="button" onclick="openReportFor('orders')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-900 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0BA652]"></i>
-            <span>Generate Report</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <select id="admin-orders-status-filter" onchange="filterAdminStoreOrders()" class="px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold text-gray-700 focus:outline-none focus:border-[#0BA652]">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Picked Up">Picked Up</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button type="button" onclick="loadAdminStoreOrders()" class="px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-bold text-xs cursor-pointer">
+              Refresh
+            </button>
+            <button type="button" onclick="openReportFor('orders')" class="px-3.5 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-900 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0BA652]"></i>
+              <span>Generate Report</span>
+            </button>
+          </div>
         </div>
+
+        <div id="admin-orders-toast" class="hidden px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold"></div>
 
         <div class="overflow-x-auto custom-scrollbar">
           <table class="w-full text-left text-xs sm:text-sm">
@@ -638,6 +653,178 @@
         </div>
       </div>
 
+      <script>
+        (function () {
+          let cachedAdminOrders = [];
+
+          function getAdminSupabaseClient() {
+            if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
+            if (typeof sb !== "undefined" && sb) return sb;
+            if (window.supabaseClient) return window.supabaseClient;
+            return null;
+          }
+
+          function escHtml(val) {
+            return String(val || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;");
+          }
+
+          function formatPesoAdmin(amount) {
+            return "₱" + Number(amount || 0).toLocaleString("en-PH", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            });
+          }
+
+          function getStatusBadgeClass(status) {
+            const s = String(status || "").toLowerCase();
+            if (s === "completed") return "bg-emerald-100 text-emerald-800 border-emerald-200";
+            if (s === "picked up") return "bg-teal-100 text-teal-800 border-teal-200";
+            if (s === "paid") return "bg-blue-100 text-blue-800 border-blue-200";
+            if (s === "cancelled") return "bg-red-100 text-red-800 border-red-200";
+            return "bg-amber-100 text-amber-800 border-amber-200";
+          }
+
+          function showOrderToast(message, isError) {
+            const toast = document.getElementById("admin-orders-toast");
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = isError
+              ? "px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs font-semibold"
+              : "px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold";
+            toast.classList.remove("hidden");
+            clearTimeout(window._adminOrderToastTimer);
+            window._adminOrderToastTimer = setTimeout(() => {
+              toast.classList.add("hidden");
+            }, 5000);
+          }
+
+          window.loadAdminStoreOrders = async function () {
+            const tbody = document.getElementById("admin-orders-tbody");
+            const client = getAdminSupabaseClient();
+            if (!tbody || !client) return;
+
+            const { data, error } = await client
+              .from("store_orders")
+              .select("*")
+              .order("created_at", { ascending: false });
+
+            if (error) {
+              console.error("Failed to load store_orders:", error);
+              tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-red-500">Error loading store orders: ${escHtml(error.message)}</td></tr>`;
+              return;
+            }
+
+            cachedAdminOrders = data || [];
+            window.filterAdminStoreOrders();
+          };
+
+          window.filterAdminStoreOrders = function () {
+            const filterVal = (document.getElementById("admin-orders-status-filter")?.value || "ALL").toLowerCase();
+            const filtered = cachedAdminOrders.filter((row) => {
+              if (filterVal === "all") return true;
+              return String(row.status || "Pending").toLowerCase() === filterVal;
+            });
+            renderAdminStoreOrders(filtered);
+          };
+
+          function renderAdminStoreOrders(orders) {
+            const tbody = document.getElementById("admin-orders-tbody");
+            if (!tbody) return;
+
+            if (!orders.length) {
+              tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-400">No store orders found.</td></tr>`;
+              return;
+            }
+
+            const statuses = ["Pending", "Paid", "Picked Up", "Completed", "Cancelled"];
+
+            tbody.innerHTML = orders.map((order) => {
+              const orderRef = order.order_ref || String(order.id).slice(0, 8).toUpperCase();
+              const memberName = order.member_name || order.buyer_name || "Member";
+              const memberCode = order.member_code || order.buyer_identifier || "";
+              const memberEmail = order.member_email || "";
+              const currentStatus = order.status || "Pending";
+
+              let parsedItems = order.items || [];
+              if (typeof parsedItems === "string") {
+                try { parsedItems = JSON.parse(parsedItems); } catch (e) { parsedItems = []; }
+              }
+              const itemsSummary = Array.isArray(parsedItems) && parsedItems.length
+                ? parsedItems.map((it) => `${escHtml(it.name || "Item")} × ${Number(it.quantity || it.qty || 1)}`).join("<br>")
+                : "<span class='text-gray-400'>—</span>";
+
+              const optionsHtml = statuses.map((st) => {
+                const selected = st.toLowerCase() === String(currentStatus).toLowerCase() ? "selected" : "";
+                return `<option value="${escHtml(st)}" ${selected}>${escHtml(st)}</option>`;
+              }).join("");
+
+              return `
+                <tr class="hover:bg-gray-50/80 transition">
+                  <td class="py-3 px-3 font-extrabold text-gray-900 whitespace-nowrap">#${escHtml(orderRef)}</td>
+                  <td class="py-3 px-3">
+                    <div class="font-bold text-gray-900">${escHtml(memberName)}</div>
+                    ${memberCode ? `<div class="text-[11px] text-gray-500">${escHtml(memberCode)}</div>` : ""}
+                    ${memberEmail ? `<div class="text-[11px] text-emerald-700">${escHtml(memberEmail)}</div>` : `<div class="text-[11px] text-amber-600">No email on record</div>`}
+                  </td>
+                  <td class="py-3 px-3 text-xs text-gray-700 leading-relaxed">${itemsSummary}</td>
+                  <td class="py-3 px-3 text-xs text-gray-700">${escHtml(order.payment_method || "—")}</td>
+                  <td class="py-3 px-3 font-extrabold text-gray-900 whitespace-nowrap">${formatPesoAdmin(order.total_amount)}</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <select
+                      aria-label="Order status for ${escHtml(orderRef)}"
+                      onchange="updateAdminOrderStatus('${escHtml(order.id)}', this.value, this)"
+                      class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer focus:outline-none ${getStatusBadgeClass(currentStatus)}">
+                      ${optionsHtml}
+                    </select>
+                  </td>
+                </tr>`;
+            }).join("");
+          }
+
+          window.updateAdminOrderStatus = async function (orderId, newStatus, selectEl) {
+            const client = getAdminSupabaseClient();
+            if (!client || !orderId) return;
+
+            if (selectEl) selectEl.disabled = true;
+
+            try {
+              const { error } = await client
+                .from("store_orders")
+                .update({
+                  status: newStatus,
+                  updated_at: new Date().toISOString()
+                })
+                .eq("id", orderId);
+
+              if (error) throw error;
+
+              const target = cachedAdminOrders.find((o) => String(o.id) === String(orderId));
+              if (target) target.status = newStatus;
+
+              if (selectEl) {
+                selectEl.className = `px-2.5 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer focus:outline-none ${getStatusBadgeClass(newStatus)}`;
+              }
+
+              const refLabel = target?.order_ref || String(orderId).slice(0, 8).toUpperCase();
+              showOrderToast(`Order #${refLabel} updated to "${newStatus}". Email notification triggered.`, false);
+            } catch (err) {
+              console.error("Failed to update order status:", err);
+              showOrderToast("Failed to update order status: " + (err.message || err), true);
+            } finally {
+              if (selectEl) selectEl.disabled = false;
+            }
+          };
+
+          document.addEventListener("DOMContentLoaded", function () {
+            window.loadAdminStoreOrders();
+          });
+        })();
+      </script>
+      
       <!-- TAB 4: STORE INVENTORY -->
       <div id="apanel-products" class="admin-panel hidden bg-white rounded-3xl border border-brand-200 shadow-sm p-6 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
