@@ -2077,409 +2077,813 @@
     </div>
 
     <!-- PAGE 7: COOP STORE -->
-    <div id="page-store" class="page-content hidden">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-        <!-- Top Header & Actions -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full" id="store-badge">COOP MEMBER DISCOUNTS APPLIED</span>
-              <span class="text-xs font-medium text-gray-500">Updated Today</span>
-            </div>
-            <h2 class="text-3xl font-extrabold text-gray-900" id="store-title">Coop Store & Feeds</h2>
-            <p class="text-xs sm:text-sm text-gray-500 mt-1">Welcome back to your Dairy Cooperative Portal. Order feeds, equipment, and household goods at member prices.</p>
-          </div>
+<div id="page-store" class="page-content hidden">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-          <!-- Action Buttons & Cart Trigger -->
-          <div class="flex items-center gap-3">
-            <div id="store-credit-box" class="hidden sm:flex flex-col text-right pr-2 border-r border-gray-200">
-              <span class="text-[11px] text-gray-500 font-semibold">Available Credit Line</span>
-              <span id="store-credit-line" class="text-base font-extrabold text-[#0BA652]">Sign in to view</span>
-            </div>
-            
-            <button onclick="openCartModal()" class="relative cta-emboss-primary text-white font-bold px-5 py-2.5 rounded-full flex items-center gap-2.5">
-              <i data-lucide="shopping-cart" class="w-5 h-5"></i>
-              <span id="btn-cart-text" class="text-sm">View Cart</span>
-              <span id="store-cart-count" class="bg-white text-[#0BA652] text-xs px-2 py-0.5 rounded-full font-black min-w-[20px] text-center shadow-inner">0</span>
-            </button>
-          </div>
+    <!-- Top Header & Actions -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full" id="store-badge">COOP MEMBER DISCOUNTS APPLIED</span>
+          <span class="text-xs font-medium text-gray-500">Updated Today</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-gray-900" id="store-title">Coop Store &amp; Feeds</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">Welcome back to your Dairy Cooperative Portal. Order feeds, equipment, and household goods at member prices.</p>
+      </div>
+
+      <!-- Action Buttons & Cart Trigger -->
+      <div class="flex items-center gap-3">
+        <div id="store-credit-box" class="hidden sm:flex flex-col text-right pr-2 border-r border-gray-200">
+          <span class="text-[11px] text-gray-500 font-semibold">Available Credit Line</span>
+          <span id="store-credit-line" class="text-base font-extrabold text-[#0BA652]">Sign in to view</span>
         </div>
 
-        <!-- Member Announcement Banner -->
-        <div class="bg-gradient-to-r from-emerald-900 to-teal-800 rounded-2xl p-4 sm:p-5 text-white mb-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="p-3 bg-white/10 backdrop-blur-md rounded-xl flex-shrink-0">
-              <i data-lucide="badge-percent" class="w-6 h-6 text-emerald-300"></i>
-            </div>
-            <div>
-              <h4 class="font-bold text-base">Co-op Member Patronage Dividend & Milk Deduction Active</h4>
-              <p class="text-xs text-emerald-100 mt-0.5">Purchases are eligible for annual patronage refund. Payments can be directly deducted from your next bi-monthly milk payout.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 self-end md:self-auto flex-shrink-0">
-            <span class="text-xs bg-emerald-500/30 text-emerald-200 px-3 py-1.5 rounded-lg font-semibold border border-emerald-400/30">Payout Schedule: 15th &amp; 30th</span>
-          </div>
-        </div>
-
-        <!-- Search & Filter Bar -->
-        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
-          
-          <!-- Search Input -->
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="store-search-input" onkeyup="filterStoreItems()" placeholder="Search feeds, equipment, basic goods, vet supplies..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition">
-          </div>
-
-          <!-- Category Filter Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 text-xs font-semibold">
-            <button onclick="filterStoreCategory('ALL', this)" class="store-filter-btn active bg-[#0BA652] text-white px-3.5 py-2 rounded-xl whitespace-nowrap transition">All Items</button>
-            <button onclick="filterStoreCategory('FARM FEED', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Feed</button>
-            <button onclick="filterStoreCategory('FARM EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Equipment</button>
-            <button onclick="filterStoreCategory('VET SUPPLIES', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Vet Supplies</button>
-            <button onclick="filterStoreCategory('FARM INPUTS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Inputs</button>
-            <button onclick="filterStoreCategory('POWER EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Power Equipment</button>
-            <button onclick="filterStoreCategory('BASIC GOODS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Basic Goods</button>
-            <button onclick="filterStoreCategory('FARM APPAREL', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Apparel</button>
-          </div>
-        </div>
-
-        <!-- MAIN PRODUCT GRID (5 Columns on Desktop) -->
-        <div id="store-status-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium"></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" id="coop-store-grid">
-          <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-brand-100">
-            <i data-lucide="store" class="w-10 h-10 text-brand-300 mx-auto mb-2"></i>
-            <p class="text-brand-900 font-bold text-base">Coop Store Inventory Pending Database Connection</p>
-            <p class="text-gray-500 text-xs mt-1">Connect your backend database to display live products, feeds, and member pricing.</p>
-          </div>
-        </div>
-
+        <button type="button" onclick="openCartModal()" class="relative cta-emboss-primary text-white font-bold px-5 py-2.5 rounded-full flex items-center gap-2.5">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span id="btn-cart-text" class="text-sm">View Cart</span>
+          <span id="store-cart-count" class="bg-white text-[#0BA652] text-xs px-2 py-0.5 rounded-full font-black min-w-[20px] text-center shadow-inner">0</span>
+        </button>
       </div>
     </div>
 
-    <!-- PRODUCT IMAGE LIGHTBOX MODAL -->
-    <div id="product-image-lightbox"
-         style="display: none;"
-         class="fixed inset-0 z-[9999] bg-black/80 items-center justify-center p-4"
-         onclick="closeProductLightbox(event)">
-      <div class="relative bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl"
-           onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between gap-4 pb-3 border-b border-gray-100">
-          <div>
-            <span id="lightbox-category"
-                  class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#0BA652] bg-emerald-50 px-2.5 py-0.5 rounded-full mb-1">
-            </span>
-            <h3 id="lightbox-title" class="text-base sm:text-lg font-extrabold text-gray-900"></h3>
-          </div>
+    <!-- Member Announcement Banner -->
+    <div class="bg-gradient-to-r from-emerald-900 to-teal-800 rounded-2xl p-4 sm:p-5 text-white mb-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="p-3 bg-white/10 backdrop-blur-md rounded-xl flex-shrink-0">
+          <i data-lucide="badge-percent" class="w-6 h-6 text-emerald-300"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-base">Co-op Member Patronage Dividend &amp; Milk Deduction Active</h4>
+          <p class="text-xs text-emerald-100 mt-0.5">Purchases are eligible for annual patronage refund. Payments can be directly deducted from your next bi-monthly milk payout.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 self-end md:self-auto flex-shrink-0">
+        <span class="text-xs bg-emerald-500/30 text-emerald-200 px-3 py-1.5 rounded-lg font-semibold border border-emerald-400/30">Payout Schedule: 15th &amp; 30th</span>
+      </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+
+      <!-- Search Input -->
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="text" id="store-search-input" onkeyup="filterStoreItems()" placeholder="Search feeds, equipment, basic goods, vet supplies..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition">
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 text-xs font-semibold">
+        <button type="button" onclick="filterStoreCategory('ALL', this)" class="store-filter-btn active bg-[#0BA652] text-white px-3.5 py-2 rounded-xl whitespace-nowrap transition">All Items</button>
+        <button type="button" onclick="filterStoreCategory('FARM FEED', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Feed</button>
+        <button type="button" onclick="filterStoreCategory('FARM EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Equipment</button>
+        <button type="button" onclick="filterStoreCategory('VET SUPPLIES', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Vet Supplies</button>
+        <button type="button" onclick="filterStoreCategory('FARM INPUTS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Inputs</button>
+        <button type="button" onclick="filterStoreCategory('POWER EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Power Equipment</button>
+        <button type="button" onclick="filterStoreCategory('BASIC GOODS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Basic Goods</button>
+        <button type="button" onclick="filterStoreCategory('FARM APPAREL', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Apparel</button>
+      </div>
+    </div>
+
+    <!-- MAIN PRODUCT GRID (5 Columns on Desktop) -->
+    <div id="store-status-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" id="coop-store-grid">
+      <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-brand-100">
+        <i data-lucide="store" class="w-10 h-10 text-brand-300 mx-auto mb-2"></i>
+        <p class="text-brand-900 font-bold text-base">Coop Store Inventory Pending Database Connection</p>
+        <p class="text-gray-500 text-xs mt-1">Connect your backend database to display live products, feeds, and member pricing.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRODUCT IMAGE LIGHTBOX MODAL -->
+<div id="product-image-lightbox"
+     style="display: none;"
+     class="fixed inset-0 z-[9999] bg-black/80 items-center justify-center p-3 sm:p-5 overflow-y-auto"
+     onclick="closeProductLightbox(event)">
+  <div class="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col p-4 sm:p-6 shadow-2xl my-auto"
+       onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between gap-4 pb-3 border-b border-gray-100 flex-shrink-0">
+      <div>
+        <span id="lightbox-category"
+              class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#0BA652] bg-emerald-50 px-2.5 py-0.5 rounded-full mb-1">
+        </span>
+        <h3 id="lightbox-title" class="text-base sm:text-lg font-extrabold text-gray-900"></h3>
+      </div>
+      <button type="button"
+              onclick="closeProductLightbox()"
+              aria-label="Close image preview"
+              class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition flex-shrink-0">
+        ✕
+      </button>
+    </div>
+
+    <div class="mt-4 overflow-y-auto flex-1 flex flex-col items-center justify-center">
+      <div class="w-full flex items-center justify-center bg-gray-50 rounded-xl p-3 min-h-[220px]">
+        <img id="lightbox-img"
+             src=""
+             alt=""
+             class="max-h-[58dvh] w-auto max-w-full object-contain rounded-lg" />
+      </div>
+      <p id="lightbox-caption" class="mt-3 w-full text-xs sm:text-sm text-gray-600"></p>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN-ADAPTIVE SCROLLABLE COOP CART MODAL -->
+<div id="coop-cart-modal"
+     style="display: none;"
+     class="fixed inset-0 z-[9998] bg-black/65 backdrop-blur-xs items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
+     onclick="if (event.target === this) closeCartModal()">
+  <div class="bg-white w-full max-w-lg max-h-[92dvh] rounded-3xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden my-auto"
+       onclick="event.stopPropagation()">
+
+    <!-- Fixed Cart Header -->
+    <div class="px-5 py-4 bg-gradient-to-r from-emerald-900 to-teal-800 text-white flex items-center justify-between flex-shrink-0">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-cart" class="w-5 h-5 text-emerald-300"></i>
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg leading-tight">Your Coop Store Cart</h3>
+          <p class="text-[11px] text-emerald-200">Scroll freely if your order list is long</p>
+        </div>
+      </div>
+      <button type="button"
+              onclick="closeCartModal()"
+              aria-label="Close cart modal"
+              class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Body: Cart Items + Member Checkout Details -->
+    <div class="p-4 sm:p-5 overflow-y-auto flex-1 min-h-0 space-y-5 overscroll-contain">
+
+      <!-- Items List -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Cart Items</span>
           <button type="button"
-                  onclick="closeProductLightbox()"
-                  aria-label="Close image preview"
-                  class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition">
-            ✕
+                  onclick="clearCoopCart()"
+                  class="text-[11px] font-semibold text-red-600 hover:underline">
+            Clear Cart
           </button>
         </div>
+        <div id="coop-cart-items-list" class="space-y-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
 
-        <div class="mt-4 flex items-center justify-center bg-gray-50 rounded-xl p-3 min-h-[260px] max-h-[70vh] overflow-hidden">
-          <img id="lightbox-img"
-               src=""
-               alt=""
-               class="max-h-[62vh] w-auto object-contain rounded-lg" />
+      <!-- Member & Checkout Form -->
+      <form id="coop-checkout-form" onsubmit="submitCoopStoreOrder(event)" class="space-y-3 pt-4 border-t border-gray-100">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Member &amp; Order Details</h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="checkout-member-id" class="block text-[11px] font-bold text-gray-700 mb-1">Member ID *</label>
+            <input type="text" id="checkout-member-id" required placeholder="e.g. PDMP-2026-001"
+                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+          </div>
+          <div>
+            <label for="checkout-phone" class="block text-[11px] font-bold text-gray-700 mb-1">Phone Number *</label>
+            <input type="tel" id="checkout-phone" required placeholder="09XX-XXX-XXXX"
+                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+          </div>
         </div>
 
-        <p id="lightbox-caption" class="mt-3 text-xs sm:text-sm text-gray-600"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="checkout-buyer-name" class="block text-[11px] font-bold text-gray-700 mb-1">Complete Name *</label>
+            <input type="text" id="checkout-buyer-name" required placeholder="Member Full Name"
+                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+          </div>
+          <div>
+            <label for="checkout-email" class="block text-[11px] font-bold text-gray-700 mb-1">Email Address *</label>
+            <input type="email" id="checkout-email" required placeholder="member@example.com"
+                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="checkout-payment" class="block text-[11px] font-bold text-gray-700 mb-1">Payment Method *</label>
+            <select id="checkout-payment" required
+                    class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+              <option value="Milk Payout Deduction">Milk Payout Deduction (15th &amp; 30th)</option>
+              <option value="Cash on Pickup">Cash on Pickup</option>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="QR Ph / Online Banking">QR Ph / Online Banking</option>
+            </select>
+          </div>
+          <div>
+            <label for="checkout-delivery" class="block text-[11px] font-bold text-gray-700 mb-1">Fulfillment *</label>
+            <select id="checkout-delivery" required
+                    class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+              <option value="Coop Store Pickup">Coop Store Pickup</option>
+              <option value="Farm Delivery">Farm Delivery</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="checkout-notes" class="block text-[11px] font-bold text-gray-700 mb-1">Notes / Delivery Address</label>
+          <input type="text" id="checkout-notes" placeholder="Optional pickup time or delivery address"
+                 class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+        </div>
+      </form>
+    </div>
+
+    <!-- Fixed Cart Footer -->
+    <div class="px-4 sm:px-5 py-3.5 bg-gray-50 border-t border-gray-200 flex-shrink-0">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold text-gray-600 uppercase">Total Amount</span>
+        <span id="coop-cart-total" class="text-lg sm:text-xl font-extrabold text-[#0BA652]">₱0.00</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button type="button"
+                onclick="closeCartModal()"
+                class="w-1/3 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs sm:text-sm font-bold hover:bg-gray-100 transition">
+          Keep Shopping
+        </button>
+        <button type="submit"
+                form="coop-checkout-form"
+                id="btn-submit-coop-order"
+                class="w-2/3 py-2.5 rounded-xl cta-emboss-primary text-white text-xs sm:text-sm font-extrabold shadow-md disabled:opacity-50">
+          Checkout Order
+        </button>
       </div>
     </div>
 
-    <script>
-      (function () {
-        let allStoreProducts = [];
-        let activeStoreCategory = "ALL";
+  </div>
+</div>
 
-        function escapeAttr(str) {
-          return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
+<!-- THANK YOU FOR YOUR PURCHASE MODAL -->
+<div id="order-thankyou-modal"
+     style="display: none;"
+     class="fixed inset-0 z-[10000] bg-black/70 backdrop-blur-xs items-center justify-center p-3 sm:p-5 overflow-y-auto"
+     onclick="if (event.target === this) closeThankYouModal()">
+  <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl p-6 sm:p-7 text-center shadow-2xl border border-emerald-100 my-auto"
+       onclick="event.stopPropagation()">
+
+    <div class="w-16 h-16 rounded-full bg-emerald-100 text-[#0BA652] flex items-center justify-center mx-auto mb-4 shadow-inner">
+      <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+    </div>
+
+    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#0BA652] bg-emerald-50 px-3 py-1 rounded-full mb-2">
+      Order Submitted
+    </span>
+
+    <h3 class="text-2xl font-extrabold text-gray-900">Thank You for Your Purchase!</h3>
+    <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+      We appreciate your support for the cooperative. Your order details have been recorded and sent to <strong id="thankyou-email" class="text-gray-900">your email</strong>.
+    </p>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 my-4 text-left text-xs space-y-1.5">
+      <div class="flex justify-between gap-2">
+        <span class="text-gray-500">Order Reference:</span>
+        <span id="thankyou-order-ref" class="font-extrabold text-gray-900">#PENDING</span>
+      </div>
+      <div class="flex justify-between gap-2">
+        <span class="text-gray-500">Member:</span>
+        <span id="thankyou-buyer" class="font-semibold text-gray-800 text-right">—</span>
+      </div>
+      <div class="flex justify-between gap-2">
+        <span class="text-gray-500">Payment Method:</span>
+        <span id="thankyou-payment" class="font-semibold text-gray-800 text-right">—</span>
+      </div>
+      <div class="flex justify-between gap-2 pt-1 border-t border-gray-200/80">
+        <span class="text-gray-500 font-bold">Total Amount:</span>
+        <span id="thankyou-total" class="font-extrabold text-[#0BA652] text-sm">₱0.00</span>
+      </div>
+    </div>
+
+    <button type="button"
+            onclick="closeThankYouModal()"
+            class="w-full py-3 rounded-xl cta-emboss-primary text-white font-extrabold text-sm shadow-md">
+      Thank You — Done
+    </button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let allStoreProducts = [];
+    let activeStoreCategory = "ALL";
+    window.coopCart = window.coopCart || [];
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatPeso(amount) {
+      return "₱" + Number(amount || 0).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getSupabaseClientSafe() {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
+      if (typeof sb !== "undefined" && sb) return sb;
+      if (window.supabaseClient) return window.supabaseClient;
+      return null;
+    }
+
+    function syncCartBadge() {
+      const countEl = document.getElementById("store-cart-count");
+      const totalQty = window.coopCart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+      if (countEl) countEl.textContent = totalQty;
+    }
+
+    window.loadCoopStoreProducts = async function () {
+      const client = getSupabaseClientSafe();
+      const banner = document.getElementById("store-status-banner");
+      if (!client) return;
+
+      const { data, error } = await client
+        .from("store_products")
+        .select("*")
+        .order("name", { ascending: true });
+
+      if (error) {
+        console.error("Failed to load store_products:", error);
+        if (banner) {
+          banner.textContent = "Unable to load store inventory: " + error.message;
+          banner.classList.remove("hidden");
         }
+        return;
+      }
 
-        function getSupabaseClientSafe() {
-          if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
-          if (typeof sb !== "undefined" && sb) return sb;
-          if (window.supabaseClient) return window.supabaseClient;
-          return null;
-        }
+      if (banner) banner.classList.add("hidden");
+      allStoreProducts = data || [];
+      window.renderCoopStoreCards(allStoreProducts);
+    };
 
-        window.loadCoopStoreProducts = async function () {
-          const client = getSupabaseClientSafe();
-          const banner = document.getElementById("store-status-banner");
-          if (!client) return;
+    window.renderCoopStoreCards = function (products) {
+      const grid = document.getElementById("coop-store-grid");
+      if (!grid) return;
 
-          const { data, error } = await client
-            .from("store_products")
-            .select("*")
-            .order("name", { ascending: true });
+      if (!products || !products.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-gray-100">
+            <p class="text-gray-800 font-bold text-base">No matching store items found</p>
+            <p class="text-gray-500 text-xs mt-1">Try clearing your search or switching categories.</p>
+          </div>`;
+        return;
+      }
 
-          if (error) {
-            console.error("Failed to load store_products:", error);
-            if (banner) {
-              banner.textContent = "Unable to load store inventory: " + error.message;
-              banner.classList.remove("hidden");
-            }
-            return;
-          }
-
-          if (banner) banner.classList.add("hidden");
-          allStoreProducts = data || [];
-          window.renderCoopStoreCards(allStoreProducts);
-        };
-
-        window.renderCoopStoreCards = function (products) {
-          const grid = document.getElementById("coop-store-grid");
-          if (!grid) return;
-
-          if (!products || !products.length) {
-            grid.innerHTML = `
-              <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-gray-100">
-                <p class="text-gray-800 font-bold text-base">No matching store items found</p>
-                <p class="text-gray-500 text-xs mt-1">Try clearing your search or switching categories.</p>
-              </div>`;
-            return;
-          }
-
-          const groupedMap = new Map();
-          products.forEach((item) => {
-            const rawName = String(item.name || item.item_name || "Coop Item").trim();
-            const key = rawName.toLowerCase();
-            if (!groupedMap.has(key)) {
-              groupedMap.set(key, {
-                id: item.id,
-                name: rawName,
-                category: String(item.category || "BASIC GOODS").toUpperCase(),
-                description: item.description || "",
-                image_url: item.image_url || "",
-                variants: []
-              });
-            }
-            groupedMap.get(key).variants.push({
-              id: item.id,
-              variant: item.variant || "Standard",
-              price: Number(item.price || 0),
-              unit: item.unit || "pc"
-            });
+      const groupedMap = new Map();
+      products.forEach((item) => {
+        const rawName = String(item.name || item.item_name || "Coop Item").trim();
+        const key = rawName.toLowerCase();
+        if (!groupedMap.has(key)) {
+          groupedMap.set(key, {
+            id: item.id,
+            name: rawName,
+            category: String(item.category || "BASIC GOODS").toUpperCase(),
+            description: item.description || "",
+            image_url: item.image_url || "",
+            variants: []
           });
+        }
+        groupedMap.get(key).variants.push({
+          id: item.id,
+          variant: item.variant || "Standard",
+          price: Number(item.price || 0),
+          unit: item.unit || "pc"
+        });
+      });
 
-          const cards = Array.from(groupedMap.values());
-          window._coopGroupedCards = cards;
+      const cards = Array.from(groupedMap.values());
+      window._coopGroupedCards = cards;
 
-          grid.innerHTML = cards.map((prod, idx) => {
-            const firstVar = prod.variants[0];
-            const hasMultipleVariants =
-              prod.variants.length > 1 || (firstVar.variant && firstVar.variant !== "Standard");
+      grid.innerHTML = cards.map((prod, idx) => {
+        const firstVar = prod.variants[0];
+        const hasMultipleVariants =
+          prod.variants.length > 1 || (firstVar.variant && firstVar.variant !== "Standard");
 
-            const safeName = escapeAttr(prod.name);
-            const safeCat = escapeAttr(prod.category);
-            const safeDesc = escapeAttr(prod.description);
-            const safeImg = escapeAttr(prod.image_url);
+        const safeName = escapeAttr(prod.name);
+        const safeCat = escapeAttr(prod.category);
+        const safeDesc = escapeAttr(prod.description);
+        const safeImg = escapeAttr(prod.image_url);
 
-            const imageBlock = prod.image_url
-              ? `<div class="relative overflow-hidden rounded-xl mb-3 bg-gray-100 cursor-zoom-in"
-                      data-zoom-src="${safeImg}"
-                      data-zoom-title="${safeName}"
-                      data-zoom-category="${safeCat}"
-                      data-zoom-caption="${safeDesc}">
-                   <img src="${safeImg}"
-                        alt="${safeName}"
-                        title="Click to enlarge"
-                        class="coop-zoomable-img w-full h-36 object-cover hover:scale-105 transition duration-200" />
-                   <span class="pointer-events-none absolute top-2 right-2 bg-[#0BA652] text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md shadow">
-                     ${safeCat}
-                   </span>
-                 </div>`
-              : `<div class="relative w-full h-36 rounded-xl mb-3 bg-[#0BA652] text-white font-extrabold text-sm flex items-center justify-center">
-                   Coop Product
-                   <span class="pointer-events-none absolute top-2 right-2 bg-black/25 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md">
-                     ${safeCat}
-                   </span>
-                 </div>`;
+        const imageBlock = prod.image_url
+          ? `<div class="relative overflow-hidden rounded-xl mb-3 bg-gray-100 cursor-zoom-in"
+                  data-zoom-src="${safeImg}"
+                  data-zoom-title="${safeName}"
+                  data-zoom-category="${safeCat}"
+                  data-zoom-caption="${safeDesc}">
+               <img src="${safeImg}"
+                    alt="${safeName}"
+                    title="Click to enlarge"
+                    class="coop-zoomable-img w-full h-36 object-cover hover:scale-105 transition duration-200" />
+               <span class="pointer-events-none absolute top-2 right-2 bg-[#0BA652] text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md shadow">
+                 ${safeCat}
+               </span>
+             </div>`
+          : `<div class="relative w-full h-36 rounded-xl mb-3 bg-[#0BA652] text-white font-extrabold text-sm flex items-center justify-center">
+               Coop Product
+               <span class="pointer-events-none absolute top-2 right-2 bg-black/25 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md">
+                 ${safeCat}
+               </span>
+             </div>`;
 
-            const variantSelectHtml = hasMultipleVariants
-              ? `<select id="variant-select-${idx}" onchange="updateStoreCardPrice(${idx})"
-                   class="w-full mt-2.5 px-2.5 py-1.5 text-[11px] font-semibold bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-[#0BA652]">
-                   ${prod.variants.map((v, vIdx) => `
-                     <option value="${vIdx}" data-price="${v.price}" data-unit="${escapeAttr(v.unit)}" data-variant="${escapeAttr(v.variant)}">
-                       ${escapeAttr(v.variant)} (${escapeAttr(v.unit)}) — ₱${v.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
-                     </option>`).join("")}
-                 </select>`
-              : `<p class="text-[11px] text-gray-400 mt-2">Unit: <span class="font-semibold text-gray-600">${escapeAttr(firstVar.unit)}</span></p>`;
+        const variantSelectHtml = hasMultipleVariants
+          ? `<select id="variant-select-${idx}" onchange="updateStoreCardPrice(${idx})"
+               class="w-full mt-2.5 px-2.5 py-1.5 text-[11px] font-semibold bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-[#0BA652]">
+               ${prod.variants.map((v, vIdx) => `
+                 <option value="${vIdx}" data-price="${v.price}" data-unit="${escapeAttr(v.unit)}" data-variant="${escapeAttr(v.variant)}">
+                   ${escapeAttr(v.variant)} (${escapeAttr(v.unit)}) — ${formatPeso(v.price)}
+                 </option>`).join("")}
+             </select>`
+          : `<p class="text-[11px] text-gray-400 mt-2">Unit: <span class="font-semibold text-gray-600">${escapeAttr(firstVar.unit)}</span></p>`;
 
-            return `
-              <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5 flex flex-col justify-between hover:shadow-md transition">
-                <div>
-                  ${imageBlock}
-                  <h4 class="font-bold text-gray-900 text-xs sm:text-sm leading-snug">${safeName}</h4>
-                  <p class="text-[11px] text-gray-500 mt-1 line-clamp-3">${safeDesc}</p>
-                  ${variantSelectHtml}
-                </div>
+        return `
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              ${imageBlock}
+              <h4 class="font-bold text-gray-900 text-xs sm:text-sm leading-snug">${safeName}</h4>
+              <p class="text-[11px] text-gray-500 mt-1 line-clamp-3">${safeDesc}</p>
+              ${variantSelectHtml}
+            </div>
 
-                <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
-                  <div>
-                    <span class="block text-[9px] font-bold uppercase tracking-wider text-gray-400">Member Price</span>
-                    <span id="card-price-${idx}" class="text-sm font-extrabold text-gray-900">
-                      ₱${firstVar.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
-                    </span>
-                    <span id="card-unit-${idx}" class="text-[10px] text-gray-500">/ ${escapeAttr(firstVar.unit)}</span>
-                  </div>
-                  <button onclick="addGroupedProductToCart(${idx})"
-                    class="cta-emboss-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">
-                    + Add
-                  </button>
-                </div>
-              </div>`;
-          }).join("");
-        };
+            <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[9px] font-bold uppercase tracking-wider text-gray-400">Member Price</span>
+                <span id="card-price-${idx}" class="text-sm font-extrabold text-gray-900">
+                  ${formatPeso(firstVar.price)}
+                </span>
+                <span id="card-unit-${idx}" class="text-[10px] text-gray-500">/ ${escapeAttr(firstVar.unit)}</span>
+              </div>
+              <button type="button" onclick="addGroupedProductToCart(${idx})"
+                class="cta-emboss-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">
+                + Add
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    };
 
-        window.updateStoreCardPrice = function (idx) {
-          const select = document.getElementById(`variant-select-${idx}`);
-          const priceEl = document.getElementById(`card-price-${idx}`);
-          const unitEl = document.getElementById(`card-unit-${idx}`);
-          if (!select || !priceEl || !unitEl) return;
+    window.updateStoreCardPrice = function (idx) {
+      const select = document.getElementById(`variant-select-${idx}`);
+      const priceEl = document.getElementById(`card-price-${idx}`);
+      const unitEl = document.getElementById(`card-unit-${idx}`);
+      if (!select || !priceEl || !unitEl) return;
 
-          const opt = select.options[select.selectedIndex];
-          const price = Number(opt.dataset.price || 0);
-          const unit = opt.dataset.unit || "pc";
+      const opt = select.options[select.selectedIndex];
+      const price = Number(opt.dataset.price || 0);
+      const unit = opt.dataset.unit || "pc";
 
-          priceEl.textContent = "₱" + price.toLocaleString("en-PH", { minimumFractionDigits: 2 });
-          unitEl.textContent = "/ " + unit;
-        };
+      priceEl.textContent = formatPeso(price);
+      unitEl.textContent = "/ " + unit;
+    };
 
-        window.addGroupedProductToCart = function (idx) {
-          const prod = (window._coopGroupedCards || [])[idx];
-          if (!prod) return;
+    window.addGroupedProductToCart = function (idx) {
+      const prod = (window._coopGroupedCards || [])[idx];
+      if (!prod) return;
 
-          const select = document.getElementById(`variant-select-${idx}`);
-          const chosen = select ? prod.variants[Number(select.value || 0)] : prod.variants[0];
+      const select = document.getElementById(`variant-select-${idx}`);
+      const chosen = select ? prod.variants[Number(select.value || 0)] : prod.variants[0];
 
-          const itemPayload = {
-            id: chosen.id,
-            name: chosen.variant && chosen.variant !== "Standard"
-              ? `${prod.name} (${chosen.variant})`
-              : prod.name,
-            variant: chosen.variant,
-            unit: chosen.unit,
-            price: chosen.price,
-            category: prod.category,
-            qty: 1
+      const itemPayload = {
+        id: chosen.id,
+        name: chosen.variant && chosen.variant !== "Standard"
+          ? `${prod.name} (${chosen.variant})`
+          : prod.name,
+        variant: chosen.variant,
+        unit: chosen.unit,
+        price: Number(chosen.price || 0),
+        category: prod.category,
+        qty: 1
+      };
+
+      window.addToCart(itemPayload);
+    };
+
+    window.addToCart = function (item) {
+      const existingIndex = window.coopCart.findIndex(
+        (c) => String(c.id) === String(item.id) && c.name === item.name
+      );
+      if (existingIndex > -1) {
+        window.coopCart[existingIndex].qty += Number(item.qty || 1);
+      } else {
+        window.coopCart.push({ ...item, qty: Number(item.qty || 1) });
+      }
+      syncCartBadge();
+      renderCoopCartModal();
+    };
+
+    window.changeCartItemQty = function (index, delta) {
+      if (!window.coopCart[index]) return;
+      window.coopCart[index].qty += delta;
+      if (window.coopCart[index].qty <= 0) {
+        window.coopCart.splice(index, 1);
+      }
+      syncCartBadge();
+      renderCoopCartModal();
+    };
+
+    window.clearCoopCart = function () {
+      window.coopCart = [];
+      syncCartBadge();
+      renderCoopCartModal();
+    };
+
+    window.openCartModal = function () {
+      const modal = document.getElementById("coop-cart-modal");
+      if (!modal) return;
+      renderCoopCartModal();
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+      document.body.classList.add("overflow-hidden");
+    };
+
+    window.closeCartModal = function () {
+      const modal = document.getElementById("coop-cart-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+      const thankYouOpen = document.getElementById("order-thankyou-modal")?.style.display === "flex";
+      const lightboxOpen = document.getElementById("product-image-lightbox")?.style.display === "flex";
+      if (!thankYouOpen && !lightboxOpen) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    };
+
+    window.openThankYouModal = function (details) {
+      const modal = document.getElementById("order-thankyou-modal");
+      if (!modal) return;
+
+      document.getElementById("thankyou-email").textContent = details.email || "your email";
+      document.getElementById("thankyou-order-ref").textContent = "#" + (details.orderRef || "ORD");
+      document.getElementById("thankyou-buyer").textContent = details.buyerName || "—";
+      document.getElementById("thankyou-payment").textContent = details.paymentMethod || "—";
+      document.getElementById("thankyou-total").textContent = formatPeso(details.totalAmount || 0);
+
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+      document.body.classList.add("overflow-hidden");
+    };
+
+    window.closeThankYouModal = function () {
+      const modal = document.getElementById("order-thankyou-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+      document.body.classList.remove("overflow-hidden");
+    };
+
+    function renderCoopCartModal() {
+      const listEl = document.getElementById("coop-cart-items-list");
+      const totalEl = document.getElementById("coop-cart-total");
+      const submitBtn = document.getElementById("btn-submit-coop-order");
+      if (!listEl || !totalEl) return;
+
+      if (!window.coopCart.length) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+            <p class="text-xs sm:text-sm font-bold text-gray-600">Your cart is empty</p>
+            <p class="text-[11px] text-gray-400 mt-0.5">Click "+ Add" on any store item to add it here.</p>
+          </div>`;
+        totalEl.textContent = formatPeso(0);
+        if (submitBtn) submitBtn.disabled = true;
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = false;
+      let grandTotal = 0;
+
+      listEl.innerHTML = window.coopCart.map((item, idx) => {
+        const qty = Number(item.qty || 1);
+        const price = Number(item.price || 0);
+        const subtotal = qty * price;
+        grandTotal += subtotal;
+
+        return `
+          <div class="flex items-center justify-between gap-2.5 bg-gray-50 border border-gray-200/80 rounded-2xl p-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">${escapeAttr(item.name)}</p>
+              <p class="text-[11px] text-gray-500">${formatPeso(price)} / ${escapeAttr(item.unit || "pc")}</p>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <button type="button" onclick="changeCartItemQty(${idx}, -1)"
+                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">−</button>
+              <span class="w-6 text-center text-xs font-extrabold text-gray-900">${qty}</span>
+              <button type="button" onclick="changeCartItemQty(${idx}, 1)"
+                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">+</button>
+            </div>
+            <div class="text-right font-extrabold text-xs sm:text-sm text-gray-900 w-20 flex-shrink-0">
+              ${formatPeso(subtotal)}
+            </div>
+          </div>`;
+      }).join("");
+
+      totalEl.textContent = formatPeso(grandTotal);
+    }
+
+    window.submitCoopStoreOrder = async function (event) {
+      event.preventDefault();
+      if (!window.coopCart.length) return;
+
+      const client = getSupabaseClientSafe();
+      const submitBtn = document.getElementById("btn-submit-coop-order");
+
+      const memberId = document.getElementById("checkout-member-id").value.trim();
+      const phone = document.getElementById("checkout-phone").value.trim();
+      const buyerName = document.getElementById("checkout-buyer-name").value.trim();
+      const memberEmail = document.getElementById("checkout-email").value.trim();
+      const paymentMethod = document.getElementById("checkout-payment").value;
+      const deliveryMethod = document.getElementById("checkout-delivery").value;
+      const notes = document.getElementById("checkout-notes").value.trim();
+
+      const totalAmount = window.coopCart.reduce(
+        (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
+        0
+      );
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
+
+      try {
+        let orderRef = "ORD-" + Date.now().toString().slice(-6);
+
+        if (client) {
+          const payload = {
+            member_id: memberId,
+            buyer_name: buyerName,
+            member_name: buyerName,
+            member_email: memberEmail,
+            phone_number: phone,
+            payment_method: paymentMethod,
+            delivery_method: deliveryMethod,
+            notes: notes,
+            items: window.coopCart.map((i) => ({
+              product_id: i.id,
+              name: i.name,
+              unit: i.unit,
+              quantity: Number(i.qty || 1),
+              price: Number(i.price || 0),
+              subtotal: Number(i.qty || 1) * Number(i.price || 0)
+            })),
+            total_amount: totalAmount,
+            status: "Pending"
           };
 
-          if (typeof window.addToCart === "function") {
-            window.addToCart(itemPayload);
-          } else {
-            console.warn("addToCart function not found:", itemPayload);
+          const { data, error } = await client
+            .from("store_orders")
+            .insert([payload])
+            .select()
+            .single();
+
+          if (error) throw error;
+          if (data && data.id) {
+            orderRef = String(data.id).slice(0, 8).toUpperCase();
           }
-        };
+        }
 
-        window.filterStoreCategory = function (category, btnEl) {
-          activeStoreCategory = category;
-          document.querySelectorAll(".store-filter-btn").forEach((b) => {
-            b.classList.remove("active", "bg-[#0BA652]", "text-white");
-            b.classList.add("bg-gray-100", "text-gray-700");
-          });
-          if (btnEl) {
-            btnEl.classList.remove("bg-gray-100", "text-gray-700");
-            btnEl.classList.add("active", "bg-[#0BA652]", "text-white");
-          }
-          window.filterStoreItems();
-        };
+        window.clearCoopCart();
+        window.closeCartModal();
 
-        window.filterStoreItems = function () {
-          const query = (document.getElementById("store-search-input")?.value || "").trim().toLowerCase();
-          const filtered = allStoreProducts.filter((item) => {
-            const cat = String(item.category || "").toUpperCase();
-            const matchesCat = activeStoreCategory === "ALL" || cat === activeStoreCategory;
-            const text = `${item.name || item.item_name || ""} ${item.description || ""} ${item.variant || ""} ${item.unit || ""} ${cat}`.toLowerCase();
-            const matchesSearch = !query || text.includes(query);
-            return matchesCat && matchesSearch;
-          });
-          window.renderCoopStoreCards(filtered);
-        };
-
-        window.openProductLightbox = function (imgSrc, title, category, caption) {
-          const modal = document.getElementById("product-image-lightbox");
-          const imgEl = document.getElementById("lightbox-img");
-          const titleEl = document.getElementById("lightbox-title");
-          const catEl = document.getElementById("lightbox-category");
-          const capEl = document.getElementById("lightbox-caption");
-
-          if (!modal || !imgEl || !imgSrc) return;
-
-          imgEl.src = imgSrc;
-          imgEl.alt = title || "Coop Product";
-          if (titleEl) titleEl.textContent = title || "Coop Product";
-          if (catEl) {
-            catEl.textContent = category || "";
-            catEl.classList.toggle("hidden", !category);
-          }
-          if (capEl) {
-            capEl.textContent = caption || "";
-            capEl.classList.toggle("hidden", !caption);
-          }
-
-          modal.classList.remove("hidden");
-          modal.style.display = "flex";
-          document.body.classList.add("overflow-hidden");
-        };
-
-        window.closeProductLightbox = function (event) {
-          if (event && event.target && event.target.id !== "product-image-lightbox") return;
-          const modal = document.getElementById("product-image-lightbox");
-          const imgEl = document.getElementById("lightbox-img");
-          if (!modal) return;
-
-          modal.classList.add("hidden");
-          modal.style.display = "none";
-          if (imgEl) imgEl.src = "";
-          document.body.classList.remove("overflow-hidden");
-        };
-
-        // Delegated click handler so clicking any image in #page-store opens the lightbox
-        document.addEventListener("click", function (event) {
-          const storePage = document.getElementById("page-store");
-          if (!storePage || !storePage.contains(event.target)) return;
-
-          const img = event.target.closest("img");
-          if (!img) return;
-
-          const src = img.currentSrc || img.getAttribute("src") || "";
-          if (!src || src.trim() === "") return;
-
-          const holder = img.closest("[data-zoom-src]") || img.closest(".bg-white");
-          const title =
-            holder?.getAttribute("data-zoom-title") ||
-            holder?.querySelector("h4")?.textContent?.trim() ||
-            img.getAttribute("alt") ||
-            "Coop Product";
-          const category = holder?.getAttribute("data-zoom-category") || "";
-          const caption =
-            holder?.getAttribute("data-zoom-caption") ||
-            holder?.querySelector("p")?.textContent?.trim() ||
-            "";
-
-          event.preventDefault();
-          event.stopPropagation();
-          window.openProductLightbox(src, title, category, caption);
+        window.openThankYouModal({
+          orderRef,
+          buyerName,
+          email: memberEmail,
+          paymentMethod,
+          totalAmount
         });
+      } catch (err) {
+        console.error("Failed to submit store order:", err);
+        alert("Unable to complete checkout: " + (err.message || err));
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Checkout Order";
+        }
+      }
+    };
 
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") window.closeProductLightbox();
-        });
+    window.filterStoreCategory = function (category, btnEl) {
+      activeStoreCategory = category;
+      document.querySelectorAll(".store-filter-btn").forEach((b) => {
+        b.classList.remove("active", "bg-[#0BA652]", "text-white");
+        b.classList.add("bg-gray-100", "text-gray-700");
+      });
+      if (btnEl) {
+        btnEl.classList.remove("bg-gray-100", "text-gray-700");
+        btnEl.classList.add("active", "bg-[#0BA652]", "text-white");
+      }
+      window.filterStoreItems();
+    };
 
-        document.addEventListener("DOMContentLoaded", function () {
-          window.loadCoopStoreProducts();
-        });
-      })();
-    </script>
+    window.filterStoreItems = function () {
+      const query = (document.getElementById("store-search-input")?.value || "").trim().toLowerCase();
+      const filtered = allStoreProducts.filter((item) => {
+        const cat = String(item.category || "").toUpperCase();
+        const matchesCat = activeStoreCategory === "ALL" || cat === activeStoreCategory;
+        const text = `${item.name || item.item_name || ""} ${item.description || ""} ${item.variant || ""} ${item.unit || ""} ${cat}`.toLowerCase();
+        const matchesSearch = !query || text.includes(query);
+        return matchesCat && matchesSearch;
+      });
+      window.renderCoopStoreCards(filtered);
+    };
+
+    window.openProductLightbox = function (imgSrc, title, category, caption) {
+      const modal = document.getElementById("product-image-lightbox");
+      const imgEl = document.getElementById("lightbox-img");
+      const titleEl = document.getElementById("lightbox-title");
+      const catEl = document.getElementById("lightbox-category");
+      const capEl = document.getElementById("lightbox-caption");
+
+      if (!modal || !imgEl || !imgSrc) return;
+
+      imgEl.src = imgSrc;
+      imgEl.alt = title || "Coop Product";
+      if (titleEl) titleEl.textContent = title || "Coop Product";
+      if (catEl) {
+        catEl.textContent = category || "";
+        catEl.classList.toggle("hidden", !category);
+      }
+      if (capEl) {
+        capEl.textContent = caption || "";
+        capEl.classList.toggle("hidden", !caption);
+      }
+
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+      document.body.classList.add("overflow-hidden");
+    };
+
+    window.closeProductLightbox = function (event) {
+      if (event && event.target && event.target.id !== "product-image-lightbox") return;
+      const modal = document.getElementById("product-image-lightbox");
+      const imgEl = document.getElementById("lightbox-img");
+      if (!modal) return;
+
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+      if (imgEl) imgEl.src = "";
+      const cartOpen = document.getElementById("coop-cart-modal")?.style.display === "flex";
+      const thankYouOpen = document.getElementById("order-thankyou-modal")?.style.display === "flex";
+      if (!cartOpen && !thankYouOpen) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    };
+
+    document.addEventListener("click", function (event) {
+      const storePage = document.getElementById("page-store");
+      if (!storePage || !storePage.contains(event.target)) return;
+
+      const img = event.target.closest("img");
+      if (!img) return;
+
+      const src = img.currentSrc || img.getAttribute("src") || "";
+      if (!src || src.trim() === "") return;
+
+      const holder = img.closest("[data-zoom-src]") || img.closest(".bg-white");
+      const title =
+        holder?.getAttribute("data-zoom-title") ||
+        holder?.querySelector("h4")?.textContent?.trim() ||
+        img.getAttribute("alt") ||
+        "Coop Product";
+      const category = holder?.getAttribute("data-zoom-category") || "";
+      const caption =
+        holder?.getAttribute("data-zoom-caption") ||
+        holder?.querySelector("p")?.textContent?.trim() ||
+        "";
+
+      event.preventDefault();
+      event.stopPropagation();
+      window.openProductLightbox(src, title, category, caption);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (document.getElementById("order-thankyou-modal")?.style.display === "flex") {
+          window.closeThankYouModal();
+        } else if (document.getElementById("coop-cart-modal")?.style.display === "flex") {
+          window.closeCartModal();
+        } else {
+          window.closeProductLightbox();
+        }
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      window.loadCoopStoreProducts();
+      syncCartBadge();
+    });
+  })();
+</script>
 
     <!-- PAGE 8: MEMBER PORTAL & REGISTRATION -->
     <div id="page-portal" class="page-content hidden">
