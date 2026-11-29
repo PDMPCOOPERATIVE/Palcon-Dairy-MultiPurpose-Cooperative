@@ -2191,179 +2191,139 @@
   </div>
 </div>
 
-<!-- SCREEN-ADAPTIVE SCROLLABLE COOP CART MODAL -->
+<!-- YOUR COOP SHOPPING CART MODAL (ADAPTIVE & SCROLLABLE) -->
 <div id="coop-cart-modal"
      style="display: none;"
-     class="fixed inset-0 z-[9998] bg-black/65 backdrop-blur-xs items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
+     class="fixed inset-0 z-[9998] bg-black/60 items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
      onclick="if (event.target === this) closeCartModal()">
-  <div class="bg-white w-full max-w-lg max-h-[92dvh] rounded-3xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden my-auto"
+  <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-3xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden my-auto"
        onclick="event.stopPropagation()">
 
-    <!-- Fixed Cart Header -->
-    <div class="px-5 py-4 bg-gradient-to-r from-emerald-900 to-teal-800 text-white flex items-center justify-between flex-shrink-0">
-      <div class="flex items-center gap-2.5">
-        <i data-lucide="shopping-cart" class="w-5 h-5 text-emerald-300"></i>
-        <div>
-          <h3 class="font-extrabold text-base sm:text-lg leading-tight">Your Coop Store Cart</h3>
-          <p class="text-[11px] text-emerald-200">Scroll freely if your order list is long</p>
-        </div>
-      </div>
+    <!-- Fixed Header -->
+    <div class="px-5 pt-5 pb-3.5 bg-white border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-extrabold text-lg sm:text-xl text-gray-900">Your Coop Shopping Cart</h3>
       <button type="button"
               onclick="closeCartModal()"
-              aria-label="Close cart modal"
-              class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center transition">
+              aria-label="Close shopping cart"
+              class="w-8 h-8 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 text-lg font-bold flex items-center justify-center transition">
         ✕
       </button>
     </div>
 
-    <!-- Scrollable Body: Cart Items + Member Checkout Details -->
-    <div class="p-4 sm:p-5 overflow-y-auto flex-1 min-h-0 space-y-5 overscroll-contain">
+    <!-- Scrollable Middle Area: Items + Member Form -->
+    <div class="px-5 py-4 overflow-y-auto flex-1 min-h-0 space-y-4 overscroll-contain">
 
-      <!-- Items List -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Cart Items</span>
-          <button type="button"
-                  onclick="clearCoopCart()"
-                  class="text-[11px] font-semibold text-red-600 hover:underline">
-            Clear Cart
-          </button>
-        </div>
-        <div id="coop-cart-items-list" class="space-y-2.5">
-          <!-- Rendered dynamically -->
+      <!-- Cart Items -->
+      <div id="coop-cart-items-list" class="space-y-2.5">
+        <div class="py-6 text-center text-sm text-gray-400 font-medium">
+          Your cart is empty.
         </div>
       </div>
 
-      <!-- Member & Checkout Form -->
-      <form id="coop-checkout-form" onsubmit="submitCoopStoreOrder(event)" class="space-y-3 pt-4 border-t border-gray-100">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Member &amp; Order Details</h4>
+      <p class="text-xs text-gray-400 leading-relaxed pt-1">
+        Required so this purchase is recorded directly to the member's cooperative account:
+      </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="checkout-member-id" class="block text-[11px] font-bold text-gray-700 mb-1">Member ID *</label>
-            <input type="text" id="checkout-member-id" required placeholder="e.g. PDMP-2026-001"
-                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
-          </div>
-          <div>
-            <label for="checkout-phone" class="block text-[11px] font-bold text-gray-700 mb-1">Phone Number *</label>
-            <input type="tel" id="checkout-phone" required placeholder="09XX-XXX-XXXX"
-                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="checkout-buyer-name" class="block text-[11px] font-bold text-gray-700 mb-1">Complete Name *</label>
-            <input type="text" id="checkout-buyer-name" required placeholder="Member Full Name"
-                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
-          </div>
-          <div>
-            <label for="checkout-email" class="block text-[11px] font-bold text-gray-700 mb-1">Email Address *</label>
-            <input type="email" id="checkout-email" required placeholder="member@example.com"
-                   class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="checkout-payment" class="block text-[11px] font-bold text-gray-700 mb-1">Payment Method *</label>
-            <select id="checkout-payment" required
-                    class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
-              <option value="Milk Payout Deduction">Milk Payout Deduction (15th &amp; 30th)</option>
-              <option value="Cash on Pickup">Cash on Pickup</option>
-              <option value="GCash">GCash</option>
-              <option value="Maya">Maya</option>
-              <option value="QR Ph / Online Banking">QR Ph / Online Banking</option>
-            </select>
-          </div>
-          <div>
-            <label for="checkout-delivery" class="block text-[11px] font-bold text-gray-700 mb-1">Fulfillment *</label>
-            <select id="checkout-delivery" required
-                    class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
-              <option value="Coop Store Pickup">Coop Store Pickup</option>
-              <option value="Farm Delivery">Farm Delivery</option>
-            </select>
-          </div>
+      <!-- Checkout Form -->
+      <form id="coop-checkout-form" onsubmit="submitCoopStoreOrder(event)" class="space-y-3.5">
+        <div>
+          <label for="checkout-member-id" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+            MEMBER ID *
+          </label>
+          <input type="text" id="checkout-member-id" required placeholder="PALCON-1991-001"
+                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
         </div>
 
         <div>
-          <label for="checkout-notes" class="block text-[11px] font-bold text-gray-700 mb-1">Notes / Delivery Address</label>
-          <input type="text" id="checkout-notes" placeholder="Optional pickup time or delivery address"
-                 class="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#0BA652]">
+          <label for="checkout-buyer-name" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+            COMPLETE NAME *
+          </label>
+          <input type="text" id="checkout-buyer-name" required placeholder="Member Complete Name"
+                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+        </div>
+
+        <div>
+          <label for="checkout-phone" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+            PHONE NUMBER *
+          </label>
+          <input type="tel" id="checkout-phone" required placeholder="09XXXXXXXXX"
+                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+        </div>
+
+        <div>
+          <label for="checkout-email" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+            EMAIL ADDRESS (FOR ORDER DETAILS &amp; STATUS) *
+          </label>
+          <input type="email" id="checkout-email" required placeholder="member@example.com"
+                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+        </div>
+
+        <div>
+          <label for="checkout-payment" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+            PAYMENT METHOD
+          </label>
+          <select id="checkout-payment" required
+                  class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+            <option value="Deduct from Next Milk Payout (15th / 30th)">Deduct from Next Milk Payout (15th / 30th)</option>
+            <option value="Cash on Pickup">Cash on Pickup</option>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+            <option value="QR Ph / Bank Transfer">QR Ph / Bank Transfer</option>
+          </select>
         </div>
       </form>
     </div>
 
-    <!-- Fixed Cart Footer -->
-    <div class="px-4 sm:px-5 py-3.5 bg-gray-50 border-t border-gray-200 flex-shrink-0">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold text-gray-600 uppercase">Total Amount</span>
+    <!-- Fixed Bottom Summary, Confirmation Banner & Checkout Button -->
+    <div class="px-5 pt-3 pb-5 bg-white border-t border-gray-100 flex-shrink-0 space-y-3">
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm sm:text-base font-extrabold text-gray-900">Total Amount:</span>
         <span id="coop-cart-total" class="text-lg sm:text-xl font-extrabold text-[#0BA652]">₱0.00</span>
       </div>
-      <div class="flex items-center gap-2.5">
-        <button type="button"
-                onclick="closeCartModal()"
-                class="w-1/3 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs sm:text-sm font-bold hover:bg-gray-100 transition">
-          Keep Shopping
-        </button>
-        <button type="submit"
-                form="coop-checkout-form"
-                id="btn-submit-coop-order"
-                class="w-2/3 py-2.5 rounded-xl cta-emboss-primary text-white text-xs sm:text-sm font-extrabold shadow-md disabled:opacity-50">
-          Checkout Order
-        </button>
+
+      <!-- Post-Checkout Confirmation Prompt Banner -->
+      <div id="coop-checkout-status-banner"
+           class="hidden bg-emerald-100/90 border border-emerald-200 text-emerald-950 rounded-2xl px-4 py-3 text-center text-xs leading-relaxed font-medium">
       </div>
+
+      <button type="submit"
+              form="coop-checkout-form"
+              id="btn-submit-coop-order"
+              class="w-full py-3.5 rounded-2xl bg-gradient-to-b from-[#16b85c] to-[#089448] hover:from-[#12a752] hover:to-[#067e3c] text-white font-extrabold text-sm sm:text-base shadow-[0_6px_18px_rgba(11,166,82,0.35)] active:translate-y-0.5 transition disabled:opacity-50">
+        Proceed to Checkout
+      </button>
     </div>
 
   </div>
 </div>
 
-<!-- THANK YOU FOR YOUR PURCHASE MODAL -->
+<!-- THANK YOU FOR YOUR PURCHASE PROMPT MODAL -->
 <div id="order-thankyou-modal"
      style="display: none;"
-     class="fixed inset-0 z-[10000] bg-black/70 backdrop-blur-xs items-center justify-center p-3 sm:p-5 overflow-y-auto"
+     class="fixed inset-0 z-[10000] bg-black/70 items-center justify-center p-3 sm:p-5 overflow-y-auto"
      onclick="if (event.target === this) closeThankYouModal()">
-  <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl p-6 sm:p-7 text-center shadow-2xl border border-emerald-100 my-auto"
+  <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl p-6 text-center shadow-2xl border border-emerald-100 my-auto"
        onclick="event.stopPropagation()">
 
-    <div class="w-16 h-16 rounded-full bg-emerald-100 text-[#0BA652] flex items-center justify-center mx-auto mb-4 shadow-inner">
-      <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <div class="w-14 h-14 rounded-full bg-emerald-100 text-[#0BA652] flex items-center justify-center mx-auto mb-3">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
       </svg>
     </div>
 
-    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#0BA652] bg-emerald-50 px-3 py-1 rounded-full mb-2">
-      Order Submitted
-    </span>
+    <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900">Thank You for Your Purchase!</h3>
 
-    <h3 class="text-2xl font-extrabold text-gray-900">Thank You for Your Purchase!</h3>
-    <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
-      We appreciate your support for the cooperative. Your order details have been recorded and sent to <strong id="thankyou-email" class="text-gray-900">your email</strong>.
-    </p>
-
-    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 my-4 text-left text-xs space-y-1.5">
-      <div class="flex justify-between gap-2">
-        <span class="text-gray-500">Order Reference:</span>
-        <span id="thankyou-order-ref" class="font-extrabold text-gray-900">#PENDING</span>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-gray-500">Member:</span>
-        <span id="thankyou-buyer" class="font-semibold text-gray-800 text-right">—</span>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-gray-500">Payment Method:</span>
-        <span id="thankyou-payment" class="font-semibold text-gray-800 text-right">—</span>
-      </div>
-      <div class="flex justify-between gap-2 pt-1 border-t border-gray-200/80">
-        <span class="text-gray-500 font-bold">Total Amount:</span>
-        <span id="thankyou-total" class="font-extrabold text-[#0BA652] text-sm">₱0.00</span>
-      </div>
+    <div class="mt-3 bg-emerald-100/80 border border-emerald-200 text-emerald-950 rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed">
+      Order <strong id="thankyou-order-ref">PAL-ORD</strong> recorded under Member <strong id="thankyou-member-summary">—</strong>! Total: <strong id="thankyou-total">₱0.00</strong>.
+      <p class="mt-2 font-semibold text-emerald-900">
+        Please check your email (<span id="thankyou-email" class="underline">your email</span>) for the full details of your order and its current status.
+      </p>
     </div>
 
     <button type="button"
             onclick="closeThankYouModal()"
-            class="w-full py-3 rounded-xl cta-emboss-primary text-white font-extrabold text-sm shadow-md">
-      Thank You — Done
+            class="mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-[#16b85c] to-[#089448] hover:from-[#12a752] hover:to-[#067e3c] text-white font-extrabold text-sm shadow-[0_6px_18px_rgba(11,166,82,0.3)] transition">
+      OK, Got It
     </button>
   </div>
 </div>
@@ -2553,7 +2513,7 @@
       const select = document.getElementById(`variant-select-${idx}`);
       const chosen = select ? prod.variants[Number(select.value || 0)] : prod.variants[0];
 
-      const itemPayload = {
+      window.addToCart({
         id: chosen.id,
         name: chosen.variant && chosen.variant !== "Standard"
           ? `${prod.name} (${chosen.variant})`
@@ -2563,9 +2523,7 @@
         price: Number(chosen.price || 0),
         category: prod.category,
         qty: 1
-      };
-
-      window.addToCart(itemPayload);
+      });
     };
 
     window.addToCart = function (item) {
@@ -2587,12 +2545,6 @@
       if (window.coopCart[index].qty <= 0) {
         window.coopCart.splice(index, 1);
       }
-      syncCartBadge();
-      renderCoopCartModal();
-    };
-
-    window.clearCoopCart = function () {
-      window.coopCart = [];
       syncCartBadge();
       renderCoopCartModal();
     };
@@ -2622,11 +2574,11 @@
       const modal = document.getElementById("order-thankyou-modal");
       if (!modal) return;
 
-      document.getElementById("thankyou-email").textContent = details.email || "your email";
-      document.getElementById("thankyou-order-ref").textContent = "#" + (details.orderRef || "ORD");
-      document.getElementById("thankyou-buyer").textContent = details.buyerName || "—";
-      document.getElementById("thankyou-payment").textContent = details.paymentMethod || "—";
+      document.getElementById("thankyou-order-ref").textContent = details.orderRef || "PAL-ORD";
+      document.getElementById("thankyou-member-summary").textContent =
+        `${details.memberId} (${details.buyerName})`;
       document.getElementById("thankyou-total").textContent = formatPeso(details.totalAmount || 0);
+      document.getElementById("thankyou-email").textContent = details.email || "your email";
 
       modal.classList.remove("hidden");
       modal.style.display = "flex";
@@ -2648,11 +2600,7 @@
       if (!listEl || !totalEl) return;
 
       if (!window.coopCart.length) {
-        listEl.innerHTML = `
-          <div class="text-center py-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
-            <p class="text-xs sm:text-sm font-bold text-gray-600">Your cart is empty</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Click "+ Add" on any store item to add it here.</p>
-          </div>`;
+        listEl.innerHTML = `<div class="py-6 text-center text-sm text-gray-400 font-medium">Your cart is empty.</div>`;
         totalEl.textContent = formatPeso(0);
         if (submitBtn) submitBtn.disabled = true;
         return;
@@ -2668,7 +2616,7 @@
         grandTotal += subtotal;
 
         return `
-          <div class="flex items-center justify-between gap-2.5 bg-gray-50 border border-gray-200/80 rounded-2xl p-3">
+          <div class="flex items-center justify-between gap-2.5 bg-gray-50 border border-gray-200 rounded-2xl p-3">
             <div class="min-w-0 flex-1">
               <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">${escapeAttr(item.name)}</p>
               <p class="text-[11px] text-gray-500">${formatPeso(price)} / ${escapeAttr(item.unit || "pc")}</p>
@@ -2695,14 +2643,13 @@
 
       const client = getSupabaseClientSafe();
       const submitBtn = document.getElementById("btn-submit-coop-order");
+      const statusBanner = document.getElementById("coop-checkout-status-banner");
 
       const memberId = document.getElementById("checkout-member-id").value.trim();
-      const phone = document.getElementById("checkout-phone").value.trim();
       const buyerName = document.getElementById("checkout-buyer-name").value.trim();
+      const phone = document.getElementById("checkout-phone").value.trim();
       const memberEmail = document.getElementById("checkout-email").value.trim();
       const paymentMethod = document.getElementById("checkout-payment").value;
-      const deliveryMethod = document.getElementById("checkout-delivery").value;
-      const notes = document.getElementById("checkout-notes").value.trim();
 
       const totalAmount = window.coopCart.reduce(
         (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
@@ -2711,22 +2658,23 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting...";
+        submitBtn.textContent = "Processing...";
       }
 
       try {
-        let orderRef = "ORD-" + Date.now().toString().slice(-6);
+        const year = new Date().getFullYear();
+        const randNum = Math.floor(100000 + Math.random() * 900000);
+        let orderRef = `PAL-ORD-${year}-${randNum}`;
 
         if (client) {
           const payload = {
+            order_number: orderRef,
             member_id: memberId,
             buyer_name: buyerName,
             member_name: buyerName,
             member_email: memberEmail,
             phone_number: phone,
             payment_method: paymentMethod,
-            delivery_method: deliveryMethod,
-            notes: notes,
             items: window.coopCart.map((i) => ({
               product_id: i.id,
               name: i.name,
@@ -2746,28 +2694,42 @@
             .single();
 
           if (error) throw error;
-          if (data && data.id) {
-            orderRef = String(data.id).slice(0, 8).toUpperCase();
+          if (data && data.order_number) {
+            orderRef = data.order_number;
           }
         }
 
-        window.clearCoopCart();
-        window.closeCartModal();
+        window.coopCart = [];
+        syncCartBadge();
+        renderCoopCartModal();
+
+        const confirmationText =
+          `Thank you for your purchase! Order ${orderRef} recorded under Member ${memberId} (${buyerName})! Total: ${formatPeso(totalAmount)}. Please check your email (${memberEmail}) for the details of your order and status.`;
+
+        if (statusBanner) {
+          statusBanner.textContent = confirmationText;
+          statusBanner.classList.remove("hidden");
+        }
 
         window.openThankYouModal({
           orderRef,
+          memberId,
           buyerName,
           email: memberEmail,
-          paymentMethod,
           totalAmount
         });
       } catch (err) {
         console.error("Failed to submit store order:", err);
-        alert("Unable to complete checkout: " + (err.message || err));
+        if (statusBanner) {
+          statusBanner.textContent = "Unable to complete checkout: " + (err.message || err);
+          statusBanner.classList.remove("hidden");
+        } else {
+          alert("Unable to complete checkout: " + (err.message || err));
+        }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Checkout Order";
+          submitBtn.textContent = "Proceed to Checkout";
         }
       }
     };
@@ -2884,7 +2846,7 @@
     });
   })();
 </script>
-
+    
     <!-- PAGE 8: MEMBER PORTAL & REGISTRATION -->
     <div id="page-portal" class="page-content hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
