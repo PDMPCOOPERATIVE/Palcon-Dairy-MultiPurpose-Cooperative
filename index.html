@@ -2160,9 +2160,9 @@
 <!-- PRODUCT IMAGE LIGHTBOX MODAL -->
 <div id="product-image-lightbox"
      style="display: none;"
-     class="fixed inset-0 z-[9999] bg-black/80 items-center justify-center p-3 sm:p-5 overflow-y-auto"
+     class="fixed inset-0 z-[9999] bg-black/80 items-center justify-center p-4 sm:p-6 overflow-y-auto"
      onclick="closeProductLightbox(event)">
-  <div class="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col p-4 sm:p-6 shadow-2xl my-auto"
+  <div class="relative bg-white rounded-2xl max-w-2xl w-full max-h-[calc(100dvh-2rem)] flex flex-col p-4 sm:p-6 shadow-2xl"
        onclick="event.stopPropagation()">
     <div class="flex items-center justify-between gap-4 pb-3 border-b border-gray-100 flex-shrink-0">
       <div>
@@ -2179,29 +2179,28 @@
       </button>
     </div>
 
-    <div class="mt-4 overflow-y-auto flex-1 flex flex-col items-center justify-center">
-      <div class="w-full flex items-center justify-center bg-gray-50 rounded-xl p-3 min-h-[220px]">
+    <div class="mt-4 overflow-y-auto flex-1 min-h-0 flex flex-col items-center justify-center">
+      <div class="w-full flex items-center justify-center bg-gray-50 rounded-xl p-3 min-h-[200px]">
         <img id="lightbox-img"
              src=""
              alt=""
-             class="max-h-[58dvh] w-auto max-w-full object-contain rounded-lg" />
+             class="max-h-[55dvh] w-auto max-w-full object-contain rounded-lg" />
       </div>
       <p id="lightbox-caption" class="mt-3 w-full text-xs sm:text-sm text-gray-600"></p>
     </div>
   </div>
 </div>
 
-<!-- YOUR COOP SHOPPING CART MODAL (ADAPTIVE & SCROLLABLE) -->
+<!-- YOUR COOP SHOPPING CART MODAL (FITS 100% VIEWPORT WITH FULL EDGES & SCROLLABLE BODY) -->
 <div id="coop-cart-modal"
      style="display: none;"
-     class="fixed inset-0 z-[9998] bg-black/60 items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
-     onclick="if (event.target === this) closeCartModal()">
-  <div class="bg-white w-full max-w-md max-h-[92dvh] rounded-3xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden my-auto"
+     class="fixed inset-0 z-[9998] bg-black/60 items-center justify-center p-4 sm:p-6">
+  <div class="bg-white w-full max-w-md max-h-[calc(100dvh-2rem)] rounded-3xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
        onclick="event.stopPropagation()">
 
-    <!-- Fixed Header -->
-    <div class="px-5 pt-5 pb-3.5 bg-white border-b border-gray-100 flex items-center justify-between flex-shrink-0">
-      <h3 class="font-extrabold text-lg sm:text-xl text-gray-900">Your Coop Shopping Cart</h3>
+    <!-- Pinned Header -->
+    <div class="px-5 pt-4 pb-3 bg-white border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+      <h3 class="font-extrabold text-lg text-gray-900">Your Coop Shopping Cart</h3>
       <button type="button"
               onclick="closeCartModal()"
               aria-label="Close shopping cart"
@@ -2210,60 +2209,60 @@
       </button>
     </div>
 
-    <!-- Scrollable Middle Area: Items + Member Form -->
+    <!-- Scrollable Middle Section -->
     <div class="px-5 py-4 overflow-y-auto flex-1 min-h-0 space-y-4 overscroll-contain">
 
       <!-- Cart Items -->
       <div id="coop-cart-items-list" class="space-y-2.5">
-        <div class="py-6 text-center text-sm text-gray-400 font-medium">
+        <div class="py-5 text-center text-sm text-gray-400 font-medium">
           Your cart is empty.
         </div>
       </div>
 
-      <p class="text-xs text-gray-400 leading-relaxed pt-1">
-        Required so this purchase is recorded directly to the member's cooperative account:
+      <p id="checkout-account-note" class="text-xs text-gray-500 leading-relaxed">
+        Recorded directly to the member's cooperative account:
       </p>
 
       <!-- Checkout Form -->
-      <form id="coop-checkout-form" onsubmit="submitCoopStoreOrder(event)" class="space-y-3.5">
+      <form id="coop-checkout-form" onsubmit="submitCoopStoreOrder(event)" class="space-y-3">
         <div>
-          <label for="checkout-member-id" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
-            MEMBER ID *
+          <label for="checkout-member-code" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1">
+            MEMBER ID / CODE *
           </label>
-          <input type="text" id="checkout-member-id" required placeholder="PALCON-1991-001"
-                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+          <input type="text" id="checkout-member-code" required placeholder="PALCON-1991-001"
+                 class="w-full px-3.5 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
         </div>
 
         <div>
-          <label for="checkout-buyer-name" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+          <label for="checkout-buyer-name" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1">
             COMPLETE NAME *
           </label>
           <input type="text" id="checkout-buyer-name" required placeholder="Member Complete Name"
-                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+                 class="w-full px-3.5 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
         </div>
 
         <div>
-          <label for="checkout-phone" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+          <label for="checkout-phone" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1">
             PHONE NUMBER *
           </label>
           <input type="tel" id="checkout-phone" required placeholder="09XXXXXXXXX"
-                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+                 class="w-full px-3.5 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
         </div>
 
         <div>
-          <label for="checkout-email" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+          <label for="checkout-email" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1">
             EMAIL ADDRESS (FOR ORDER DETAILS &amp; STATUS) *
           </label>
           <input type="email" id="checkout-email" required placeholder="member@example.com"
-                 class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+                 class="w-full px-3.5 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
         </div>
 
         <div>
-          <label for="checkout-payment" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1.5">
+          <label for="checkout-payment" class="block text-[11px] font-extrabold uppercase tracking-wider text-gray-600 mb-1">
             PAYMENT METHOD
           </label>
           <select id="checkout-payment" required
-                  class="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
+                  class="w-full px-3.5 py-2 text-sm text-gray-800 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652]">
             <option value="Deduct from Next Milk Payout (15th / 30th)">Deduct from Next Milk Payout (15th / 30th)</option>
             <option value="Cash on Pickup">Cash on Pickup</option>
             <option value="GCash">GCash</option>
@@ -2274,22 +2273,21 @@
       </form>
     </div>
 
-    <!-- Fixed Bottom Summary, Confirmation Banner & Checkout Button -->
-    <div class="px-5 pt-3 pb-5 bg-white border-t border-gray-100 flex-shrink-0 space-y-3">
-      <div class="flex items-center justify-between pt-1">
+    <!-- Pinned Bottom Summary, Confirmation Banner & Button -->
+    <div class="px-5 pt-3 pb-4 bg-white border-t border-gray-100 flex-shrink-0 space-y-2.5">
+      <div class="flex items-center justify-between">
         <span class="text-sm sm:text-base font-extrabold text-gray-900">Total Amount:</span>
         <span id="coop-cart-total" class="text-lg sm:text-xl font-extrabold text-[#0BA652]">₱0.00</span>
       </div>
 
-      <!-- Post-Checkout Confirmation Prompt Banner -->
       <div id="coop-checkout-status-banner"
-           class="hidden bg-emerald-100/90 border border-emerald-200 text-emerald-950 rounded-2xl px-4 py-3 text-center text-xs leading-relaxed font-medium">
+           class="hidden bg-emerald-100/90 border border-emerald-200 text-emerald-950 rounded-2xl px-3.5 py-2.5 text-center text-xs leading-relaxed font-medium">
       </div>
 
       <button type="submit"
               form="coop-checkout-form"
               id="btn-submit-coop-order"
-              class="w-full py-3.5 rounded-2xl bg-gradient-to-b from-[#16b85c] to-[#089448] hover:from-[#12a752] hover:to-[#067e3c] text-white font-extrabold text-sm sm:text-base shadow-[0_6px_18px_rgba(11,166,82,0.35)] active:translate-y-0.5 transition disabled:opacity-50">
+              class="w-full py-3 rounded-2xl bg-gradient-to-b from-[#16b85c] to-[#089448] hover:from-[#12a752] hover:to-[#067e3c] text-white font-extrabold text-sm sm:text-base shadow-[0_6px_18px_rgba(11,166,82,0.35)] active:translate-y-0.5 transition disabled:opacity-50">
         Proceed to Checkout
       </button>
     </div>
@@ -2300,9 +2298,8 @@
 <!-- THANK YOU FOR YOUR PURCHASE PROMPT MODAL -->
 <div id="order-thankyou-modal"
      style="display: none;"
-     class="fixed inset-0 z-[10000] bg-black/70 items-center justify-center p-3 sm:p-5 overflow-y-auto"
-     onclick="if (event.target === this) closeThankYouModal()">
-  <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl p-6 text-center shadow-2xl border border-emerald-100 my-auto"
+     class="fixed inset-0 z-[10000] bg-black/70 items-center justify-center p-4 sm:p-6">
+  <div class="bg-white w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl p-6 text-center shadow-2xl border border-emerald-100"
        onclick="event.stopPropagation()">
 
     <div class="w-14 h-14 rounded-full bg-emerald-100 text-[#0BA652] flex items-center justify-center mx-auto mb-3">
@@ -2316,7 +2313,7 @@
     <div class="mt-3 bg-emerald-100/80 border border-emerald-200 text-emerald-950 rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed">
       Order <strong id="thankyou-order-ref">PAL-ORD</strong> recorded under Member <strong id="thankyou-member-summary">—</strong>! Total: <strong id="thankyou-total">₱0.00</strong>.
       <p class="mt-2 font-semibold text-emerald-900">
-        Please check your email (<span id="thankyou-email" class="underline">your email</span>) for the full details of your order and its current status.
+        Please check your email (<span id="thankyou-email" class="underline">your email</span>) for the details of your order and status.
       </p>
     </div>
 
@@ -2355,6 +2352,90 @@
       if (typeof sb !== "undefined" && sb) return sb;
       if (window.supabaseClient) return window.supabaseClient;
       return null;
+    }
+
+    function getSignedInMemberProfile() {
+      const candidates = [
+        window.currentMember,
+        window.loggedInMember,
+        window.activeMember,
+        window.currentUser
+      ].filter((obj) => obj && typeof obj === "object");
+
+      for (const src of candidates) {
+        const profile = src.member || src.profile || src;
+        const memberCode = profile.member_code || profile.memberCode || src.member_code || "";
+        const fullName = profile.full_name || profile.member_name || profile.name || "";
+        const phone = profile.phone || profile.phone_number || profile.contact_number || "";
+        const email = profile.email || profile.member_email || "";
+        const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(profile.id || ""))
+          ? String(profile.id)
+          : null;
+
+        if (memberCode || fullName || email) {
+          return { memberCode, fullName, phone, email, memberId: uuid };
+        }
+      }
+
+      try {
+        for (const key of Object.keys(localStorage)) {
+          if (/member|user|session|palcon|coop/i.test(key)) {
+            const raw = localStorage.getItem(key);
+            if (!raw || !raw.startsWith("{")) continue;
+            const parsed = JSON.parse(raw);
+            const p = parsed?.member || parsed?.user || parsed;
+            if (p && (p.member_code || p.full_name || p.email)) {
+              const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id || ""))
+                ? String(p.id)
+                : null;
+              return {
+                memberCode: p.member_code || "",
+                fullName: p.full_name || p.member_name || p.name || "",
+                phone: p.phone || p.phone_number || "",
+                email: p.email || p.member_email || "",
+                memberId: uuid
+              };
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore storage read errors
+      }
+
+      return { memberCode: "", fullName: "", phone: "", email: "", memberId: null };
+    }
+
+    function autofillMemberCheckoutFields() {
+      const profile = getSignedInMemberProfile();
+      const codeEl = document.getElementById("checkout-member-code");
+      const nameEl = document.getElementById("checkout-buyer-name");
+      const phoneEl = document.getElementById("checkout-phone");
+      const emailEl = document.getElementById("checkout-email");
+      const noteEl = document.getElementById("checkout-account-note");
+
+      let autofilledAny = false;
+      if (codeEl && profile.memberCode && !codeEl.value.trim()) {
+        codeEl.value = profile.memberCode;
+        autofilledAny = true;
+      }
+      if (nameEl && profile.fullName && !nameEl.value.trim()) {
+        nameEl.value = profile.fullName;
+        autofilledAny = true;
+      }
+      if (phoneEl && profile.phone && !phoneEl.value.trim()) {
+        phoneEl.value = profile.phone;
+        autofilledAny = true;
+      }
+      if (emailEl && profile.email && !emailEl.value.trim()) {
+        emailEl.value = profile.email;
+        autofilledAny = true;
+      }
+
+      if (noteEl) {
+        noteEl.textContent = autofilledAny
+          ? "Auto-filled from your signed-in member account (you can still edit if needed):"
+          : "Required so this purchase is recorded directly to the member's cooperative account:";
+      }
     }
 
     function syncCartBadge() {
@@ -2552,6 +2633,7 @@
     window.openCartModal = function () {
       const modal = document.getElementById("coop-cart-modal");
       if (!modal) return;
+      autofillMemberCheckoutFields();
       renderCoopCartModal();
       modal.classList.remove("hidden");
       modal.style.display = "flex";
@@ -2576,7 +2658,7 @@
 
       document.getElementById("thankyou-order-ref").textContent = details.orderRef || "PAL-ORD";
       document.getElementById("thankyou-member-summary").textContent =
-        `${details.memberId} (${details.buyerName})`;
+        `${details.memberCode} (${details.buyerName})`;
       document.getElementById("thankyou-total").textContent = formatPeso(details.totalAmount || 0);
       document.getElementById("thankyou-email").textContent = details.email || "your email";
 
@@ -2600,7 +2682,7 @@
       if (!listEl || !totalEl) return;
 
       if (!window.coopCart.length) {
-        listEl.innerHTML = `<div class="py-6 text-center text-sm text-gray-400 font-medium">Your cart is empty.</div>`;
+        listEl.innerHTML = `<div class="py-5 text-center text-sm text-gray-400 font-medium">Your cart is empty.</div>`;
         totalEl.textContent = formatPeso(0);
         if (submitBtn) submitBtn.disabled = true;
         return;
@@ -2642,10 +2724,11 @@
       if (!window.coopCart.length) return;
 
       const client = getSupabaseClientSafe();
+      const profile = getSignedInMemberProfile();
       const submitBtn = document.getElementById("btn-submit-coop-order");
       const statusBanner = document.getElementById("coop-checkout-status-banner");
 
-      const memberId = document.getElementById("checkout-member-id").value.trim();
+      const memberCode = document.getElementById("checkout-member-code").value.trim();
       const buyerName = document.getElementById("checkout-buyer-name").value.trim();
       const phone = document.getElementById("checkout-phone").value.trim();
       const memberEmail = document.getElementById("checkout-email").value.trim();
@@ -2668,12 +2751,14 @@
 
         if (client) {
           const payload = {
-            order_number: orderRef,
-            member_id: memberId,
-            buyer_name: buyerName,
+            order_ref: orderRef,
+            member_id: profile.memberId,
+            member_code: memberCode,
+            buyer_identifier: memberCode,
             member_name: buyerName,
+            buyer_name: buyerName,
+            buyer_phone: phone,
             member_email: memberEmail,
-            phone_number: phone,
             payment_method: paymentMethod,
             items: window.coopCart.map((i) => ({
               product_id: i.id,
@@ -2694,8 +2779,8 @@
             .single();
 
           if (error) throw error;
-          if (data && data.order_number) {
-            orderRef = data.order_number;
+          if (data && data.order_ref) {
+            orderRef = data.order_ref;
           }
         }
 
@@ -2704,7 +2789,7 @@
         renderCoopCartModal();
 
         const confirmationText =
-          `Thank you for your purchase! Order ${orderRef} recorded under Member ${memberId} (${buyerName})! Total: ${formatPeso(totalAmount)}. Please check your email (${memberEmail}) for the details of your order and status.`;
+          `Thank you for your purchase! Order ${orderRef} recorded under Member ${memberCode} (${buyerName})! Total: ${formatPeso(totalAmount)}. Please check your email (${memberEmail}) for the details of your order and status.`;
 
         if (statusBanner) {
           statusBanner.textContent = confirmationText;
@@ -2713,7 +2798,7 @@
 
         window.openThankYouModal({
           orderRef,
-          memberId,
+          memberCode,
           buyerName,
           email: memberEmail,
           totalAmount
