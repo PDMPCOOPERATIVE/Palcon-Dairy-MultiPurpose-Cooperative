@@ -1652,137 +1652,185 @@
       </div>
     </div>
 
-    <!-- HERO SECTION (MATCHING PAGE 1 HOME PAGE LAYOUT) -->
-      <section class="hero-bg-gradient pt-8 pb-12 md:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ================= PAGE 5: YOUTH HUB ================= -->
+<div id="page-youth" class="page-content hidden">
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+  <!-- HERO SECTION (CENTERED 6-IMAGE FADE SLIDESHOW + ACADEMIC & DAIRY PROMOTION) -->
+  <section class="hero-bg-gradient pt-8 pb-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-            <!-- Left Hero Content -->
-            <div class="lg:col-span-6 space-y-6">
+      <!-- Centered Hero Header & Actions -->
+      <div class="text-center max-w-3xl mx-auto space-y-6">
 
-              <!-- Badge -->
-              <div class="inline-flex items-center gap-2 bg-[#dbeee1] text-[#11533c] font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-brand-200">
-                <i data-lucide="graduation-cap" class="w-4 h-4 text-[#0BA652]"></i>
-                <span id="youth-badge">ACADEMIC EXCELLENCE &amp; DAIRY ADVOCACY</span>
-              </div>
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-[#dbeee1] text-[#11533c] font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-brand-200">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-[#0BA652]"></i>
+          <span id="youth-badge">ACADEMIC EXCELLENCE &amp; DAIRY ADVOCACY</span>
+        </div>
 
-              <!-- Main Title -->
-              <h2 id="youth-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f3d2e] leading-[1.15] tracking-tight">
-                Championing Youth Excellence &amp; the Dairy Industry
-              </h2>
+        <!-- Main Title -->
+        <h2 id="youth-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f3d2e] leading-[1.15] tracking-tight">
+          Supporting Youth Academic Excellence &amp; Inspiring the Next Dairy Generation
+        </h2>
 
-              <!-- Description -->
-              <p id="youth-desc" class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-xl">
-                Palcon Dairy Multi-Purpose Cooperative supports students in achieving academic excellence while serving as a helping hand to introduce and promote the dairy industry to the youth.
-              </p>
+        <!-- Description -->
+        <p id="youth-desc" class="text-gray-600 text-base sm:text-lg leading-relaxed">
+          Palcon Dairy Multi-Purpose Cooperative helps students excel academically through real-world research, OJT, and innovation—while serving as a helping hand to introduce and promote local dairy farming to the youth.
+        </p>
 
-              <!-- CTA Action Buttons -->
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <button onclick="switchTab('portal'); showPortalSubTab('register');" class="cta-emboss-primary text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-full flex items-center justify-center gap-2">
-                  <i data-lucide="user-plus" class="w-5 h-5"></i>
-                  <span>Join Youth Fellowship</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
-                </button>
+        <!-- Centered CTA Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <button onclick="switchTab('portal'); showPortalSubTab('register');" class="cta-emboss-primary text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-full flex items-center justify-center gap-2 w-full sm:w-auto">
+            <i data-lucide="user-plus" class="w-5 h-5"></i>
+            <span>Join Youth Fellowship</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+          </button>
 
-                <button onclick="switchTab('gallery')" class="cta-emboss-light text-[#098541] font-bold text-sm sm:text-base px-6 py-3.5 rounded-full flex items-center justify-center gap-2">
-                  <i data-lucide="images" class="w-5 h-5"></i>
-                  <span>Explore Farm Projects</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
-                </button>
-              </div>
+          <button onclick="switchTab('gallery')" class="cta-emboss-light text-[#098541] font-bold text-sm sm:text-base px-6 py-3.5 rounded-full flex items-center justify-center gap-2 w-full sm:w-auto">
+            <i data-lucide="images" class="w-5 h-5"></i>
+            <span>Explore Farm Projects</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
 
-            </div>
+      </div>
 
-            <!-- Right Hero Visual Frame with Floating Glassmorphism Overlay -->
-            <div class="lg:col-span-6 relative mt-4 lg:mt-0">
-              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white h-[360px] sm:h-[420px] bg-brand-900 group">
-                <img
-                  src="palcon-training.jpg"
-                  alt="Youth Agri-Entrepreneurship Program and Dairy Training"
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
-                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/0BA652/ffffff?text=Youth+Academic+%26+Dairy+Support';"
-                />
+      <!-- Centered Hero Visual Frame with 6 Fading Images -->
+      <div class="max-w-4xl mx-auto relative">
+        <div id="youth-fade-container" class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white h-[340px] sm:h-[440px] md:h-[480px] bg-brand-900">
 
-                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent z-[3] pointer-events-none"></div>
+          <img
+            src="youth-slide-1.jpg"
+            alt="Academic research support for students at PALCON Dairy MPC"
+            class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-1000 ease-in-out z-[2]"
+            onerror="this.onerror=null; this.src='https://placehold.co/1000x600/0BA652/ffffff?text=youth-slide-1.jpg+(Academic+Research+Support)';"
+          />
 
-                <div class="absolute bottom-4 left-4 right-4 z-[5] bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-100/80 shadow-lg">
-                  <div class="grid grid-cols-2 divide-x divide-emerald-100">
+          <img
+            src="youth-slide-2.jpg"
+            alt="Students on cooperative OJT immersion at PALCON Dairy MPC"
+            class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-in-out z-[1]"
+            onerror="this.onerror=null; this.src='https://placehold.co/1000x600/098541/ffffff?text=youth-slide-2.jpg+(Cooperative+OJT+Immersion)';"
+          />
 
-                    <div class="flex items-center gap-3 pr-2 sm:pr-4">
-                      <div class="w-11 h-11 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
-                        <i data-lucide="users" class="w-6 h-6 text-[#0BA652]"></i>
-                      </div>
-                      <div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-brand-900 tracking-tight">45+</div>
-                        <div class="text-xs font-semibold text-gray-500" id="youth-stat">Youth Agri-Fellows</div>
-                      </div>
-                    </div>
+          <img
+            src="youth-slide-3.jpg"
+            alt="Promoting dairy farming to youth through hands-on farm visits"
+            class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-in-out z-[1]"
+            onerror="this.onerror=null; this.src='https://placehold.co/1000x600/11533c/ffffff?text=youth-slide-3.jpg+(Youth+Dairy+Farm+Exposure)';"
+          />
 
-                    <div class="flex items-center gap-3 pl-3 sm:pl-6">
-                      <div class="w-11 h-11 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-6 h-6 text-[#0BA652]"></i>
-                      </div>
-                      <div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-brand-900 tracking-tight" id="youth-hero-score">0 / 4</div>
-                        <div class="text-xs font-semibold text-gray-500">Trivia Challenge Score</div>
-                      </div>
-                    </div>
+          <img
+            src="youth-slide-4.jpg"
+            alt="Student IT system project for cooperative operations"
+            class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-in-out z-[1]"
+            onerror="this.onerror=null; this.src='https://placehold.co/1000x600/0BA652/ffffff?text=youth-slide-4.jpg+(Student+Capstone+%26+Tech)';"
+          />
 
-                  </div>
-                </div>
+          <img
+            src="youth-slide-5.jpg"
+            alt="Fresh dairy nutrition and youth agri-learning"
+            class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-in-out z-[1]"
+            onerror="this.onerror=null; this.src='https://placehold.co/1000x600/098541/ffffff?text=youth-slide-5.jpg+(Dairy+Nutrition+%26+Youth)';"
+          />
 
-              </div>
-            </div>
+          <img
+            src="youth-slide-6.jpg"
+            alt="Youth and cooperative partnership in Quezon"
+            class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-in-out z-[1]"
+            onerror="this.onerror=null; this.src='https://placehold.co/1000x600/11533c/ffffff?text=youth-slide-6.jpg+(Youth+%26+Dairy+Future)';"
+          />
 
+          <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent z-[3] pointer-events-none"></div>
+
+          <!-- Slide Dots -->
+          <div class="absolute top-4 right-4 z-[6] flex items-center gap-1.5 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
+            <button type="button" onclick="selectYouthSlide(0)" class="youth-slide-dot w-2.5 h-2.5 rounded-full bg-white transition-all" aria-label="Image 1"></button>
+            <button type="button" onclick="selectYouthSlide(1)" class="youth-slide-dot w-2 h-2 rounded-full bg-white/50 transition-all" aria-label="Image 2"></button>
+            <button type="button" onclick="selectYouthSlide(2)" class="youth-slide-dot w-2 h-2 rounded-full bg-white/50 transition-all" aria-label="Image 3"></button>
+            <button type="button" onclick="selectYouthSlide(3)" class="youth-slide-dot w-2 h-2 rounded-full bg-white/50 transition-all" aria-label="Image 4"></button>
+            <button type="button" onclick="selectYouthSlide(4)" class="youth-slide-dot w-2 h-2 rounded-full bg-white/50 transition-all" aria-label="Image 5"></button>
+            <button type="button" onclick="selectYouthSlide(5)" class="youth-slide-dot w-2 h-2 rounded-full bg-white/50 transition-all" aria-label="Image 6"></button>
           </div>
 
-          <!-- KEY FEATURE CARDS BAR (MATCHING PAGE 1 HOME PAGE LAYOUT) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+          <!-- Floating Glassmorphism Stats Overlay -->
+          <div class="absolute bottom-4 left-4 right-4 z-[5] bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-emerald-100/80 shadow-lg">
+            <div class="grid grid-cols-2 divide-x divide-emerald-100">
 
-            <div class="bg-[#e8f3ec] rounded-2xl p-6 border border-[#d2e6d9] hover:border-brand-400 hover:shadow-md transition flex items-center justify-between group">
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center shrink-0 border border-brand-200">
-                  <i data-lucide="book-open" class="w-6 h-6 text-[#0BA652]"></i>
+              <div class="flex items-center gap-3 pr-2 sm:pr-4">
+                <div class="w-11 h-11 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-6 h-6 text-[#0BA652]"></i>
                 </div>
                 <div>
-                  <h3 class="font-bold text-brand-900 text-base sm:text-lg group-hover:text-[#0BA652] transition">Academic &amp; Research Support</h3>
-                  <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Helping students excel in theses, research studies, and academic projects by providing real cooperative insights and guidance.</p>
+                  <div class="text-xl sm:text-2xl font-extrabold text-brand-900 tracking-tight">45+</div>
+                  <div class="text-xs font-semibold text-gray-500" id="youth-stat">Student Fellows &amp; Learners</div>
                 </div>
               </div>
-              <span class="text-xs font-bold text-[#0BA652] shrink-0 ml-2">Academe</span>
-            </div>
 
-            <div class="bg-[#e8f3ec] rounded-2xl p-6 border border-[#d2e6d9] hover:border-brand-400 hover:shadow-md transition flex items-center justify-between group">
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center shrink-0 border border-brand-200">
-                  <i data-lucide="milk" class="w-6 h-6 text-[#0BA652]"></i>
+              <div class="flex items-center gap-3 pl-3 sm:pl-6">
+                <div class="w-11 h-11 rounded-full bg-brand-100 flex items-center justify-center shrink-0">
+                  <i data-lucide="award" class="w-6 h-6 text-[#0BA652]"></i>
                 </div>
                 <div>
-                  <h3 class="font-bold text-brand-900 text-base sm:text-lg group-hover:text-[#0BA652] transition">Dairy Industry Immersion</h3>
-                  <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Promoting dairy farming to young learners through hands-on farm exposure, cooperative management OJT, and practical field learning.</p>
+                  <div class="text-xl sm:text-2xl font-extrabold text-brand-900 tracking-tight" id="youth-hero-score">0 / 4</div>
+                  <div class="text-xs font-semibold text-gray-500">Trivia Challenge Score</div>
                 </div>
               </div>
-              <span class="text-xs font-bold text-[#0BA652] shrink-0 ml-2">OJT</span>
-            </div>
 
-            <div class="bg-[#e8f3ec] rounded-2xl p-6 border border-[#d2e6d9] hover:border-brand-400 hover:shadow-md transition flex items-center justify-between group">
-              <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center shrink-0 border border-brand-200">
-                  <i data-lucide="lightbulb" class="w-6 h-6 text-[#0BA652]"></i>
-                </div>
-                <div>
-                  <h3 class="font-bold text-brand-900 text-base sm:text-lg group-hover:text-[#0BA652] transition">Youth Innovation &amp; Mentorship</h3>
-                  <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Encouraging young innovators to create practical solutions for cooperative operations and sustainable dairy enterprises.</p>
-                </div>
-              </div>
-              <span class="text-xs font-bold text-[#0BA652] shrink-0 ml-2">Mentors</span>
             </div>
-
           </div>
 
         </div>
-      </section>
+      </div>
+
+      <!-- NEW IDEAS: ACADEMIC EXCELLENCE & PROMOTING THE DAIRY INDUSTRY TO YOUTH -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+
+        <div class="bg-[#e8f3ec] rounded-2xl p-6 border border-[#d2e6d9] hover:border-brand-400 hover:shadow-md transition flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center shrink-0 border border-brand-200">
+              <i data-lucide="book-open-check" class="w-6 h-6 text-[#0BA652]"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-900 text-base sm:text-lg group-hover:text-[#0BA652] transition">Thesis &amp; Capstone Real-Data Aid</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Helping students achieve academic excellence by opening cooperative data, financial case studies, and real system challenges for theses and capstones.</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-[#0BA652] shrink-0 ml-2">Academe</span>
+        </div>
+
+        <div class="bg-[#e8f3ec] rounded-2xl p-6 border border-[#d2e6d9] hover:border-brand-400 hover:shadow-md transition flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center shrink-0 border border-brand-200">
+              <i data-lucide="milk" class="w-6 h-6 text-[#0BA652]"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-900 text-base sm:text-lg group-hover:text-[#0BA652] transition">Young-Learner Dairy Discovery</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Promoting local dairy to the youth through guided farm exposure, milk quality learning, and practical cooperative management OJT.</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-[#0BA652] shrink-0 ml-2">Dairy</span>
+        </div>
+
+        <div class="bg-[#e8f3ec] rounded-2xl p-6 border border-[#d2e6d9] hover:border-brand-400 hover:shadow-md transition flex items-center justify-between group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center shrink-0 border border-brand-200">
+              <i data-lucide="sprout" class="w-6 h-6 text-[#0BA652]"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-900 text-base sm:text-lg group-hover:text-[#0BA652] transition">Youth Dairy Enterprise Mentors</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Guiding young innovators to see dairy and cooperative work as a viable, modern career through mentorship and practical project collaboration.</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-[#0BA652] shrink-0 ml-2">Mentors</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</div>
 
       <!-- ================= NEW: YOUTH & ACADEME ENGAGEMENTS SECTION ================= -->
       <section class="py-14 bg-white border-t border-brand-100">
