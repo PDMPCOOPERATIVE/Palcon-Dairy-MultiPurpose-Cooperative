@@ -3302,42 +3302,6 @@
         }
       }
     });
-    
-    let youthCurrentSlide = 0;
-    let youthFadeInterval = null;
-
-    function renderYouthSlide(index) {
-      const slides = document.querySelectorAll('.youth-hero-slide');
-      const dots = document.querySelectorAll('.youth-slide-dot');
-      if (!slides.length) return;
-
-      youthCurrentSlide = (index + slides.length) % slides.length;
-
-      slides.forEach((img, idx) => {
-        const active = idx === youthCurrentSlide;
-        img.classList.toggle('opacity-100', active);
-        img.classList.toggle('z-[2]', active);
-        img.classList.toggle('opacity-0', !active);
-        img.classList.toggle('z-[1]', !active);
-      });
-
-      dots.forEach((dot, idx) => {
-        const active = idx === youthCurrentSlide;
-        dot.classList.toggle('w-2.5', active);
-        dot.classList.toggle('bg-white', active);
-        dot.classList.toggle('w-2', !active);
-        dot.classList.toggle('bg-white/50', !active);
-      });
-    }
-
-    function selectYouthSlide(index) {
-      renderYouthSlide(index);
-      clearInterval(youthFadeInterval);
-      youthFadeInterval = setInterval(() => renderYouthSlide(youthCurrentSlide + 1), 4000);
-    }
-
-    if (document.querySelectorAll('.youth-hero-slide').length > 1) {
-      youthFadeInterval = setInterval(() => renderYouthSlide(youthCurrentSlide + 1), 4000);
-    }
   </script>
 </body>
+</html>
