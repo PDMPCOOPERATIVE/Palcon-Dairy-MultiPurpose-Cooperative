@@ -2259,7 +2259,7 @@
       <!-- Search Input -->
       <div class="relative flex-1">
         <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input type="text" id="store-search-input" onkeyup="filterStoreItems()" placeholder="Search feeds, equipment, basic goods, vet supplies..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition">
+        <input type="text" id="store-search-input" oninput="filterStoreItems()" placeholder="Search feeds, equipment, basic goods, vet supplies..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition">
       </div>
 
       <!-- Category Filter Pills -->
@@ -2576,28 +2576,29 @@
     }
 
     window.loadCoopStoreProducts = async function () {
-      const client = getSupabaseClientSafe();
-      const banner = document.getElementById("store-status-banner");
-      if (!client) return;
+  const client = getSupabaseClientSafe() || (typeof sb !== "undefined" ? sb : null);
+  const banner = document.getElementById("store-status-banner");
+  if (!client) return;
 
-      const { data, error } = await client
-        .from("store_products")
-        .select("*")
-        .order("name", { ascending: true });
+  const { data, error } = await client
+    .from("store_products")
+    .select("*")
+    .eq("is_active", true)
+    .order("name", { ascending: true });
 
-      if (error) {
-        console.error("Failed to load store_products:", error);
-        if (banner) {
-          banner.textContent = "Unable to load store inventory: " + error.message;
-          banner.classList.remove("hidden");
-        }
-        return;
-      }
+  if (error) {
+    console.error("Failed to load store_products:", error);
+    if (banner) {
+      banner.textContent = "Unable to load store inventory: " + error.message;
+      banner.classList.remove("hidden");
+    }
+    return;
+  }
 
-      if (banner) banner.classList.add("hidden");
-      allStoreProducts = data || [];
-      window.renderCoopStoreCards(allStoreProducts);
-    };
+  if (banner) banner.classList.add("hidden");
+  allStoreProducts = data || [];
+  window.filterStoreItems();
+};
 
     window.renderCoopStoreCards = function (products) {
       const grid = document.getElementById("coop-store-grid");
@@ -4040,9 +4041,9 @@
         mobileMenu.classList.add('hidden');
       }
 
-      if (pageId === 'store' && storeCatalog.length === 0) {
-        loadStoreCatalog();
-      }
+      if (pageId === 'store' && typeof window.loadCoopStoreProducts === 'function') {
+  window.loadCoopStoreProducts();
+    }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
