@@ -4802,6 +4802,8 @@
       const radioNew = document.getElementById('radio-reg-new');
       const radioExist = document.getElementById('radio-reg-existing');
 
+      clearAuthForms();
+
       if (mode === 'new') {
         formNew.classList.remove('hidden');
         formExist.classList.add('hidden');
@@ -4815,6 +4817,19 @@
         btnNew.className = "p-4 rounded-2xl border-2 border-gray-200 hover:border-[#0BA652] bg-white text-left transition flex items-start gap-3";
         if (radioExist) radioExist.checked = true;
       }
+    }
+
+    function clearAuthForms() {
+      const formIds = ['form-member-signin', 'form-reg-new', 'form-reg-existing'];
+      formIds.forEach((id) => {
+        const form = document.getElementById(id);
+        if (form) {
+          form.reset();
+          form.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea').forEach((el) => {
+            el.value = '';
+          });
+        }
+      });
     }
 
     async function handleNewMemberSubmit(e) {
@@ -4852,7 +4867,6 @@
           if (checkError) throw checkError;
 
           if (emailExists) {
-            document.getElementById('reg-new-email')?.focus();
             throw new Error('This email address is already registered or has a pending application. Please use a different email address or sign in.');
           }
         }
@@ -4880,7 +4894,6 @@
           throw error;
         }
 
-        document.getElementById('form-reg-new').reset();
         alertBox.className = 'mt-4 p-4 rounded-xl bg-green-100 text-green-800 text-sm font-semibold text-center';
         alertBox.innerText = 'Membership application submitted! Our Board & Membership Committee will contact you for orientation.';
       } catch (err) {
@@ -4888,6 +4901,7 @@
         alertBox.className = 'mt-4 p-4 rounded-xl bg-red-100 text-red-800 text-sm font-semibold text-center';
         alertBox.innerText = `Submission failed: ${err.message || 'Please check your details and try again.'}`;
       } finally {
+        clearAuthForms();
         if (btn) {
           btn.disabled = false;
           btn.innerText = 'Submit Membership Application';
