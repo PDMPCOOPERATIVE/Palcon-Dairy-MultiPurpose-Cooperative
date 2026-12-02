@@ -4841,6 +4841,23 @@
       try {
         if (!sb) throw new Error('Database client not initialized.');
 
+        // 1. Normalize email and check if it is already used in members or membership_applications
+        if (payload.email) {
+          payload.email = payload.email.trim().toLowerCase();
+
+          const { data: emailExists, error: checkError } = await sb.rpc('is_email_already_registered', {
+            check_email: payload.email
+          });
+
+          if (checkError) throw checkError;
+
+          if (emailExists) {
+            document.getElementById('reg-new-email')?.focus();
+            throw new Error('This email address is already registered or has a pending application. Please use a different email address or sign in.');
+          }
+        }
+
+        // 2. Insert into membership_applications
         let { error } = await sb.from('membership_applications').insert([payload]);
         if (error && /column .*address.* does not exist/i.test(error.message || '')) {
           const fallbackPayload = {
@@ -4854,7 +4871,14 @@
           const retryRes = await sb.from('membership_applications').insert([fallbackPayload]);
           error = retryRes.error;
         }
-        if (error) throw error;
+
+        // 3. Catch database-level duplicate email errors cleanly
+        if (error) {
+          if (error.code === '23505') {
+            throw new Error('This email address is already registered. Please use another email address.');
+          }
+          throw error;
+        }
 
         document.getElementById('form-reg-new').reset();
         alertBox.className = 'mt-4 p-4 rounded-xl bg-green-100 text-green-800 text-sm font-semibold text-center';
