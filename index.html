@@ -8328,6 +8328,34 @@
       loadStoreCatalog();
       loadPublicFarmerStories();
 
+      // Redirect directly to Existing Member Activation when opened from approval email link
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('tab') === 'register') {
+        document.getElementById('portal-dashboard-view')?.classList.add('hidden');
+        document.getElementById('portal-auth-view')?.classList.remove('hidden');
+        switchTab('portal');
+        if (typeof showPortalSubTab === 'function') {
+          showPortalSubTab('register');
+        }
+        const existingRadio = document.querySelector('input[type="radio"][value="existing"], #reg-type-existing');
+        if (existingRadio) {
+          existingRadio.checked = true;
+          existingRadio.dispatchEvent(new Event('change', { bubbles: true }));
+          existingRadio.click();
+        }
+        const memberIdParam = urlParams.get('member_id');
+        const emailParam = urlParams.get('email');
+        if (memberIdParam) {
+          const idInput = document.querySelector('input[placeholder*="PALCON-1991"]');
+          if (idInput) idInput.value = memberIdParam;
+        }
+        if (emailParam) {
+          const emailInput = document.querySelector('input[placeholder="you@email.com"]');
+          if (emailInput) emailInput.value = emailParam;
+        }
+        history.replaceState(null, '', window.location.pathname);
+      }
+
       // 10. Hero Multi-Image Transition Slideshow
       (function initHeroSlideshow() {
         const carousel = document.getElementById('hero-carousel');
