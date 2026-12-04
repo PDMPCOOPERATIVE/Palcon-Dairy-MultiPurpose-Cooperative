@@ -8342,6 +8342,22 @@
       loadStoreCatalog();
       loadPublicFarmerStories();
 
+      // Handle direct link from approval email (?tab=register&mode=existing)
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('tab') === 'register') {
+        switchTab('portal');
+        if (typeof showPortalSubTab === 'function') {
+          showPortalSubTab('register');
+        }
+
+        if (urlParams.get('mode') === 'existing') {
+          const existingOption = document.querySelector('input[value="existing"]');
+          if (existingOption) {
+            existingOption.checked = true;
+            existingOption.dispatchEvent(new Event('change'));
+          }
+        }
+      }
       // 10. Hero Multi-Image Transition Slideshow
       (function initHeroSlideshow() {
         const carousel = document.getElementById('hero-carousel');
