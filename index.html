@@ -9080,7 +9080,7 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     if (document.querySelectorAll('.youth-hero-slide').length > 1) {
       youthFadeInterval = setInterval(() => renderYouthSlide(youthCurrentSlide + 1), 4000);
     }
-    function togglePasswordVisibility(inputId, btn) {
+   function togglePasswordVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
       if (!input) return;
       const isHidden = input.type === 'password';
@@ -9089,115 +9089,115 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
       btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
       if (window.lucide) lucide.createIcons();
     }
-    <script>
-  (function initHeroCarousel() {
-    const carousel = document.getElementById('hero-carousel');
-    if (!carousel) return;
 
-    const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
-    const dotsContainer = document.getElementById('hero-carousel-dots');
-    const prevBtn = document.getElementById('hero-prev-btn');
-    const nextBtn = document.getElementById('hero-next-btn');
+    (function initHeroCarousel() {
+      const carousel = document.getElementById('hero-carousel');
+      if (!carousel) return;
 
-    if (slides.length <= 1) return;
+      const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
+      const dotsContainer = document.getElementById('hero-carousel-dots');
+      const prevBtn = document.getElementById('hero-prev-btn');
+      const nextBtn = document.getElementById('hero-next-btn');
 
-    let currentIndex = slides.findIndex((slide) => slide.classList.contains('active'));
-    if (currentIndex < 0) currentIndex = 0;
+      if (slides.length <= 1) return;
 
-    let autoplayTimer = null;
-    const INTERVAL_MS = 5000;
+      let currentIndex = slides.findIndex((slide) => slide.classList.contains('active'));
+      if (currentIndex < 0) currentIndex = 0;
 
-    function renderDots() {
-      if (!dotsContainer) return;
-      dotsContainer.innerHTML = slides
-        .map(
-          (_, idx) => `
-            <button
-              type="button"
-              aria-label="Go to slide ${idx + 1}"
-              data-slide-idx="${idx}"
-              class="h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === currentIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
-              }"
-            ></button>
-          `
-        )
-        .join('');
+      let autoplayTimer = null;
+      const INTERVAL_MS = 5000;
 
-      dotsContainer.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          goToSlide(Number(btn.dataset.slideIdx));
-          restartAutoplay();
+      function renderDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = slides
+          .map(
+            (_, idx) => `
+              <button
+                type="button"
+                aria-label="Go to slide ${idx + 1}"
+                data-slide-idx="${idx}"
+                class="h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === currentIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
+                }"
+              ></button>
+            `
+          )
+          .join('');
+
+        dotsContainer.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goToSlide(Number(btn.dataset.slideIdx));
+            restartAutoplay();
+          });
         });
-      });
-    }
-
-    function goToSlide(targetIndex) {
-      const total = slides.length;
-      currentIndex = ((targetIndex % total) + total) % total;
-
-      slides.forEach((slide, idx) => {
-        slide.classList.toggle('active', idx === currentIndex);
-      });
-
-      renderDots();
-    }
-
-    function nextSlide() {
-      goToSlide(currentIndex + 1);
-    }
-
-    function prevSlide() {
-      goToSlide(currentIndex - 1);
-    }
-
-    function startAutoplay() {
-      stopAutoplay();
-      autoplayTimer = setInterval(nextSlide, INTERVAL_MS);
-    }
-
-    function stopAutoplay() {
-      if (autoplayTimer) {
-        clearInterval(autoplayTimer);
-        autoplayTimer = null;
       }
-    }
 
-    function restartAutoplay() {
-      stopAutoplay();
-      startAutoplay();
-    }
+      function goToSlide(targetIndex) {
+        const total = slides.length;
+        currentIndex = ((targetIndex % total) + total) % total;
 
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        prevSlide();
-        restartAutoplay();
-      });
-    }
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === currentIndex);
+        });
 
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nextSlide();
-        restartAutoplay();
-      });
-    }
+        renderDots();
+      }
 
-    carousel.addEventListener('mouseenter', stopAutoplay);
-    carousel.addEventListener('mouseleave', startAutoplay);
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      function startAutoplay() {
         stopAutoplay();
-      } else {
+        autoplayTimer = setInterval(nextSlide, INTERVAL_MS);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function restartAutoplay() {
+        stopAutoplay();
         startAutoplay();
       }
-    });
 
-    goToSlide(currentIndex);
-    startAutoplay();
-  })();
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          prevSlide();
+          restartAutoplay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          nextSlide();
+          restartAutoplay();
+        });
+      }
+
+      carousel.addEventListener('mouseenter', stopAutoplay);
+      carousel.addEventListener('mouseleave', startAutoplay);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      goToSlide(currentIndex);
+      startAutoplay();
+    })();
   </script>
 </body>
 </html>
