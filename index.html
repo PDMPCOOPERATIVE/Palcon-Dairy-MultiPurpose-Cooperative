@@ -2289,10 +2289,10 @@
 
       <!-- Category Filter Pills -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 text-xs font-semibold">
-        <button type="button" onclick="filterStoreCategory('ALL', this)" class="store-filter-btn active bg-[#0BA652] text-white px-3.5 py-2 rounded-xl whitespace-nowrap transition">All Items</button>
-        <button type="button" onclick="filterStoreCategory('FARM FEED', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Feed</button>
-        <button type="button" onclick="filterStoreCategory('FARM EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Equipment</button>
-        <button type="button" onclick="filterStoreCategory('VET SUPPLIES', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Vet Supplies</button>
+        <button type="button" onclick="('ALL', this)" class="store-filter-btn active bg-[#0BA652] text-white px-3.5 py-2 rounded-xl whitespace-nowrap transition">All Items</button>
+        <button type="button" onclick="('FARM FEED', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Feed</button>
+        <button type="button" onclick="('FARM EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Equipment</button>
+        <button type="button" onclick="('VET SUPPLIES', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Vet Supplies</button>
         <button type="button" onclick="filterStoreCategory('FARM INPUTS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Inputs</button>
         <button type="button" onclick="filterStoreCategory('POWER EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Power Equipment</button>
         <button type="button" onclick="filterStoreCategory('BASIC GOODS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Basic Goods</button>
@@ -2973,19 +2973,6 @@
           submitBtn.textContent = "Proceed to Checkout";
         }
       }
-    };
-
-    window.filterStoreCategory = function (category, btnEl) {
-      activeStoreCategory = category;
-      document.querySelectorAll(".store-filter-btn").forEach((b) => {
-        b.classList.remove("active", "bg-[#0BA652]", "text-white");
-        b.classList.add("bg-gray-100", "text-gray-700");
-      });
-      if (btnEl) {
-        btnEl.classList.remove("bg-gray-100", "text-gray-700");
-        btnEl.classList.add("active", "bg-[#0BA652]", "text-white");
-      }
-      window.filterStoreItems();
     };
 
    window.filterStoreCategory = function (category, btnEl) {
