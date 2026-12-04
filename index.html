@@ -2988,6 +2988,22 @@
       window.filterStoreItems();
     };
 
+   window.filterStoreCategory = function (category, btnEl) {
+      activeStoreCategory = category;
+      if (typeof currentStoreCategory !== "undefined") {
+        currentStoreCategory = category;
+      }
+      document.querySelectorAll(".store-filter-btn").forEach((b) => {
+        b.classList.remove("active", "bg-[#0BA652]", "text-white");
+        b.classList.add("bg-gray-100", "text-gray-700");
+      });
+      if (btnEl) {
+        btnEl.classList.remove("bg-gray-100", "text-gray-700");
+        btnEl.classList.add("active", "bg-[#0BA652]", "text-white");
+      }
+      window.filterStoreItems();
+    };
+
     window.filterStoreItems = function () {
       const inputEl = document.getElementById("store-search-input");
       const clearBtn = document.getElementById("store-search-clear");
@@ -2997,29 +3013,48 @@
         clearBtn.classList.toggle("hidden", query.length === 0);
       }
 
-      // Split search into individual words so partial or multi-word searches both match
       const searchWords = query.split(/\s+/).filter(Boolean);
+      const selectedCat = String(activeStoreCategory || "ALL").toUpperCase();
 
-      const filtered = allStoreProducts.filter((item) => {
-        const cat = String(item.category || "").toUpperCase();
+      // Use whichever product array is populated
+      const productsList =
+        typeof allStoreProducts !== "undefined" && Array.isArray(allStoreProducts) && allStoreProducts.length > 0
+          ? allStoreProducts
+          : typeof storeCatalog !== "undefined" && Array.isArray(storeCatalog)
+          ? storeCatalog
+          : [];
 
-        // If user is typing a search query, search across ALL categories so items aren't hidden by a category tab
-        const matchesCat = searchWords.length > 0 || activeStoreCategory === "ALL" || cat === activeStoreCategory;
+      if (productsList.length > 0 && typeof window.renderCoopStoreCards === "function") {
+        const filtered = productsList.filter((item) => {
+          const cat = String(item.category || "").toUpperCase();
+          const matchesCat = searchWords.length > 0 || selectedCat === "ALL" || cat === selectedCat;
 
-        // Combine all string/number values of the product (title, name, item_name, description, variant, category, etc.)
-        const searchableText = Object.values(item)
-          .filter((val) => typeof val === "string" || typeof val === "number")
-          .join(" ")
-          .toLowerCase();
+          const searchableText = Object.values(item)
+            .filter((val) => typeof val === "string" || typeof val === "number")
+            .join(" ")
+            .toLowerCase();
 
+          const matchesSearch =
+            searchWords.length === 0 ||
+            searchWords.every((word) => searchableText.includes(word));
+
+          return matchesCat && matchesSearch;
+        });
+
+        window.renderCoopStoreCards(filtered);
+        return;
+      }
+
+      // Fallback: filter rendered cards directly in #coop-store-grid
+      const cards = document.querySelectorAll("#coop-store-grid .store-item-card, #coop-store-grid > div");
+      cards.forEach((card) => {
+        const cardCat = (card.getAttribute("data-category") || "").toUpperCase();
+        const cardText = (card.textContent || "").toLowerCase();
+        const matchesCat = searchWords.length > 0 || selectedCat === "ALL" || cardCat === selectedCat;
         const matchesSearch =
-          searchWords.length === 0 ||
-          searchWords.every((word) => searchableText.includes(word));
-
-        return matchesCat && matchesSearch;
+          searchWords.length === 0 || searchWords.every((word) => cardText.includes(word));
+        card.classList.toggle("hidden", !(matchesCat && matchesSearch));
       });
-
-      window.renderCoopStoreCards(filtered);
     };
 
     window.openProductLightbox = function (imgSrc, title, category, caption) {
