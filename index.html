@@ -3278,25 +3278,30 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="setup-password" class="block text-xs font-bold text-brand-900 uppercase mb-1" id="lbl-create-pass">Create Password</label>
-                  <div class="relative">
-                    <input type="password" id="setup-password" name="password" minlength="8" required placeholder="Min. 8 characters" class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#0BA652] focus:outline-none">
-                    <button type="button" onclick="togglePasswordVisibility('setup-password', this)" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-400 hover:text-brand-900 focus:outline-none cursor-pointer">
-                      <i data-lucide="eye" class="w-4 h-4"></i>
-                    </button>
+              <div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="setup-password" class="block text-xs font-bold text-brand-900 uppercase mb-1" id="lbl-create-pass">Create Password</label>
+                    <div class="relative">
+                      <input type="password" id="setup-password" name="password" minlength="6" required placeholder="Min. 6 characters" class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#0BA652] focus:outline-none">
+                      <button type="button" onclick="togglePasswordVisibility('setup-password', this)" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-400 hover:text-brand-900 focus:outline-none cursor-pointer">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="setup-confirm-password" class="block text-xs font-bold text-brand-900 uppercase mb-1" id="lbl-confirm-pass">Confirm Password</label>
+                    <div class="relative">
+                      <input type="password" id="setup-confirm-password" name="confirm_password" minlength="6" required placeholder="Re-enter password" class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#0BA652] focus:outline-none">
+                      <button type="button" onclick="togglePasswordVisibility('setup-confirm-password', this)" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-400 hover:text-brand-900 focus:outline-none cursor-pointer">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <label for="setup-confirm-password" class="block text-xs font-bold text-brand-900 uppercase mb-1" id="lbl-confirm-pass">Confirm Password</label>
-                  <div class="relative">
-                    <input type="password" id="setup-confirm-password" name="confirm_password" minlength="8" required placeholder="Re-enter password" class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#0BA652] focus:outline-none">
-                    <button type="button" onclick="togglePasswordVisibility('setup-confirm-password', this)" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-400 hover:text-brand-900 focus:outline-none cursor-pointer">
-                      <i data-lucide="eye" class="w-4 h-4"></i>
-                    </button>
-                  </div>
-                </div>
+                <p class="text-[11px] text-gray-500 mt-1.5" id="lbl-password-help">
+                  Must be at least <strong>6 characters</strong> and include a combination of <strong>uppercase</strong>, <strong>lowercase</strong>, <strong>number</strong>, and <strong>special character</strong> (e.g., <code>Palcon@2026</code>).
+                </p>
               </div>
 
               <button type="submit" id="btn-submit-existsetup" class="w-full cta-emboss-primary text-white font-bold py-3.5 rounded-full mt-2">
