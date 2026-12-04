@@ -5244,58 +5244,74 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     }
 
     async function handleNewMemberSubmit(e) {
-      e.preventDefault();
-      const alertBox = document.getElementById('reg-status-alert');
-      const btn = document.getElementById('btn-submit-newapp');
+  e.preventDefault();
+  const alertBox = document.getElementById('reg-status-alert');
+  const btn = document.getElementById('btn-submit-newapp');
 
-      const addressVal = document.getElementById('reg-new-address')?.value.trim() || null;
-      const payload = {
-        full_name: document.getElementById('reg-new-name').value.trim(),
-        mobile_number: document.getElementById('reg-new-phone').value.trim(),
-        email: document.getElementById('reg-new-email').value.trim() || null,
-        membership_category: document.getElementById('reg-new-category').value,
-        cattle_count: Number(document.getElementById('reg-new-cattle').value || 0),
-        address: addressVal,
-        status: 'Pending Review'
+  const addressVal = document.getElementById('reg-new-address')?.value.trim() || null;
+  const emailVal = document.getElementById('reg-new-email').value.trim();
+
+  const payload = {
+    full_name: document.getElementById('reg-new-name').value.trim(),
+    mobile_number: document.getElementById('reg-new-phone').value.trim(),
+    email: emailVal ? emailVal.toLowerCase() : null,
+    membership_category: document.getElementById('reg-new-category').value,
+    cattle_count: Number(document.getElementById('reg-new-cattle').value || 0),
+    address: addressVal,
+    status: 'Pending Review'
+  };
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Submitting Application...';
+  }
+
+  try {
+    if (!sb) throw new Error('Database client not initialized.');
+
+    let { error } = await sb.from('membership_applications').insert([payload]);
+    if (error && /column .*address.* does not exist/i.test(error.message || '')) {
+      const fallbackPayload = {
+        full_name: payload.full_name,
+        mobile_number: payload.mobile_number,
+        email: payload.email,
+        membership_category: payload.membership_category,
+        cattle_count: payload.cattle_count,
+        status: payload.status
       };
-
-      if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'Submitting Application...';
-      }
-
-      try {
-        if (!sb) throw new Error('Database client not initialized.');
-
-        let { error } = await sb.from('membership_applications').insert([payload]);
-        if (error && /column .*address.* does not exist/i.test(error.message || '')) {
-          const fallbackPayload = {
-            full_name: payload.full_name,
-            mobile_number: payload.mobile_number,
-            email: payload.email,
-            membership_category: payload.membership_category,
-            cattle_count: payload.cattle_count,
-            status: payload.status
-          };
-          const retryRes = await sb.from('membership_applications').insert([fallbackPayload]);
-          error = retryRes.error;
-        }
-        if (error) throw error;
-
-        document.getElementById('form-reg-new').reset();
-        alertBox.className = 'mt-4 p-4 rounded-xl bg-green-100 text-green-800 text-sm font-semibold text-center';
-        alertBox.innerText = 'Membership application submitted! Our Board & Membership Committee will contact you for orientation.';
-      } catch (err) {
-        console.error('Membership application error:', err);
-        alertBox.className = 'mt-4 p-4 rounded-xl bg-red-100 text-red-800 text-sm font-semibold text-center';
-        alertBox.innerText = `Submission failed: ${err.message || 'Please check your details and try again.'}`;
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerText = 'Submit Membership Application';
-        }
-      }
+      const retryRes = await sb.from('membership_applications').insert([fallbackPayload]);
+      error = retryRes.error;
     }
+    if (error) throw error;
+
+    // Success state
+    e.target.reset();
+    if (alertBox) {
+      alertBox.className = 'mt-4 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center font-medium';
+      alertBox.innerText = currentLang === 'en'
+        ? 'Membership application submitted! Please wait for admin review.'
+        : 'Naipasa na ang aplikasyon sa pagiging kasapi! Mangyaring maghintay ng pagsusuri ng admin.';
+      alertBox.classList.remove('hidden');
+    }
+  } catch (err) {
+    const isDuplicateEmail =
+      err?.code === '23505' ||
+      (err?.message && err.message.includes('unique_active_applications_email_lower'));
+
+    if (alertBox) {
+      alertBox.className = 'mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm text-center font-medium';
+      alertBox.innerText = isDuplicateEmail
+        ? (currentLang === 'en' ? 'That email is already in use.' : 'Ginagamit na ang email na iyan.')
+        : `Submission failed: ${err.message}`;
+      alertBox.classList.remove('hidden');
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = currentLang === 'en' ? 'Submit Membership Application' : 'Ipasa ang Aplikasyon';
+    }
+  }
+}
 
     async function handleAccountSetupSubmit(e) {
       e.preventDefault();
