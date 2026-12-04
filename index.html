@@ -2229,7 +2229,7 @@
           <span id="store-credit-line" class="text-base font-extrabold text-[#0BA652]">Sign in to view</span>
         </div>
 
-        <button type="button" onclick="openCartModal()" class="relative cta-emboss-primary text-white font-bold px-5 py-2.5 rounded-full flex items-center gap-2.5">
+        <button type="button" onclick="openCoopStoreCartModal()" class="relative cta-emboss-primary text-white font-bold px-5 py-2.5 rounded-full flex items-center gap-2.5">
           <i data-lucide="shopping-cart" class="w-5 h-5"></i>
           <span id="btn-cart-text" class="text-sm">View Cart</span>
           <span id="store-cart-count" class="bg-white text-[#0BA652] text-xs px-2 py-0.5 rounded-full font-black min-w-[20px] text-center shadow-inner">0</span>
@@ -2487,7 +2487,8 @@
   (function () {
     let allStoreProducts = [];
     let activeStoreCategory = "ALL";
-    window.coopCart = window.coopCart || [];
+    const coopStoreCart = [];
+    window.coopCart = coopStoreCart;
 
     function escapeAttr(str) {
       return String(str || "")
@@ -2565,11 +2566,14 @@
 
     function autofillMemberCheckoutFields() {
       const profile = getSignedInMemberProfile();
-      const codeEl = document.getElementById("checkout-member-code");
-      const nameEl = document.getElementById("checkout-buyer-name");
-      const phoneEl = document.getElementById("checkout-phone");
-      const emailEl = document.getElementById("checkout-email");
-      const noteEl = document.getElementById("checkout-account-note");
+      const modal = document.getElementById("coop-cart-modal");
+      if (!modal) return;
+
+      const codeEl = modal.querySelector("#checkout-member-code");
+      const nameEl = modal.querySelector("#checkout-buyer-name");
+      const phoneEl = modal.querySelector("#checkout-phone");
+      const emailEl = modal.querySelector("#checkout-email");
+      const noteEl = modal.querySelector("#checkout-account-note");
 
       let autofilledAny = false;
       if (codeEl && profile.memberCode && !codeEl.value.trim()) {
@@ -2592,14 +2596,15 @@
       if (noteEl) {
         noteEl.textContent = autofilledAny
           ? "Auto-filled from your signed-in member account (you can still edit if needed):"
-          : "Required so this purchase is recorded directly to the member's cooperative account:";
+          : "Recorded directly to the member's cooperative account:";
       }
     }
 
     function syncCartBadge() {
-      const countEl = document.getElementById("store-cart-count");
-      const totalQty = window.coopCart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
-      if (countEl) countEl.textContent = totalQty;
+      const totalQty = coopStoreCart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+      document.querySelectorAll("#store-cart-count").forEach((el) => {
+        el.textContent = totalQty;
+      });
     }
 
     window.loadCoopStoreProducts = async function () {
@@ -2656,7 +2661,7 @@
         groupedMap.get(key).variants.push({
           id: item.id,
           variant: item.variant || "Standard",
-          price: Number(item.price || 0),
+          price: Number(item.price || item.member_price || 0),
           unit: item.unit || "pc"
         });
       });
@@ -2722,7 +2727,7 @@
                 </span>
                 <span id="card-unit-${idx}" class="text-[10px] text-gray-500">/ ${escapeAttr(firstVar.unit)}</span>
               </div>
-              <button type="button" onclick="addGroupedProductToCart(${idx})"
+              <button type="button" onclick="addCoopStoreCardToCart(${idx}, this)"
                 class="cta-emboss-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">
                 + Add
               </button>
@@ -2745,14 +2750,14 @@
       unitEl.textContent = "/ " + unit;
     };
 
-    window.addGroupedProductToCart = function (idx) {
+    window.addCoopStoreCardToCart = function (idx, btnEl) {
       const prod = (window._coopGroupedCards || [])[idx];
       if (!prod) return;
 
       const select = document.getElementById(`variant-select-${idx}`);
       const chosen = select ? prod.variants[Number(select.value || 0)] : prod.variants[0];
 
-      window.addToCart({
+      window.addCoopStoreItemToCart({
         id: chosen.id,
         name: chosen.variant && chosen.variant !== "Standard"
           ? `${prod.name} (${chosen.variant})`
@@ -2763,36 +2768,102 @@
         category: prod.category,
         qty: 1
       });
+
+      if (btnEl) {
+        const originalText = btnEl.textContent;
+        btnEl.textContent = "✓ Added";
+        setTimeout(() => {
+          btnEl.textContent = originalText;
+        }, 700);
+      }
     };
 
-    window.addToCart = function (item) {
-      const existingIndex = window.coopCart.findIndex(
+    window.addCoopStoreItemToCart = function (item) {
+      const itemPrice = Number(item.price ?? item.member_price ?? 0);
+      const itemQty = Number(item.qty ?? item.quantity ?? 1);
+      const existingIndex = coopStoreCart.findIndex(
         (c) => String(c.id) === String(item.id) && c.name === item.name
       );
+
       if (existingIndex > -1) {
-        window.coopCart[existingIndex].qty += Number(item.qty || 1);
+        coopStoreCart[existingIndex].qty += itemQty;
       } else {
-        window.coopCart.push({ ...item, qty: Number(item.qty || 1) });
+        coopStoreCart.push({
+          id: item.id,
+          name: item.name || "Coop Product",
+          variant: item.variant || "Standard",
+          unit: item.unit || "pc",
+          price: itemPrice,
+          category: item.category || "BASIC GOODS",
+          qty: itemQty
+        });
       }
+
       syncCartBadge();
-      renderCoopCartModal();
+      renderCoopStoreCart();
     };
 
-    window.changeCartItemQty = function (index, delta) {
-      if (!window.coopCart[index]) return;
-      window.coopCart[index].qty += delta;
-      if (window.coopCart[index].qty <= 0) {
-        window.coopCart.splice(index, 1);
+    window.changeCoopCartItemQty = function (index, delta) {
+      if (!coopStoreCart[index]) return;
+      coopStoreCart[index].qty += delta;
+      if (coopStoreCart[index].qty <= 0) {
+        coopStoreCart.splice(index, 1);
       }
       syncCartBadge();
-      renderCoopCartModal();
+      renderCoopStoreCart();
     };
 
-    window.openCartModal = function () {
+    function renderCoopStoreCart() {
+      const modal = document.getElementById("coop-cart-modal");
+      const listEl = modal ? modal.querySelector("#coop-cart-items-list") : document.getElementById("coop-cart-items-list");
+      const totalEl = modal ? modal.querySelector("#coop-cart-total") : document.getElementById("coop-cart-total");
+      const submitBtn = modal ? modal.querySelector("#btn-submit-coop-order") : document.getElementById("btn-submit-coop-order");
+      if (!listEl || !totalEl) return;
+
+      if (!coopStoreCart.length) {
+        listEl.innerHTML = `<div class="py-5 text-center text-sm text-gray-400 font-medium">Your cart is empty.</div>`;
+        totalEl.textContent = formatPeso(0);
+        if (submitBtn) submitBtn.disabled = true;
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = false;
+      let grandTotal = 0;
+
+      listEl.innerHTML = coopStoreCart.map((item, idx) => {
+        const qty = Number(item.qty || 1);
+        const price = Number(item.price || 0);
+        const subtotal = qty * price;
+        grandTotal += subtotal;
+
+        return `
+          <div class="flex items-center justify-between gap-2.5 bg-gray-50 border border-gray-200 rounded-2xl p-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">${escapeAttr(item.name)}</p>
+              <p class="text-[11px] text-gray-500">${formatPeso(price)} / ${escapeAttr(item.unit || "pc")}</p>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <button type="button" onclick="changeCoopCartItemQty(${idx}, -1)"
+                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">−</button>
+              <span class="w-6 text-center text-xs font-extrabold text-gray-900">${qty}</span>
+              <button type="button" onclick="changeCoopCartItemQty(${idx}, 1)"
+                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">+</button>
+            </div>
+            <div class="text-right font-extrabold text-xs sm:text-sm text-gray-900 w-20 flex-shrink-0">
+              ${formatPeso(subtotal)}
+            </div>
+          </div>`;
+      }).join("");
+
+      totalEl.textContent = formatPeso(grandTotal);
+    }
+
+    window.openCoopStoreCartModal = function () {
       const modal = document.getElementById("coop-cart-modal");
       if (!modal) return;
       autofillMemberCheckoutFields();
-      renderCoopCartModal();
+      syncCartBadge();
+      renderCoopStoreCart();
       modal.classList.remove("hidden");
       modal.style.display = "flex";
       document.body.classList.add("overflow-hidden");
@@ -2809,6 +2880,11 @@
         document.body.classList.remove("overflow-hidden");
       }
     };
+
+    window.addGroupedProductToCart = window.addCoopStoreCardToCart;
+    window.addToCart = window.addCoopStoreItemToCart;
+    window.changeCartItemQty = window.changeCoopCartItemQty;
+    window.openCartModal = window.openCoopStoreCartModal;
 
     window.openThankYouModal = function (details) {
       const modal = document.getElementById("order-thankyou-modal");
@@ -2833,66 +2909,23 @@
       document.body.classList.remove("overflow-hidden");
     };
 
-    function renderCoopCartModal() {
-      const listEl = document.getElementById("coop-cart-items-list");
-      const totalEl = document.getElementById("coop-cart-total");
-      const submitBtn = document.getElementById("btn-submit-coop-order");
-      if (!listEl || !totalEl) return;
-
-      if (!window.coopCart.length) {
-        listEl.innerHTML = `<div class="py-5 text-center text-sm text-gray-400 font-medium">Your cart is empty.</div>`;
-        totalEl.textContent = formatPeso(0);
-        if (submitBtn) submitBtn.disabled = true;
-        return;
-      }
-
-      if (submitBtn) submitBtn.disabled = false;
-      let grandTotal = 0;
-
-      listEl.innerHTML = window.coopCart.map((item, idx) => {
-        const qty = Number(item.qty || 1);
-        const price = Number(item.price || 0);
-        const subtotal = qty * price;
-        grandTotal += subtotal;
-
-        return `
-          <div class="flex items-center justify-between gap-2.5 bg-gray-50 border border-gray-200 rounded-2xl p-3">
-            <div class="min-w-0 flex-1">
-              <p class="text-xs sm:text-sm font-bold text-gray-900 truncate">${escapeAttr(item.name)}</p>
-              <p class="text-[11px] text-gray-500">${formatPeso(price)} / ${escapeAttr(item.unit || "pc")}</p>
-            </div>
-            <div class="flex items-center gap-1 flex-shrink-0">
-              <button type="button" onclick="changeCartItemQty(${idx}, -1)"
-                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">−</button>
-              <span class="w-6 text-center text-xs font-extrabold text-gray-900">${qty}</span>
-              <button type="button" onclick="changeCartItemQty(${idx}, 1)"
-                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">+</button>
-            </div>
-            <div class="text-right font-extrabold text-xs sm:text-sm text-gray-900 w-20 flex-shrink-0">
-              ${formatPeso(subtotal)}
-            </div>
-          </div>`;
-      }).join("");
-
-      totalEl.textContent = formatPeso(grandTotal);
-    }
-
     window.submitCoopStoreOrder = async function (event) {
       event.preventDefault();
-      if (!window.coopCart.length) return;
+      if (!coopStoreCart.length) return;
 
       const client = getSupabaseClientSafe();
       const profile = getSignedInMemberProfile();
-      const submitBtn = document.getElementById("btn-submit-coop-order");
-      const statusBanner = document.getElementById("coop-checkout-status-banner");
+      const modal = document.getElementById("coop-cart-modal");
+      const submitBtn = modal ? modal.querySelector("#btn-submit-coop-order") : document.getElementById("btn-submit-coop-order");
+      const statusBanner = modal ? modal.querySelector("#coop-checkout-status-banner") : document.getElementById("coop-checkout-status-banner");
 
-      const memberCode = document.getElementById("checkout-member-code").value.trim();
-      const buyerName = document.getElementById("checkout-buyer-name").value.trim();
-      const phone = document.getElementById("checkout-phone").value.trim();
-      const memberEmail = document.getElementById("checkout-email").value.trim();
-      const paymentMethod = document.getElementById("checkout-payment").value;
+      const memberCode = (modal?.querySelector("#checkout-member-code") || document.getElementById("checkout-member-code")).value.trim();
+      const buyerName = (modal?.querySelector("#checkout-buyer-name") || document.getElementById("checkout-buyer-name")).value.trim();
+      const phone = (modal?.querySelector("#checkout-phone") || document.getElementById("checkout-phone")).value.trim();
+      const memberEmail = (modal?.querySelector("#checkout-email") || document.getElementById("checkout-email")).value.trim();
+      const paymentMethod = (modal?.querySelector("#checkout-payment") || document.getElementById("checkout-payment")).value;
 
-      const totalAmount = window.coopCart.reduce(
+      const totalAmount = coopStoreCart.reduce(
         (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
         0
       );
@@ -2918,7 +2951,7 @@
             buyer_phone: phone,
             member_email: memberEmail,
             payment_method: paymentMethod,
-            items: window.coopCart.map((i) => ({
+            items: coopStoreCart.map((i) => ({
               product_id: i.id,
               name: i.name,
               unit: i.unit,
@@ -2942,9 +2975,9 @@
           }
         }
 
-        window.coopCart = [];
+        coopStoreCart.length = 0;
         syncCartBadge();
-        renderCoopCartModal();
+        renderCoopStoreCart();
 
         const confirmationText =
           `Thank you for your purchase! Order ${orderRef} recorded under Member ${memberCode} (${buyerName})! Total: ${formatPeso(totalAmount)}. Please check your email (${memberEmail}) for the details of your order and status.`;
