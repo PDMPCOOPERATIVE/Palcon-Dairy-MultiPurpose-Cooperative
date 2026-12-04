@@ -8968,7 +8968,7 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
         startTimer();
       })();
     });
-  </script>
+  
     // 11. Awards Moving Banner Strip & Lightbox Viewer
     const coopAwardsGallery = [{"title": "2017\u20132018 Regional Gawad Saka: Outstanding Small Farmers' Organization", "issuer": "Department of Agriculture \u2014 RFO IV-A (2018)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "2018 Provincial Gawad Saka: Outstanding Small Farmer/Fisherfolk Organization", "issuer": "Province of Quezon \u2014 Office of the Provincial Veterinarian (2018)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Top 10 Performing Shared Service Facilities (SSF) in Quezon Province", "issuer": "Department of Trade and Industry (DTI-Quezon) (2022)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "One of the Oldest Dairy Organizations in Southern Luzon Area", "issuer": "National Dairy Authority \u2014 Southern Luzon Department (2023)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Certificate of Appreciation \u2014 Brigada Eskwela Support", "issuer": "Concepcion Ibaba Elementary School, Sariaya, Quezon (2013)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Gawad Dairy 2019 \u2014 Highest Dairy Cattle & Milk Production in the Philippines", "issuer": "National Dairy Authority (NDA) (2019)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Natatanging Kooperatiba sa Bayan ng Sariaya, Quezon", "issuer": "Office of the Municipal Mayor, Sariaya, Quezon (2018)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Natatanging Kooperatiba sa Pagatasan (Outstanding Dairy Cooperative)", "issuer": "National Dairy Authority (NDA) \u2014 15th Dairy Congress (2012)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}];
     let currentAwardIdx = 0;
@@ -9078,7 +9078,8 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     if (document.querySelectorAll('.youth-hero-slide').length > 1) {
       youthFadeInterval = setInterval(() => renderYouthSlide(youthCurrentSlide + 1), 4000);
     }
-   function togglePasswordVisibility(inputId, btn) {
+
+    function togglePasswordVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
       if (!input) return;
       const isHidden = input.type === 'password';
@@ -9087,115 +9088,7 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
       btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
       if (window.lucide) lucide.createIcons();
     }
-
-    (function initHeroCarousel() {
-      const carousel = document.getElementById('hero-carousel');
-      if (!carousel) return;
-
-      const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
-      const dotsContainer = document.getElementById('hero-carousel-dots');
-      const prevBtn = document.getElementById('hero-prev-btn');
-      const nextBtn = document.getElementById('hero-next-btn');
-
-      if (slides.length <= 1) return;
-
-      let currentIndex = slides.findIndex((slide) => slide.classList.contains('active'));
-      if (currentIndex < 0) currentIndex = 0;
-
-      let autoplayTimer = null;
-      const INTERVAL_MS = 5000;
-
-      function renderDots() {
-        if (!dotsContainer) return;
-        dotsContainer.innerHTML = slides
-          .map(
-            (_, idx) => `
-              <button
-                type="button"
-                aria-label="Go to slide ${idx + 1}"
-                data-slide-idx="${idx}"
-                class="h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === currentIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
-                }"
-              ></button>
-            `
-          )
-          .join('');
-
-        dotsContainer.querySelectorAll('button').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            goToSlide(Number(btn.dataset.slideIdx));
-            restartAutoplay();
-          });
-        });
-      }
-
-      function goToSlide(targetIndex) {
-        const total = slides.length;
-        currentIndex = ((targetIndex % total) + total) % total;
-
-        slides.forEach((slide, idx) => {
-          slide.classList.toggle('active', idx === currentIndex);
-        });
-
-        renderDots();
-      }
-
-      function nextSlide() {
-        goToSlide(currentIndex + 1);
-      }
-
-      function prevSlide() {
-        goToSlide(currentIndex - 1);
-      }
-
-      function startAutoplay() {
-        stopAutoplay();
-        autoplayTimer = setInterval(nextSlide, INTERVAL_MS);
-      }
-
-      function stopAutoplay() {
-        if (autoplayTimer) {
-          clearInterval(autoplayTimer);
-          autoplayTimer = null;
-        }
-      }
-
-      function restartAutoplay() {
-        stopAutoplay();
-        startAutoplay();
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          prevSlide();
-          restartAutoplay();
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          nextSlide();
-          restartAutoplay();
-        });
-      }
-
-      carousel.addEventListener('mouseenter', stopAutoplay);
-      carousel.addEventListener('mouseleave', startAutoplay);
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          stopAutoplay();
-        } else {
-          startAutoplay();
-        }
-      });
-
-      goToSlide(currentIndex);
-      startAutoplay();
-    })();
   </script>
 </body>
 </html>
+    
