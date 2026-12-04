@@ -8649,23 +8649,48 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
 
         await Promise.all([renderMemberStories(), loadPublicFarmerStories()]);
 
-        if (alertBox) {
-          alertBox.className = 'rounded-xl p-4 text-sm font-semibold bg-green-100 text-green-800';
-          alertBox.textContent = isPublished
-            ? `Thank you, ${currentUser.firstName}! Your ${rating}-star rating and Farmer Success Story are now live on the Home Page.`
-            : `Thank you, ${currentUser.firstName}! Your ${rating}-star cooperative feedback has been recorded.`;
-        }
-      } catch (err) {
-        console.error('Story submission error:', err);
-        if (alertBox) {
-          alertBox.className = 'rounded-xl p-4 text-sm font-semibold bg-red-100 text-red-800';
-          alertBox.textContent = 'Unable to submit your story right now. Please try again.';
-        }
-      } finally {
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Post Story &amp; Rating</span>';
           if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    // URL Parameter Reader for Existing Member Activation
+    function applyActivationUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const tab = (params.get('tab') || '').toLowerCase();
+      const mode = (params.get('mode') || '').toLowerCase();
+      const memberId = params.get('member_id') || '';
+      const email = params.get('email') || '';
+
+      if (tab === 'register' || mode === 'existing') {
+        if (typeof switchTab === 'function') {
+          switchTab('register');
+        }
+
+        if (mode === 'existing') {
+          if (typeof switchRegMode === 'function') {
+            switchRegMode('existing');
+          } else if (typeof toggleRegMode === 'function') {
+            toggleRegMode('existing');
+          } else if (typeof setRegMode === 'function') {
+            setRegMode('existing');
+          } else {
+            const existingRadio = document.querySelector('input[type="radio"][value="existing"], #radio-existing, #tab-existing-member');
+            if (existingRadio) existingRadio.click();
+          }
+        }
+
+        const memberIdInput = document.getElementById('reg-existing-id') || document.getElementById('act-member-id');
+        const emailInput = document.getElementById('reg-existing-email') || document.getElementById('act-email');
+
+        if (memberIdInput && memberId) memberIdInput.value = memberId;
+        if (emailInput && email) emailInput.value = email;
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
         }
       }
     }
