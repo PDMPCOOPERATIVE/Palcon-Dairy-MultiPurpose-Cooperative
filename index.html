@@ -261,7 +261,7 @@
         <button onclick="switchTab('products')" id="nav-products" class="nav-btn px-2 py-1 text-sm font-medium text-gray-600 hover:text-brand-900 border-b-2 border-transparent transition">Products & Services</button>
         <button onclick="switchTab('gallery')" id="nav-gallery" class="nav-btn px-2 py-1 text-sm font-medium text-gray-600 hover:text-brand-900 border-b-2 border-transparent transition">Gallery</button>
         <button onclick="switchTab('youth')" id="nav-youth" class="nav-btn px-2 py-1 text-sm font-medium text-gray-600 hover:text-brand-900 border-b-2 border-transparent transition">Youth Hub</button>
-        <button onclick="switchTab('contact')" id="nav-contact" class="nav-btn px-1 py-2 text-sm font-medium text-gray-600 hover:text-brand-900 border-b-2 border-transparent transition">Contact Us</button>
+        <button onclick="switchTab('contact')" id="nav-contact" class="nav-btn px-1 py-2 text-sm font-medium text-gray-600 hover:text-brand-900 border-b-2 border-transparent transition"></button>
         <button onclick="switchTab('store')" id="nav-store" class="nav-btn px-2 py-1 text-sm font-medium text-gray-600 hover:text-brand-900 border-b-2 border-transparent transition flex items-center gap-1.5">
           <span>Coop Store</span>
           <span id="cart-badge" class="hidden bg-[#0BA652] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
@@ -301,7 +301,7 @@
       <button onclick="switchTab('products')" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-brand-50">Products & Services</button>
       <button onclick="switchTab('gallery')" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-brand-50">Gallery & Projects</button>
       <button onclick="switchTab('youth')" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-brand-50">Youth Hub</button>
-      <button onclick="switchTab('contact')" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-brand-50">Contact Us</button>
+      <button onclick="switchTab('contact')" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-brand-50"></button>
       <button onclick="switchTab('store')" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-brand-50 flex justify-between items-center">
         <span>Coop Store & Feeds</span>
         <span class="bg-[#0BA652] text-white text-xs font-bold px-2 py-0.5 rounded-full" id="mobile-cart-badge">0</span>
@@ -2242,24 +2242,15 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
 
         <!-- Embedded Interactive Google Map Section (CONTACT PAGE) -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-200 shadow-sm space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full">INTERACTIVE MAP</span>
-              <h3 class="text-2xl font-extrabold text-brand-900 mt-2">Find Us on Google Maps</h3>
-              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Barangay Concepcion Palasan, Sariaya, Quezon Province, Philippines</p>
-            </div>
-            <a 
-              href="https://www.google.com/maps/search/?api=1&query=Palcon+Dairy+Multi-Purpose+Cooperative+Concepcion+Palasan+Sariaya+Quezon+Philippines" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 cta-emboss-primary text-white text-xs font-bold px-5 py-3 rounded-full self-start sm:self-auto">
-              <i data-lucide="navigation" class="w-4 h-4"></i>
-              <span>Get Directions</span>
-            </a>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full">INTERACTIVE MAP</span>
+            <h3 class="text-2xl font-extrabold text-brand-900 mt-2">Find Us on Google Maps</h3>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Barangay Concepcion Palasan, Sariaya, Quezon Province, Philippines</p>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-8 rounded-2xl overflow-hidden border-2 border-brand-100 h-[280px] shadow-sm">
+          <div class="space-y-6">
+            <!-- Map Container (Full Width) -->
+            <div class="w-full rounded-2xl overflow-hidden border-2 border-brand-100 h-[280px] shadow-sm">
               <iframe 
                 src="https://maps.google.com/maps?q=Palcon%20Dairy%20Multi-Purpose%20Cooperative%2C%20Concepcion%20Palasan%2C%20Sariaya%2C%20Quezon&t=&z=17&ie=UTF8&iwloc=&output=embed" 
                 width="100%" 
@@ -2272,17 +2263,37 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
               </iframe>
             </div>
 
-            <div class="lg:col-span-4 space-y-3 bg-brand-50 p-6 rounded-2xl border border-brand-100">
-              <h4 class="font-extrabold text-brand-900 text-sm uppercase tracking-wider text-[#0BA652]">Location Summary</h4>
-              <p class="text-xs text-gray-700 leading-relaxed">
-                <strong>Address:</strong> Barangay Concepcion Palasan, Sariaya, Quezon, Philippines.
-              </p>
-              <p class="text-xs text-gray-700 leading-relaxed">
-                <strong>Landmark:</strong> Easily accessible via Maharlika Highway, near the Sariaya municipal border and agrarian station.
-              </p>
-              <p class="text-xs text-gray-700 leading-relaxed">
-                <strong>Hotline:</strong> +63 917 123 4567
-              </p>
+            <!-- Location Details Box (Aligned to Map Width) -->
+            <div class="w-full space-y-4 bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand-100">
+              <div class="flex items-center gap-3.5">
+                <div class="p-3 bg-brand-100 text-[#0BA652] rounded-xl shrink-0">
+                  <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-brand-900 text-base sm:text-lg">Main Plant &amp; Cooperative Office</h4>
+                  <p class="text-xs sm:text-sm text-gray-600 font-medium">Barangay Concepcion Palasan, Sariaya, Quezon, Philippines</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-xs sm:text-sm text-gray-700 pt-4 border-t border-brand-200/60">
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="compass" class="w-4 h-4 text-[#0BA652] shrink-0 mt-0.5"></i>
+                  <span><strong>Landmark:</strong> Near Maharlika Highway Corridor &amp; Sariaya Municipal Agrarian Hub</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="phone" class="w-4 h-4 text-[#0BA652] shrink-0 mt-0.5"></i>
+                  <span><strong>Phone Hotline:</strong> +63 917 123 4567 / (02) 8888-DAIRY</span>
+                </div>
+              </div>
+
+              <a 
+                href="https://www.google.com/maps/search/?api=1&query=Palcon+Dairy+Multi-Purpose+Cooperative+Concepcion+Palasan+Sariaya+Quezon+Philippines" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full cta-emboss-primary text-white font-bold text-xs sm:text-sm py-3.5 px-5 rounded-full mt-2">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                <span>Get Directions on Google Maps</span>
+              </a>
             </div>
           </div>
         </div>
