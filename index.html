@@ -2263,15 +2263,16 @@
           <input
             type="text"
             id="store-search-input"
-            oninput="filterStoreItems()"
-            onkeydown="if (event.key === 'Enter') { event.preventDefault(); filterStoreItems(); }"
+            oninput="runCoopStoreSearch()"
+            onkeyup="runCoopStoreSearch()"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); runCoopStoreSearch(); }"
             placeholder="Search feeds, equipment, basic goods, vet supplies..."
             class="w-full pl-10 pr-9 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition"
           >
           <button
             type="button"
             id="store-search-clear"
-            onclick="document.getElementById('store-search-input').value = ''; filterStoreItems();"
+            onclick="clearCoopStoreSearch()"
             title="Clear search"
             class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold px-1.5 py-0.5 cursor-pointer"
           >
@@ -2280,7 +2281,8 @@
         </div>
         <button
           type="button"
-          onclick="filterStoreItems()"
+          id="store-search-btn"
+          onclick="runCoopStoreSearch()"
           class="bg-[#0BA652] hover:bg-[#098f46] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl whitespace-nowrap transition cursor-pointer shadow-xs"
         >
           Search
@@ -2288,15 +2290,15 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 text-xs font-semibold">
-        <button type="button" onclick="filterStoreCategory('ALL', this)" class="store-filter-btn active bg-[#0BA652] text-white px-3.5 py-2 rounded-xl whitespace-nowrap transition">All Items</button>
-        <button type="button" onclick="filterStoreCategory('FARM FEED', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Feed</button>
-        <button type="button" onclick="filterStoreCategory('FARM EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Equipment</button>
-        <button type="button" onclick="filterStoreCategory('VET SUPPLIES', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Vet Supplies</button>
-        <button type="button" onclick="filterStoreCategory('FARM INPUTS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Inputs</button>
-        <button type="button" onclick="filterStoreCategory('POWER EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Power Equipment</button>
-        <button type="button" onclick="filterStoreCategory('BASIC GOODS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Basic Goods</button>
-        <button type="button" onclick="filterStoreCategory('FARM APPAREL', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Apparel</button>
+      <div id="store-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 text-xs font-semibold">
+        <button type="button" data-cat="ALL" onclick="filterStoreCategory('ALL', this)" class="store-filter-btn active bg-[#0BA652] text-white px-3.5 py-2 rounded-xl whitespace-nowrap transition">All Items</button>
+        <button type="button" data-cat="FARM FEED" onclick="filterStoreCategory('FARM FEED', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Feed</button>
+        <button type="button" data-cat="FARM EQUIPMENT" onclick="filterStoreCategory('FARM EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Equipment</button>
+        <button type="button" data-cat="VET SUPPLIES" onclick="filterStoreCategory('VET SUPPLIES', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Vet Supplies</button>
+        <button type="button" data-cat="FARM INPUTS" onclick="filterStoreCategory('FARM INPUTS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Inputs</button>
+        <button type="button" data-cat="POWER EQUIPMENT" onclick="filterStoreCategory('POWER EQUIPMENT', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Power Equipment</button>
+        <button type="button" data-cat="BASIC GOODS" onclick="filterStoreCategory('BASIC GOODS', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Basic Goods</button>
+        <button type="button" data-cat="FARM APPAREL" onclick="filterStoreCategory('FARM APPAREL', this)" class="store-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-3.5 py-2 rounded-xl whitespace-nowrap transition">Farm Apparel</button>
       </div>
     </div>
 
@@ -2975,33 +2977,46 @@
       }
     };
 
-    window.filterStoreCategory = function (category, btnEl) {
-      activeStoreCategory = category || "ALL";
-      if (typeof currentStoreCategory !== "undefined") {
-        currentStoreCategory = activeStoreCategory;
-      }
-      document.querySelectorAll(".store-filter-btn").forEach((b) => {
-        b.classList.remove("active", "bg-[#0BA652]", "text-white");
-        b.classList.add("bg-gray-100", "text-gray-700");
+    function setActiveCategoryPill(category) {
+      const targetCat = String(category || "ALL").toUpperCase();
+      document.querySelectorAll("#page-store .store-filter-btn").forEach((b) => {
+        const btnCat = String(b.getAttribute("data-cat") || "").toUpperCase();
+        const isMatch = btnCat === targetCat;
+        b.classList.toggle("active", isMatch);
+        b.classList.toggle("bg-[#0BA652]", isMatch);
+        b.classList.toggle("text-white", isMatch);
+        b.classList.toggle("bg-gray-100", !isMatch);
+        b.classList.toggle("text-gray-700", !isMatch);
       });
-      if (btnEl) {
-        btnEl.classList.remove("bg-gray-100", "text-gray-700");
-        btnEl.classList.add("active", "bg-[#0BA652]", "text-white");
+    }
+
+    window.clearCoopStoreSearch = function () {
+      const input = document.querySelector("#page-store #store-search-input");
+      if (input) {
+        input.value = "";
+        input.focus();
       }
-      window.filterStoreItems();
+      window.runCoopStoreSearch();
     };
 
-    window.filterStoreItems = function () {
-      const inputs = Array.from(document.querySelectorAll("#store-search-input"));
-      const activeInput = inputs.find((el) => el.value.trim() !== "") || inputs[0];
-      const clearBtn = document.getElementById("store-search-clear");
-      const rawQuery = (activeInput?.value || "").trim().toLowerCase();
+    window.runCoopStoreSearch = async function () {
+      const input = document.querySelector("#page-store #store-search-input");
+      const clearBtn = document.querySelector("#page-store #store-search-clear");
+      const rawQuery = (input?.value || "").trim().toLowerCase();
 
       if (clearBtn) {
         clearBtn.classList.toggle("hidden", rawQuery.length === 0);
       }
 
-      // Split into individual words/numbers so any single word in a product name (e.g., "rice", "well-milled", "25kg") matches
+      if (rawQuery.length > 0 && activeStoreCategory !== "ALL") {
+        activeStoreCategory = "ALL";
+        setActiveCategoryPill("ALL");
+      }
+
+      if (!Array.isArray(allStoreProducts) || allStoreProducts.length === 0) {
+        await window.loadCoopStoreProducts();
+      }
+
       const searchTokens = rawQuery.split(/[^a-z0-9]+/).filter(Boolean);
       const selectedCat = String(activeStoreCategory || "ALL").toUpperCase();
 
@@ -3045,8 +3060,7 @@
         return;
       }
 
-      // Fallback: filter rendered cards directly in #coop-store-grid
-      const cards = document.querySelectorAll("#coop-store-grid .store-item-card, #coop-store-grid > div");
+      const cards = document.querySelectorAll("#coop-store-grid > div");
       cards.forEach((card) => {
         const cardCat = (card.getAttribute("data-category") || "").toUpperCase();
         const cardText = (card.textContent || "").toLowerCase();
@@ -3060,6 +3074,14 @@
         card.classList.toggle("hidden", !(matchesCat && matchesSearch));
       });
     };
+
+    window.filterStoreCategory = function (category, btnEl) {
+      activeStoreCategory = String(category || "ALL").toUpperCase();
+      setActiveCategoryPill(activeStoreCategory);
+      window.runCoopStoreSearch();
+    };
+
+    window.filterStoreItems = window.runCoopStoreSearch;
 
     window.openProductLightbox = function (imgSrc, title, category, caption) {
       const modal = document.getElementById("product-image-lightbox");
