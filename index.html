@@ -2997,13 +2997,28 @@
         clearBtn.classList.toggle("hidden", query.length === 0);
       }
 
+      // Split search into individual words so partial or multi-word searches both match
+      const searchWords = query.split(/\s+/).filter(Boolean);
+
       const filtered = allStoreProducts.filter((item) => {
         const cat = String(item.category || "").toUpperCase();
-        const matchesCat = activeStoreCategory === "ALL" || cat === activeStoreCategory;
-        const text = `${item.name || item.item_name || ""} ${item.description || ""} ${item.variant || ""} ${item.unit || ""} ${cat}`.toLowerCase();
-        const matchesSearch = !query || text.includes(query);
+
+        // If user is typing a search query, search across ALL categories so items aren't hidden by a category tab
+        const matchesCat = searchWords.length > 0 || activeStoreCategory === "ALL" || cat === activeStoreCategory;
+
+        // Combine all string/number values of the product (title, name, item_name, description, variant, category, etc.)
+        const searchableText = Object.values(item)
+          .filter((val) => typeof val === "string" || typeof val === "number")
+          .join(" ")
+          .toLowerCase();
+
+        const matchesSearch =
+          searchWords.length === 0 ||
+          searchWords.every((word) => searchableText.includes(word));
+
         return matchesCat && matchesSearch;
       });
+
       window.renderCoopStoreCards(filtered);
     };
 
