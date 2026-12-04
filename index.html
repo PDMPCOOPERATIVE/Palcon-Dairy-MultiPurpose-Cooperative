@@ -1504,116 +1504,168 @@
     </div>
 
     <!-- PAGE 3: PRODUCTS & SERVICES -->
-    <div id="page-products" class="page-content hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full" id="prod-badge">WHAT WE OFFER</span>
-          <h2 class="text-3xl font-extrabold text-brand-900 mt-3" id="prod-title">Cooperative Products & Services</h2>
-          <p class="text-gray-600 text-base mt-1" id="prod-sub">From fresh dairy goods to raw milk procurement and local agricultural crops, explore our offerings.</p>
+<div id="page-products" class="page-content hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full" id="prod-badge">WHAT WE OFFER</span>
+      <h2 class="text-3xl font-extrabold text-brand-900 mt-3" id="prod-title">Cooperative Products & Services</h2>
+      <p class="text-gray-600 text-base mt-1" id="prod-sub">From fresh dairy goods to raw milk procurement and local agricultural crops, explore our offerings.</p>
+    </div>
+
+    <!-- Product & Service Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Card 1: Raw Milk -->
+      <div class="bg-white rounded-3xl overflow-hidden border border-brand-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="relative h-48 w-full bg-gray-100">
+            <img src="image1.jpg" alt="Fresh Raw Cattle Milk" class="w-full h-full object-cover">
+            <div class="absolute bottom-4 left-6 w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-[#0BA652] border border-white shadow-sm">
+              <i data-lucide="milk" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-bold text-xl text-brand-900 mb-2" id="ps1-title">Fresh Raw Cattle Milk</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4" id="ps1-desc">
+              Available 365 days a year. Marketed through bulk buyers and collection centers with bi-monthly or cash payment options.
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <button onclick="switchTab('portal')" class="text-[#0BA652] font-bold text-sm flex items-center gap-1 hover:underline">
+            <span id="ps-learn">Access Payout Portal</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Micro-Finance -->
+      <div class="bg-white rounded-3xl overflow-hidden border border-brand-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="relative h-48 w-full bg-gray-100">
+            <img src="image2.jpg" alt="Micro-Finance & Loans" class="w-full h-full object-cover">
+            <div class="absolute bottom-4 left-6 w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-[#0BA652] border border-white shadow-sm">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-bold text-xl text-brand-900 mb-2" id="ps2-title">Micro-Finance & Loans</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4" id="ps2-desc">
+              Accessible loans for cattle purchasing, barn improvement, and feed supplies exclusively for cooperative members.
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <button onclick="switchTab('portal')" class="text-[#0BA652] font-bold text-sm flex items-center gap-1 hover:underline">
+            <span id="ps-apply">Apply for Micro-Loan</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3: Member Deals -->
+      <div class="bg-white rounded-3xl overflow-hidden border border-brand-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="relative h-48 w-full bg-gray-100">
+            <img src="image3.jpg" alt="Member Deals" class="w-full h-full object-cover">
+            <div class="absolute bottom-4 left-6 w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-[#0BA652] border border-white shadow-sm">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-bold text-xl text-brand-900 mb-2" id="ps3-title">Member Deals</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4" id="ps3-desc">
+              Exclusive discounts for members on daily essentials like rice, canned goods, and toiletries, plus premium feeds and supplies for your cattle.
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <button onclick="switchTab('store')" class="text-[#0BA652] font-bold text-sm flex items-center gap-1 hover:underline">
+            <span id="ps-store">Browse Coop Store</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TECHNICAL SERVICES & FARM EXTENSION -->
+    <div class="mt-12 bg-white rounded-3xl p-8 border border-brand-100 shadow-sm">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full">FARMER ASSISTANCE</span>
+        <h3 class="text-2xl font-extrabold text-brand-900 mt-2">Technical Services & Extension Support</h3>
+        <p class="text-gray-600 text-sm mt-1">Empowering dairy farmers through specialized livestock care, breeding programs, and quality assurance.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Extension Card 1 -->
+        <div class="bg-brand-50 rounded-2xl border border-brand-100 overflow-hidden text-center flex flex-col justify-between hover:border-brand-300 transition">
+          <div>
+            <div class="relative h-32 bg-gray-100">
+              <img src="image4.jpg" alt="Veterinary Health Care" class="w-full h-full object-cover">
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl bg-brand-100 text-[#0BA652] flex items-center justify-center border-2 border-white shadow-sm">
+                <i data-lucide="stethoscope" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="p-4 pt-6">
+              <h4 class="font-bold text-brand-900 text-base">Veterinary Health Care</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">Routine herd health check-ups, mastitis screening, and emergency medical assistance for member cattle.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-[#0BA652] mb-4">
-                <i data-lucide="milk" class="w-6 h-6"></i>
+        <!-- Extension Card 2 -->
+        <div class="bg-brand-50 rounded-2xl border border-brand-100 overflow-hidden text-center flex flex-col justify-between hover:border-brand-300 transition">
+          <div>
+            <div class="relative h-32 bg-gray-100">
+              <img src="image2.jpg" alt="Milking Hygiene" class="w-full h-full object-cover">
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl bg-brand-100 text-[#0BA652] flex items-center justify-center border-2 border-white shadow-sm">
+                <i data-lucide="droplet" class="w-5 h-5"></i>
               </div>
-              <h3 class="font-bold text-xl text-brand-900 mb-2" id="ps1-title">Fresh Raw Cattle Milk</h3>
-              <p class="text-gray-600 text-sm leading-relaxed mb-4" id="ps1-desc">
-                Available 365 days a year. Marketed through bulk buyers and collection centers with bi-monthly or cash payment options.
-              </p>
             </div>
-            <button onclick="switchTab('portal')" class="text-[#0BA652] font-bold text-sm flex items-center gap-1 hover:underline">
-              <span id="ps-learn">Access Payout Portal</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-[#0BA652] mb-4">
-                <i data-lucide="wallet" class="w-6 h-6"></i>
-              </div>
-              <h3 class="font-bold text-xl text-brand-900 mb-2" id="ps2-title">Micro-Finance & Loans</h3>
-              <p class="text-gray-600 text-sm leading-relaxed mb-4" id="ps2-desc">
-                Accessible loans for cattle purchasing, barn improvement, and feed supplies exclusively for cooperative members.
-              </p>
+            <div class="p-4 pt-6">
+              <h4 class="font-bold text-brand-900 text-base">Milking Hygiene & Sanitation</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">Hands-on coaching on proper udder preparation, equipment sterilization, and clean milk handling.</p>
             </div>
-            <button onclick="switchTab('portal')" class="text-[#0BA652] font-bold text-sm flex items-center gap-1 hover:underline">
-              <span id="ps-apply">Apply for Micro-Loan</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
           </div>
-
-          <div class="bg-white rounded-3xl p-6 border border-brand-100 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-[#0BA652] mb-4">
-                <i data-lucide="sprout" class="w-6 h-6"></i>
-              </div>
-              <h3 class="font-bold text-xl text-brand-900 mb-2" id="ps3-title">Member Deals</h3>
-              <p class="text-gray-600 text-sm leading-relaxed mb-4" id="ps3-desc">
-                Exclusive discounts for members on daily essentials like rice, canned goods, and toiletries, plus premium feeds and supplies for your cattle.
-              </p>
-            </div>
-            <button onclick="switchTab('store')" class="text-[#0BA652] font-bold text-sm flex items-center gap-1 hover:underline">
-              <span id="ps-store">Browse Coop Store</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-
         </div>
 
-        <!-- TECHNICAL SERVICES & FARM EXTENSION -->
-        <div class="mt-12 bg-white rounded-3xl p-8 border border-brand-100 shadow-sm">
-          <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full">FARMER ASSISTANCE</span>
-            <h3 class="text-2xl font-extrabold text-brand-900 mt-2">Technical Services & Extension Support</h3>
-            <p class="text-gray-600 text-sm mt-1">Empowering dairy farmers through specialized livestock care, breeding programs, and quality assurance.</p>
+        <!-- Extension Card 3 -->
+        <div class="bg-brand-50 rounded-2xl border border-brand-100 overflow-hidden text-center flex flex-col justify-between hover:border-brand-300 transition">
+          <div>
+            <div class="relative h-32 bg-gray-100">
+              <img src="image3.jpg" alt="Barn & Waste Management" class="w-full h-full object-cover">
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl bg-brand-100 text-[#0BA652] flex items-center justify-center border-2 border-white shadow-sm">
+                <i data-lucide="sprout" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="p-4 pt-6">
+              <h4 class="font-bold text-brand-900 text-base">Barn & Waste Management</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">Technical guidance on proper cattle housing ventilation, manure composting, and biogas setups.</p>
+            </div>
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100 text-center flex flex-col justify-between hover:border-brand-300 transition">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-[#0BA652] flex items-center justify-center mx-auto mb-3">
-                  <i data-lucide="stethoscope" class="w-6 h-6"></i>
-                </div>
-                <h4 class="font-bold text-brand-900 text-base">Veterinary Health Care</h4>
-                <p class="text-xs text-gray-600 mt-2">Routine herd health check-ups, mastitis screening, and emergency medical assistance for member cattle.</p>
+        <!-- Extension Card 4 -->
+        <div class="bg-brand-50 rounded-2xl border border-brand-100 overflow-hidden text-center flex flex-col justify-between hover:border-brand-300 transition">
+          <div>
+            <div class="relative h-32 bg-gray-100">
+              <img src="image1.jpg" alt="Dairy Nutrition" class="w-full h-full object-cover">
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-xl bg-brand-100 text-[#0BA652] flex items-center justify-center border-2 border-white shadow-sm">
+                <i data-lucide="leaf" class="w-5 h-5"></i>
               </div>
             </div>
-
-            <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100 text-center flex flex-col justify-between hover:border-brand-300 transition">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-[#0BA652] flex items-center justify-center mx-auto mb-3">
-                  <i data-lucide="droplet" class="w-6 h-6"></i>
-                </div>
-                <h4 class="font-bold text-brand-900 text-base">Milking Hygiene & Sanitation Training</h4>
-                <p class="text-xs text-gray-600 mt-2">Hands-on coaching on proper udder preparation, equipment sterilization, and clean milk handling to prevent contamination.</p>
-              </div>
-            </div>
-
-            <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100 text-center flex flex-col justify-between hover:border-brand-300 transition">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-[#0BA652] flex items-center justify-center mx-auto mb-3">
-                  <i data-lucide="sprout" class="w-6 h-6"></i>
-                </div>
-                <h4 class="font-bold text-brand-900 text-base">Barn & Waste Management Advisory</h4>
-                <p class="text-xs text-gray-600 mt-2">Technical guidance on proper cattle housing ventilation, manure composting, and biogas setups for cleaner farm operations.</p>
-              </div>
-            </div>
-
-            <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100 text-center flex flex-col justify-between hover:border-brand-300 transition">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-[#0BA652] flex items-center justify-center mx-auto mb-3">
-                  <i data-lucide="leaf" class="w-6 h-6"></i>
-                </div>
-                <h4 class="font-bold text-brand-900 text-base">Dairy Nutrition & Ration Formulation</h4>
-                <p class="text-xs text-gray-600 mt-2">Customized feeding plans balancing local roughage and concentrates to maximize daily milk yield and butterfat content.</p>
-              </div>
+            <div class="p-4 pt-6">
+              <h4 class="font-bold text-brand-900 text-base">Dairy Nutrition & Ration</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">Customized feeding plans balancing local roughage and concentrates to maximize daily milk yield.</p>
             </div>
           </div>
         </div>
 
       </div>
     </div>
+
+  </div>
+</div>
 
     <!-- PAGE 4: GALLERY & PROJECTS -->
     <div id="page-gallery" class="page-content hidden">
