@@ -2493,6 +2493,8 @@
     const coopStoreCart = [];
     window.coopCart = coopStoreCart;
 
+    const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
     function escapeAttr(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -2513,41 +2515,64 @@
       if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
       if (typeof sb !== "undefined" && sb) return sb;
       if (window.supabaseClient) return window.supabaseClient;
+      if (window.supabase && typeof window.supabase.from === "function") return window.supabase;
       return null;
     }
 
     function extractProfileFromObj(obj) {
       if (!obj || typeof obj !== "object") return null;
       const p = obj.member || obj.profile || obj.user_metadata || obj;
-      const memberCode = p.member_code || p.memberCode || p.code || obj.member_code || "";
+      const memberCode = p.member_code || p.memberCode || p.member_id || obj.member_code || "";
       const fullName =
         p.full_name ||
         p.member_name ||
         p.name ||
         [p.first_name, p.middle_name, p.last_name].filter(Boolean).join(" ").trim() ||
         "";
-      const phone = p.phone || p.phone_number || p.contact_number || p.mobile || "";
+      const phone = p.mobile_number || p.phone || p.phone_number || p.contact_number || p.mobile || "";
       const email = p.email || p.member_email || obj.email || "";
-      const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id || obj.id || ""))
-        ? String(p.id || obj.id)
+      const memberRowId = UUID_REGEX.test(String(p.id || "")) ? String(p.id) : null;
+      const authUserId = UUID_REGEX.test(String(p.auth_user_id || obj.auth_user_id || ""))
+        ? String(p.auth_user_id || obj.auth_user_id)
         : null;
+      const availableCredit = p.available_credit ?? obj.available_credit ?? null;
 
-      if (memberCode || fullName || phone || email) {
-        return { memberCode, fullName, phone, email, memberId: uuid };
+      if (memberCode || fullName || phone || email || memberRowId || authUserId) {
+        return {
+          memberCode: UUID_REGEX.test(String(memberCode)) ? "" : String(memberCode || "").trim(),
+          fullName: String(fullName || "").trim(),
+          phone: String(phone || "").trim(),
+          email: String(email || "").trim(),
+          memberId: memberRowId,
+          authUserId,
+          availableCredit
+        };
       }
       return null;
     }
 
     async function resolveSignedInMemberProfile() {
-      const merged = { memberCode: "", fullName: "", phone: "", email: "", memberId: null };
+      const merged = {
+        memberCode: "",
+        fullName: "",
+        phone: "",
+        email: "",
+        memberId: null,
+        authUserId: null,
+        availableCredit: null
+      };
 
       function merge(src) {
         if (!src) return;
-        if (!merged.memberCode && src.memberCode) merged.memberCode = String(src.memberCode).trim();
-        if (!merged.fullName && src.fullName) merged.fullName = String(src.fullName).trim();
-        if (!merged.phone && src.phone) merged.phone = String(src.phone).trim();
-        if (!merged.email && src.email) merged.email = String(src.email).trim();
+        if (!merged.memberCode && src.memberCode) merged.memberCode = src.memberCode;
+        if (!merged.fullName && src.fullName) merged.fullName = src.fullName;
+        if (!merged.phone && src.phone) merged.phone = src.phone;
+        if (!merged.email && src.email) merged.email = src.email;
         if (!merged.memberId && src.memberId) merged.memberId = src.memberId;
+        if (!merged.authUserId && src.authUserId) merged.authUserId = src.authUserId;
+        if (merged.availableCredit === null && src.availableCredit !== null && src.availableCredit !== undefined) {
+          merged.availableCredit = src.availableCredit;
+        }
       }
 
       // 1. Check global JS state variables
@@ -2567,12 +2592,27 @@
             const key = storage.key(i);
             if (!key) continue;
             const raw = storage.getItem(key);
-            if (!raw || (!raw.startsWith("{") && !raw.startsWith("["))) continue;
+            if (!raw) continue;
+            if (!raw.startsWith("{") && !raw.startsWith("[")) {
+              if (/member_code|palcon_member/i.test(key) && raw.length < 60) {
+                merge({ memberCode: raw.trim() });
+              }
+              continue;
+            }
             const parsed = JSON.parse(raw);
             merge(extractProfileFromObj(parsed));
-            if (parsed && parsed.user) merge(extractProfileFromObj(parsed.user));
+            if (parsed && parsed.user) {
+              if (UUID_REGEX.test(String(parsed.user.id || ""))) {
+                merge({ authUserId: String(parsed.user.id) });
+              }
+              merge(extractProfileFromObj(parsed.user));
+            }
             if (parsed && parsed.currentSession && parsed.currentSession.user) {
-              merge(extractProfileFromObj(parsed.currentSession.user));
+              const u = parsed.currentSession.user;
+              if (UUID_REGEX.test(String(u.id || ""))) {
+                merge({ authUserId: String(u.id) });
+              }
+              merge(extractProfileFromObj(u));
             }
           }
         } catch (e) {
@@ -2590,42 +2630,60 @@
       if (domEmail && domEmail.includes("@")) merge({ email: domEmail });
       if (domPhone && /\d{7,}/.test(domPhone)) merge({ phone: domPhone });
 
-      // 4. Query Supabase Auth + members table for complete, authoritative member details
+      // 4. Query Supabase Auth + members table (matching exact columns: auth_user_id, member_code, member_id, email, mobile_number, available_credit)
       const client = getSupabaseClientSafe();
       if (client) {
         try {
           if (client.auth && typeof client.auth.getUser === "function") {
             const { data: authData } = await client.auth.getUser();
             if (authData && authData.user) {
-              merge(extractProfileFromObj(authData.user));
+              if (UUID_REGEX.test(String(authData.user.id || ""))) {
+                merged.authUserId = String(authData.user.id);
+              }
               if (!merged.email && authData.user.email) {
                 merged.email = authData.user.email;
               }
+              merge(extractProfileFromObj(authData.user));
             }
           }
 
-          if (!merged.memberCode || !merged.fullName || !merged.phone || !merged.email) {
-            let query = client.from("members").select("*").limit(1);
-            if (merged.email) {
-              query = query.ilike("email", merged.email);
-            } else if (merged.memberCode) {
-              query = query.ilike("member_code", merged.memberCode);
-            } else if (merged.memberId) {
-              query = query.eq("id", merged.memberId);
-            } else {
-              query = null;
-            }
+          let query = null;
+          if (merged.authUserId) {
+            query = client.from("members").select("*").eq("auth_user_id", merged.authUserId).limit(1);
+          } else if (merged.email) {
+            query = client.from("members").select("*").ilike("email", merged.email).limit(1);
+          } else if (merged.memberCode) {
+            query = client
+              .from("members")
+              .select("*")
+              .or(`member_code.ilike.${merged.memberCode},member_id.ilike.${merged.memberCode}`)
+              .limit(1);
+          } else if (merged.memberId) {
+            query = client.from("members").select("*").eq("id", merged.memberId).limit(1);
+          }
 
-            if (query) {
-              const { data: rows } = await query;
-              if (Array.isArray(rows) && rows.length > 0) {
-                merge(extractProfileFromObj(rows[0]));
+          if (query) {
+            const { data: rows } = await query;
+            if (Array.isArray(rows) && rows.length > 0) {
+              const row = rows[0];
+              merged.memberId = row.id || merged.memberId;
+              merged.memberCode = row.member_code || row.member_id || merged.memberCode;
+              merged.fullName = row.full_name || merged.fullName;
+              merged.phone = row.mobile_number || merged.phone;
+              merged.email = row.email || merged.email;
+              if (row.available_credit !== null && row.available_credit !== undefined) {
+                merged.availableCredit = row.available_credit;
               }
             }
           }
         } catch (err) {
           console.warn("Member profile lookup fallback:", err);
         }
+      }
+
+      if (merged.availableCredit !== null && merged.availableCredit !== undefined) {
+        const creditEl = document.getElementById("store-credit-line");
+        if (creditEl) creditEl.textContent = formatPeso(merged.availableCredit);
       }
 
       return merged;
@@ -2733,7 +2791,7 @@
         groupedMap.get(key).variants.push({
           id: item.id,
           variant: item.variant || "Standard",
-          price: Number(item.price || item.member_price || 0),
+          price: Number(item.member_price ?? item.price ?? 0),
           unit: item.unit || "pc"
         });
       });
@@ -2851,7 +2909,7 @@
     };
 
     window.addCoopStoreItemToCart = function (item) {
-      const itemPrice = Number(item.price ?? item.member_price ?? 0);
+      const itemPrice = Number(item.member_price ?? item.price ?? 0);
       const itemQty = Number(item.qty ?? item.quantity ?? 1);
       const existingIndex = coopStoreCart.findIndex(
         (c) => String(c.id) === String(item.id) && c.name === item.name
@@ -3280,6 +3338,7 @@
 
     document.addEventListener("DOMContentLoaded", function () {
       window.loadCoopStoreProducts();
+      resolveSignedInMemberProfile();
       syncCartBadge();
     });
   })();
