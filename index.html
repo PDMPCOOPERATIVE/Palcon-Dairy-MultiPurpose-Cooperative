@@ -2253,7 +2253,7 @@
       </div>
     </div>
 
-<!-- Search & Filter Bar -->
+    <!-- Search & Filter Bar -->
     <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
 
       <!-- Search Input -->
@@ -2332,7 +2332,7 @@
       <button type="button"
               onclick="closeProductLightbox()"
               aria-label="Close image preview"
-              class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition flex-shrink-0">
+              class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition flex-shrink-0 cursor-pointer">
         ✕
       </button>
     </div>
@@ -2349,9 +2349,10 @@
   </div>
 </div>
 
-<!-- YOUR COOP SHOPPING CART MODAL (FITS 100% VIEWPORT WITH FULL EDGES & SCROLLABLE BODY) -->
+<!-- YOUR COOP SHOPPING CART MODAL -->
 <div id="coop-cart-modal"
      style="display: none;"
+     onclick="closeCoopStoreCartModal()"
      class="fixed inset-0 z-[9998] bg-black/60 items-center justify-center p-4 sm:p-6">
   <div class="bg-white w-full max-w-md max-h-[calc(100dvh-2rem)] rounded-3xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
        onclick="event.stopPropagation()">
@@ -2360,9 +2361,10 @@
     <div class="px-5 pt-4 pb-3 bg-white border-b border-gray-100 flex items-center justify-between flex-shrink-0">
       <h3 class="font-extrabold text-lg text-gray-900">Your Coop Shopping Cart</h3>
       <button type="button"
-              onclick="closeCartModal()"
+              id="btn-close-coop-cart"
+              onclick="event.stopPropagation(); closeCoopStoreCartModal();"
               aria-label="Close shopping cart"
-              class="w-8 h-8 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 text-lg font-bold flex items-center justify-center transition">
+              class="w-8 h-8 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 text-lg font-bold flex items-center justify-center transition cursor-pointer">
         ✕
       </button>
     </div>
@@ -2456,6 +2458,7 @@
 <!-- THANK YOU FOR YOUR PURCHASE PROMPT MODAL -->
 <div id="order-thankyou-modal"
      style="display: none;"
+     onclick="closeThankYouModal()"
      class="fixed inset-0 z-[10000] bg-black/70 items-center justify-center p-4 sm:p-6">
   <div class="bg-white w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl p-6 text-center shadow-2xl border border-emerald-100"
        onclick="event.stopPropagation()">
@@ -2477,7 +2480,7 @@
 
     <button type="button"
             onclick="closeThankYouModal()"
-            class="mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-[#16b85c] to-[#089448] hover:from-[#12a752] hover:to-[#067e3c] text-white font-extrabold text-sm shadow-[0_6px_18px_rgba(11,166,82,0.3)] transition">
+            class="mt-5 w-full py-3 rounded-2xl bg-gradient-to-b from-[#16b85c] to-[#089448] hover:from-[#12a752] hover:to-[#067e3c] text-white font-extrabold text-sm shadow-[0_6px_18px_rgba(11,166,82,0.3)] transition cursor-pointer">
       OK, Got It
     </button>
   </div>
@@ -2513,82 +2516,151 @@
       return null;
     }
 
-    function getSignedInMemberProfile() {
-      const candidates = [
+    function extractProfileFromObj(obj) {
+      if (!obj || typeof obj !== "object") return null;
+      const p = obj.member || obj.profile || obj.user_metadata || obj;
+      const memberCode = p.member_code || p.memberCode || p.code || obj.member_code || "";
+      const fullName =
+        p.full_name ||
+        p.member_name ||
+        p.name ||
+        [p.first_name, p.middle_name, p.last_name].filter(Boolean).join(" ").trim() ||
+        "";
+      const phone = p.phone || p.phone_number || p.contact_number || p.mobile || "";
+      const email = p.email || p.member_email || obj.email || "";
+      const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id || obj.id || ""))
+        ? String(p.id || obj.id)
+        : null;
+
+      if (memberCode || fullName || phone || email) {
+        return { memberCode, fullName, phone, email, memberId: uuid };
+      }
+      return null;
+    }
+
+    async function resolveSignedInMemberProfile() {
+      const merged = { memberCode: "", fullName: "", phone: "", email: "", memberId: null };
+
+      function merge(src) {
+        if (!src) return;
+        if (!merged.memberCode && src.memberCode) merged.memberCode = String(src.memberCode).trim();
+        if (!merged.fullName && src.fullName) merged.fullName = String(src.fullName).trim();
+        if (!merged.phone && src.phone) merged.phone = String(src.phone).trim();
+        if (!merged.email && src.email) merged.email = String(src.email).trim();
+        if (!merged.memberId && src.memberId) merged.memberId = src.memberId;
+      }
+
+      // 1. Check global JS state variables
+      [
         window.currentMember,
         window.loggedInMember,
         window.activeMember,
-        window.currentUser
-      ].filter((obj) => obj && typeof obj === "object");
+        window.currentUser,
+        typeof currentMember !== "undefined" ? currentMember : null,
+        typeof loggedInMember !== "undefined" ? loggedInMember : null
+      ].forEach((candidate) => merge(extractProfileFromObj(candidate)));
 
-      for (const src of candidates) {
-        const profile = src.member || src.profile || src;
-        const memberCode = profile.member_code || profile.memberCode || src.member_code || "";
-        const fullName = profile.full_name || profile.member_name || profile.name || "";
-        const phone = profile.phone || profile.phone_number || profile.contact_number || "";
-        const email = profile.email || profile.member_email || "";
-        const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(profile.id || ""))
-          ? String(profile.id)
-          : null;
-
-        if (memberCode || fullName || email) {
-          return { memberCode, fullName, phone, email, memberId: uuid };
-        }
-      }
-
-      try {
-        for (const key of Object.keys(localStorage)) {
-          if (/member|user|session|palcon|coop/i.test(key)) {
-            const raw = localStorage.getItem(key);
-            if (!raw || !raw.startsWith("{")) continue;
+      // 2. Check localStorage & sessionStorage (including Supabase auth tokens)
+      [localStorage, sessionStorage].forEach((storage) => {
+        try {
+          for (let i = 0; i < storage.length; i++) {
+            const key = storage.key(i);
+            if (!key) continue;
+            const raw = storage.getItem(key);
+            if (!raw || (!raw.startsWith("{") && !raw.startsWith("["))) continue;
             const parsed = JSON.parse(raw);
-            const p = parsed?.member || parsed?.user || parsed;
-            if (p && (p.member_code || p.full_name || p.email)) {
-              const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id || ""))
-                ? String(p.id)
-                : null;
-              return {
-                memberCode: p.member_code || "",
-                fullName: p.full_name || p.member_name || p.name || "",
-                phone: p.phone || p.phone_number || "",
-                email: p.email || p.member_email || "",
-                memberId: uuid
-              };
+            merge(extractProfileFromObj(parsed));
+            if (parsed && parsed.user) merge(extractProfileFromObj(parsed.user));
+            if (parsed && parsed.currentSession && parsed.currentSession.user) {
+              merge(extractProfileFromObj(parsed.currentSession.user));
             }
           }
+        } catch (e) {
+          // Ignore storage read errors
         }
-      } catch (e) {
-        // Ignore storage read errors
+      });
+
+      // 3. Check rendered Member Portal DOM elements if logged in
+      const domCode = document.getElementById("portal-member-code")?.textContent?.trim();
+      const domName = document.getElementById("portal-member-name")?.textContent?.trim();
+      const domEmail = document.getElementById("portal-member-email")?.textContent?.trim();
+      const domPhone = document.getElementById("portal-member-phone")?.textContent?.trim();
+      if (domCode && !/loading|—|--/i.test(domCode)) merge({ memberCode: domCode });
+      if (domName && !/loading|—|--|welcome/i.test(domName)) merge({ fullName: domName });
+      if (domEmail && domEmail.includes("@")) merge({ email: domEmail });
+      if (domPhone && /\d{7,}/.test(domPhone)) merge({ phone: domPhone });
+
+      // 4. Query Supabase Auth + members table for complete, authoritative member details
+      const client = getSupabaseClientSafe();
+      if (client) {
+        try {
+          if (client.auth && typeof client.auth.getUser === "function") {
+            const { data: authData } = await client.auth.getUser();
+            if (authData && authData.user) {
+              merge(extractProfileFromObj(authData.user));
+              if (!merged.email && authData.user.email) {
+                merged.email = authData.user.email;
+              }
+            }
+          }
+
+          if (!merged.memberCode || !merged.fullName || !merged.phone || !merged.email) {
+            let query = client.from("members").select("*").limit(1);
+            if (merged.email) {
+              query = query.ilike("email", merged.email);
+            } else if (merged.memberCode) {
+              query = query.ilike("member_code", merged.memberCode);
+            } else if (merged.memberId) {
+              query = query.eq("id", merged.memberId);
+            } else {
+              query = null;
+            }
+
+            if (query) {
+              const { data: rows } = await query;
+              if (Array.isArray(rows) && rows.length > 0) {
+                merge(extractProfileFromObj(rows[0]));
+              }
+            }
+          }
+        } catch (err) {
+          console.warn("Member profile lookup fallback:", err);
+        }
       }
 
-      return { memberCode: "", fullName: "", phone: "", email: "", memberId: null };
+      return merged;
     }
 
-    function autofillMemberCheckoutFields() {
-      const profile = getSignedInMemberProfile();
+    async function autofillMemberCheckoutFields() {
       const modal = document.getElementById("coop-cart-modal");
       if (!modal) return;
+
+      const noteEl = modal.querySelector("#checkout-account-note");
+      if (noteEl) {
+        noteEl.textContent = "Loading your member account details...";
+      }
+
+      const profile = await resolveSignedInMemberProfile();
 
       const codeEl = modal.querySelector("#checkout-member-code");
       const nameEl = modal.querySelector("#checkout-buyer-name");
       const phoneEl = modal.querySelector("#checkout-phone");
       const emailEl = modal.querySelector("#checkout-email");
-      const noteEl = modal.querySelector("#checkout-account-note");
 
       let autofilledAny = false;
-      if (codeEl && profile.memberCode && !codeEl.value.trim()) {
+      if (codeEl && profile.memberCode) {
         codeEl.value = profile.memberCode;
         autofilledAny = true;
       }
-      if (nameEl && profile.fullName && !nameEl.value.trim()) {
+      if (nameEl && profile.fullName) {
         nameEl.value = profile.fullName;
         autofilledAny = true;
       }
-      if (phoneEl && profile.phone && !phoneEl.value.trim()) {
+      if (phoneEl && profile.phone) {
         phoneEl.value = profile.phone;
         autofilledAny = true;
       }
-      if (emailEl && profile.email && !emailEl.value.trim()) {
+      if (emailEl && profile.email) {
         emailEl.value = profile.email;
         autofilledAny = true;
       }
@@ -2844,10 +2916,10 @@
             </div>
             <div class="flex items-center gap-1 flex-shrink-0">
               <button type="button" onclick="changeCoopCartItemQty(${idx}, -1)"
-                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">−</button>
+                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100 cursor-pointer">−</button>
               <span class="w-6 text-center text-xs font-extrabold text-gray-900">${qty}</span>
               <button type="button" onclick="changeCoopCartItemQty(${idx}, 1)"
-                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100">+</button>
+                      class="w-7 h-7 rounded-lg bg-white border border-gray-300 font-bold text-gray-700 hover:bg-gray-100 cursor-pointer">+</button>
             </div>
             <div class="text-right font-extrabold text-xs sm:text-sm text-gray-900 w-20 flex-shrink-0">
               ${formatPeso(subtotal)}
@@ -2861,19 +2933,19 @@
     window.openCoopStoreCartModal = function () {
       const modal = document.getElementById("coop-cart-modal");
       if (!modal) return;
-      autofillMemberCheckoutFields();
       syncCartBadge();
       renderCoopStoreCart();
       modal.classList.remove("hidden");
       modal.style.display = "flex";
       document.body.classList.add("overflow-hidden");
+      autofillMemberCheckoutFields();
     };
 
-    window.closeCartModal = function () {
-      const modal = document.getElementById("coop-cart-modal");
-      if (!modal) return;
-      modal.classList.add("hidden");
-      modal.style.display = "none";
+    window.closeCoopStoreCartModal = function () {
+      document.querySelectorAll("#coop-cart-modal").forEach((modal) => {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      });
       const thankYouOpen = document.getElementById("order-thankyou-modal")?.style.display === "flex";
       const lightboxOpen = document.getElementById("product-image-lightbox")?.style.display === "flex";
       if (!thankYouOpen && !lightboxOpen) {
@@ -2885,6 +2957,7 @@
     window.addToCart = window.addCoopStoreItemToCart;
     window.changeCartItemQty = window.changeCoopCartItemQty;
     window.openCartModal = window.openCoopStoreCartModal;
+    window.closeCartModal = window.closeCoopStoreCartModal;
 
     window.openThankYouModal = function (details) {
       const modal = document.getElementById("order-thankyou-modal");
@@ -2914,7 +2987,7 @@
       if (!coopStoreCart.length) return;
 
       const client = getSupabaseClientSafe();
-      const profile = getSignedInMemberProfile();
+      const profile = await resolveSignedInMemberProfile();
       const modal = document.getElementById("coop-cart-modal");
       const submitBtn = modal ? modal.querySelector("#btn-submit-coop-order") : document.getElementById("btn-submit-coop-order");
       const statusBanner = modal ? modal.querySelector("#coop-checkout-status-banner") : document.getElementById("coop-checkout-status-banner");
@@ -2987,6 +3060,7 @@
           statusBanner.classList.remove("hidden");
         }
 
+        window.closeCoopStoreCartModal();
         window.openThankYouModal({
           orderRef,
           memberCode,
@@ -3159,6 +3233,13 @@
     };
 
     document.addEventListener("click", function (event) {
+      if (event.target.closest("#btn-close-coop-cart")) {
+        event.preventDefault();
+        event.stopPropagation();
+        window.closeCoopStoreCartModal();
+        return;
+      }
+
       const storePage = document.getElementById("page-store");
       if (!storePage || !storePage.contains(event.target)) return;
 
@@ -3190,7 +3271,7 @@
         if (document.getElementById("order-thankyou-modal")?.style.display === "flex") {
           window.closeThankYouModal();
         } else if (document.getElementById("coop-cart-modal")?.style.display === "flex") {
-          window.closeCartModal();
+          window.closeCoopStoreCartModal();
         } else {
           window.closeProductLightbox();
         }
