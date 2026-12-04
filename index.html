@@ -1646,41 +1646,226 @@
   </div>
 </div>
     <!-- PAGE 4: GALLERY & PROJECTS -->
-    <div id="page-gallery" class="page-content hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full" id="gal-badge">COMMUNITY IN ACTION</span>
-          <h2 class="text-3xl font-extrabold text-brand-900 mt-3" id="gal-title">Cooperative Gallery & Projects</h2>
-          <p class="text-gray-600 text-base mt-1" id="gal-sub">Highlights from dairy processing, farm visits, and community outreach.</p>
+<div id="page-gallery" class="page-content hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Section Header (Matching Gallery.jpg Reference) -->
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full" id="gal-badge">COMMUNITY IN ACTION</span>
+      <h2 class="text-3xl font-extrabold text-brand-900 mt-3" id="gal-title">Cooperative Gallery & Projects</h2>
+      <p class="text-gray-600 text-base mt-1" id="gal-sub">Highlights from dairy processing, farm visits, and community outreach.</p>
+    </div>
+
+    <!-- Clickable Article Grid (4 Articles) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+      
+      <!-- Article 1 -->
+      <div onclick="openArticleModal('art1')" class="cursor-pointer group bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100 hover:shadow-md hover:border-brand-300 transition flex flex-col justify-between">
+        <div>
+          <div class="overflow-hidden h-56 bg-gray-100">
+            <img src="img1.jpg" alt="50th Gawad Saka" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0BA652]">Recognition & Awards</span>
+            <h4 class="font-bold text-lg text-brand-900 mt-1 group-hover:text-[#0BA652] transition" id="gal1-title">
+              Three Years of Excellence: Palcon Dairy MPC Marks Historic Streak at the 50th Gawad Saka
+            </h4>
+            <p class="text-xs text-gray-500 mt-2 line-clamp-2" id="gal1-desc">
+              The Palcon Dairy Multipurpose Cooperative (Palcon Dairy MPC) is celebrating a remarkable milestone in Philippine agriculture as member Gemma Chavez earns recognition as a National Finalist at the 50th Gawad Saka. This prestigious honor highlights not only Chavez’s individual dedication to livestock farming, but also the cooperative’s consistent excellence in the local dairy and animal-raising sector.
+
+Chavez’s recognition marks an extraordinary three-year winning streak for the Sariaya-based cooperative on the national stage:
+
+48th Gawad Saka: PALCON co-founder Mr. Loreto A. Basit was named Natatanging Large Animal Raiser.
+
+49th Gawad Saka: Fellow co-founder Mr. Teodoro V. Panaligan followed suit, earning the title of Outstanding Large Animal Raiser of the Philippines.
+
+50th Gawad Saka: Member Gemma Chavez continues the legacy as a National Finalist.
+
+While cooperative members jokingly remark that Palcon Dairy MPC’s back-to-back victories might soon earn them a playful "ban" for winning too often, this sustained success is far from accidental. Instead, it is the direct result of years of hard work, disciplined livestock management, environmental stewardship, and the collective commitment of its farmers and dairy producers.
+
+Through the achievements of its founders and members alike, Palcon Dairy MPC continues to set the standard for excellence and sustainability in Philippine livestock and dairy farming.
+          </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100">
-            <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=600&q=80" alt="Dairy Cattle" class="w-full h-48 object-cover">
-            <div class="p-4">
-              <h4 class="font-bold text-brand-900" id="gal1-title">Modern Silage Feed Distribution</h4>
-              <p class="text-xs text-gray-500 mt-1" id="gal1-desc">Assisting farmers with nutritious cattle feed mixtures.</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100">
-            <img src="https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&w=600&q=80" alt="Fresh Milk Bottles" class="w-full h-48 object-cover">
-            <div class="p-4">
-              <h4 class="font-bold text-brand-900" id="gal2-title">Cold-Chain Milk Pasteurization</h4>
-              <p class="text-xs text-gray-500 mt-1" id="gal2-desc">Ensuring safety and freshness standards.</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100">
-            <img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=600&q=80" alt="Farmer Seminar" class="w-full h-48 object-cover">
-            <div class="p-4">
-              <h4 class="font-bold text-brand-900" id="gal3-title">Dairy Training Seminars</h4>
-              <p class="text-xs text-gray-500 mt-1" id="gal3-desc">Continuous education for smallholder farmers.</p>
-            </div>
-          </div>
+        <div class="px-6 pb-5">
+          <span class="text-[#0BA652] font-bold text-xs inline-flex items-center gap-1 group-hover:underline">
+            Read Full Article &rarr;
+          </span>
         </div>
       </div>
+
+      <!-- Article 2 -->
+      <div onclick="openArticleModal('art2')" class="cursor-pointer group bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100 hover:shadow-md hover:border-brand-300 transition flex flex-col justify-between">
+        <div>
+          <div class="overflow-hidden h-56 bg-gray-100">
+            <img src="img.jpg2" alt="Basic Accounting Training in Quezon" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0BA652]">Capacity Building</span>
+            <h4 class="font-bold text-lg text-brand-900 mt-1 group-hover:text-[#0BA652] transition" id="gal2-title">
+              Building Financial Literacy: Palcon Dairy MPC Joins Basic Accounting Training in Quezon
+            </h4>
+            <p class="text-xs text-gray-500 mt-2 line-clamp-2" id="gal2-desc">
+              To further strengthen its financial governance and operational transparency, the Palcon Dairy Multipurpose Cooperative (PALCON Dairy MPC) actively participated in a three-day face-to-face training titled "Basic Accounting for Non-Accountants" held from March 24 to 26, 2026, at the St. Jude Cooperative Hotel and Event Center.
+
+Organized in coordination with the Land Bank of the Philippines (LBP) – Quezon Province Lending Center, the workshop was led by resource speaker Angelita S. Villaruel and facilitated by Mr. Matthew D. Manicad. The program aimed to equip cooperative officers and members without formal accounting backgrounds with essential skills in bookkeeping, financial statement interpretation, and sound fund management.
+
+Palcon Dairy MPC joined seven other active cooperatives from across the province in this collaborative learning initiative:
+
+Sta. Rita Agriculture Cooperative
+
+Nakar First United Credit Cooperative
+
+Palcon Dairy Multipurpose Cooperative
+
+Cawayan 2 Farmers Multi-Purpose Cooperative
+
+Kabuhayan at Kaunlaran ng Kapatiran Multi-Purpose Cooperative
+
+Yakap at Halik Multi-Purpose Cooperative Quezon 1
+
+Manggalang Agrarian Reform Beneficiaries Cooperative
+
+Abuyon National High School Employees and Community Multi-Purpose Cooperative
+
+By investing in continuous financial education alongside fellow Quezon cooperatives, PALCON Dairy MPC reinforces its commitment to accountable leadership, accurate record-keeping, and sustainable service delivery for all its members.
+          </div>
+        </div>
+        <div class="px-6 pb-5">
+          <span class="text-[#0BA652] font-bold text-xs inline-flex items-center gap-1 group-hover:underline">
+            Read Full Article &rarr;
+          </span>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div onclick="openArticleModal('art3')" class="cursor-pointer group bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100 hover:shadow-md hover:border-brand-300 transition flex flex-col justify-between">
+        <div>
+          <div class="overflow-hidden h-56 bg-gray-100">
+            <img src="img3.jpg" alt="Youth Leadership and Financial Management" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0BA652]">Youth & Governance</span>
+            <h4 class="font-bold text-lg text-brand-900 mt-1 group-hover:text-[#0BA652] transition" id="gal3-title">
+              Strengthening Cooperative Governance Through Youth Leadership: Graichelle D. Quitain-Ferrer’s Financial Management Journey
+            </h4>
+            <p class="text-xs text-gray-500 mt-2 line-clamp-2" id="gal3-desc">
+              Sound financial management is the backbone of every thriving agricultural cooperative, and young leaders are stepping up to ensure long-term stability. Graichelle D. Quitain-Ferrer, who serves as the bookkeeper for the Palcon Dairy Multi-Purpose Cooperative (PALCON Dairy MPC), recently represented her organization at the Financial Statement Assessment and Enhancement Training organized by the Department of Agriculture (DA) Calabarzon under its Farm and Fisheries Clustering and Consolidation (F2C2) program.   Held from July 9 to 11, 2025, at View Park Hotel in Tagaytay City, the intensive workshop equipped cooperative officers with practical skills in financial analysis and fund stewardship. Featured in DA Calabarzon F2C2’s #TinigNgCluster spotlight, Quitain-Ferrer shared how the program empowers her both as a young professional and as a key steward of her cooperative's resources.   "As a youth and bookkeeper of our cooperative, this is a big help in expanding my knowledge so I can have the right skills in analyzing and managing funds. What I will learn from this training will be used to make sound decisions and help my cooperative provide better service to our members," Quitain-Ferrer noted.   Through continuous capacity-building initiatives like this, Palcon Dairy Multipurpose Cooperative demonstrates its commitment to transparency, sound decision-making, and empowering the next generation of agricultural leaders to deliver better services to local farmers.   
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-5">
+          <span class="text-[#0BA652] font-bold text-xs inline-flex items-center gap-1 group-hover:underline">
+            Read Full Article &rarr;
+          </span>
+        </div>
+      </div>
+
+      <!-- Article 4 -->
+      <div onclick="openArticleModal('art4')" class="cursor-pointer group bg-white rounded-2xl overflow-hidden shadow-sm border border-brand-100 hover:shadow-md hover:border-brand-300 transition flex flex-col justify-between">
+        <div>
+          <div class="overflow-hidden h-56 bg-gray-100">
+            <img src="img4.jpg" alt="Commitment to Social Responsibility" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0BA652]">Community Outreach</span>
+            <h4 class="font-bold text-lg text-brand-900 mt-1 group-hover:text-[#0BA652] transition" id="gal4-title">
+              Empowering Lives and Uplifting Communities: Palcon Dairy Multipurpose Cooperative’s Commitment to Social Responsibility
+            </h4>
+            <p class="text-xs text-gray-500 mt-2 line-clamp-2" id="gal4-desc">
+              Beyond its role in agricultural production, the Palcon Dairy Multipurpose Cooperative actively invests in the welfare, education, and livelihood of its surrounding communities in Quezon. Through a series of targeted outreach and capacity-building programs, the cooperative continues to foster inclusive growth across generations.   Caring for the Youth and Elderly
+In partnership with the Sangguniang Barangay of Concepcion Palasan, Palcon Dairy Multipurpose Cooperative spearheaded "Love is in the Hair because Kilay is Life," a community grooming initiative held on July 23, 2023. The program provided free haircuts and grooming services to local children and senior citizens, promoting personal care and community camaraderie.   Supporting Local Education
+Recognizing the importance of education, the cooperative extended its outreach to Concepcion Ibaba Elementary School (CIES). Palcon Dairy Multipurpose Cooperative collaborated with school administrators and teachers, providing direct support and assistance to help bolster the school’s learning environment and community programs, earning recognition as a valued community partner.   Advancing Agricultural Livelihoods and Global Readiness
+True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as a training ground for both local farmers and aspiring overseas workers:   Farmer Capacity Building: The cooperative hosted and facilitated hands-on training on feeding management, pasture management, and feed utilization for the Samahan ng Negosyanteng Magsasaka ng Quezon, equipping fellow local farmers with practical, sustainable livestock techniques.International Employment Preparation: Palcon Dairy Multipurpose Cooperative also trained a cohort of trainees over a six-month period, preparing them with the necessary agricultural skills for employment opportunities in Japan and New Zealand.Through these initiatives—spanning grassroots charity, educational support, and technical training—Palcon Dairy Multipurpose Cooperative demonstrates how a local cooperative can serve as a vital catalyst for holistic community development. 
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-5">
+          <span class="text-[#0BA652] font-bold text-xs inline-flex items-center gap-1 group-hover:underline">
+            Read Full Article &rarr;
+          </span>
+        </div>
+      </div>
+
     </div>
+  </div>
+</div>
+
+<!-- ARTICLE READER MODAL (Popup when clicking any article card) -->
+<div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeArticleModal(event)">
+  <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-brand-100" onclick="event.stopPropagation()">
+    <div class="relative h-64 bg-gray-100">
+      <img id="modal-article-img" src="" alt="Article Cover" class="w-full h-full object-cover">
+      <button onclick="closeArticleModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-gray-800 font-bold flex items-center justify-center shadow hover:bg-white transition">
+        &times;
+      </button>
+    </div>
+    <div class="p-6 sm:p-8">
+      <span id="modal-article-tag" class="text-xs font-bold uppercase tracking-widest text-[#0BA652] bg-brand-100 px-3 py-1 rounded-full"></span>
+      <h3 id="modal-article-title" class="text-2xl font-extrabold text-brand-900 mt-3 leading-snug"></h3>
+      <div id="modal-article-body" class="text-gray-600 text-sm leading-relaxed mt-4 space-y-4">
+        <!-- Full article content injected here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Edit your full article texts inside this object later
+  const coopArticles = {
+    art1: {
+      tag: "Recognition & Awards",
+      img: "img1.jpg",
+      title: "Three Years of Excellence: Palcon Dairy Multipurpose Cooperative Marks Historic Streak at the 50th Gawad Saka",
+      body: `
+        <p>[Placeholder Paragraph 1] Insert your full story here detailing Palcon Dairy Multipurpose Cooperative's achievement at the 50th Gawad Saka.</p>
+        <p>[Placeholder Paragraph 2] Add quotes from cooperative officers, milestones achieved over the three-year streak, and future goals for local dairy farmers.</p>
+      `
+    },
+    art2: {
+      tag: "Capacity Building",
+      img: "img.jpg2",
+      title: "Building Financial Literacy: Palcon Dairy Multipurpose Cooperative Joins Basic Accounting Training in Quezon",
+      body: `
+        <p>[Placeholder Paragraph 1] Insert your full article text here about the cooperative's participation in the Basic Accounting Training held in Quezon.</p>
+        <p>[Placeholder Paragraph 2] Describe key takeaways, participating officers/staff, and how improved financial literacy benefits cooperative members.</p>
+      `
+    },
+    art3: {
+      tag: "Youth & Governance",
+      img: "img3.jpg",
+      title: "Strengthening Cooperative Governance Through Youth Leadership: Graichelle D. Quitain-Ferrer’s Financial Management Journey",
+      body: `
+        <p>[Placeholder Paragraph 1] Insert your full feature story here highlighting Graichelle D. Quitain-Ferrer’s contributions to financial management and youth leadership within PALCON Dairy MPC.</p>
+        <p>[Placeholder Paragraph 2] Share insights on how youth involvement strengthens governance and long-term sustainability.</p>
+      `
+    },
+    art4: {
+      tag: "Community Outreach",
+      img: "img4.jpg",
+      title: "Empowering Lives and Uplifting Communities: Palcon Dairy Multipurpose Cooperative’s Commitment to Social Responsibility",
+      body: `
+        <p>[Placeholder Paragraph 1] Insert your full article here showcasing Palcon Dairy Multipurpose Cooperative's community development programs, feeding initiatives, or outreach projects.</p>
+        <p>[Placeholder Paragraph 2] Detail the impact on local beneficiaries and the cooperative's ongoing commitment to social responsibility.</p>
+      `
+    }
+  };
+
+  function openArticleModal(articleId) {
+    const article = coopArticles[articleId];
+    if (!article) return;
+
+    document.getElementById('modal-article-img').src = article.img;
+    document.getElementById('modal-article-tag').textContent = article.tag;
+    document.getElementById('modal-article-title').textContent = article.title;
+    document.getElementById('modal-article-body').innerHTML = article.body;
+
+    document.getElementById('article-modal').classList.remove('hidden');
+  }
+
+  function closeArticleModal() {
+    document.getElementById('article-modal').classList.add('hidden');
+  }
+</script>
 
     <!-- ================= PAGE 5: YOUTH HUB ================= -->
 <div id="page-youth" class="page-content hidden">
@@ -1705,7 +1890,7 @@
 
         <!-- Description -->
         <p id="youth-desc" class="text-gray-600 text-base sm:text-lg leading-relaxed">
-          Palcon Dairy Multi-Purpose Cooperative helps students excel academically through real-world research, OJT, and innovation—while serving as a helping hand to introduce and promote local dairy farming to the youth.
+          Palcon Dairy Multipurpose Cooperative helps students excel academically through real-world research, OJT, and innovation—while serving as a helping hand to introduce and promote local dairy farming to the youth.
         </p>
 
         <!-- Centered CTA Action Buttons -->
@@ -1730,14 +1915,14 @@
 
           <img
             src="ojt-palcon.jpg"
-            alt="Academic research support for students at PALCON Dairy MPC"
+            alt="Academic research support for students at Palcon Dairy Multipurpose Cooperative"
             class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-1000 ease-in-out z-[2]"
             onerror="this.onerror=null; this.src='https://placehold.co/1000x600/0BA652/ffffff?text=youth-slide-1.jpg+(Academic+Research+Support)';"
           />
 
           <img
             src="up-lakbay.jpg"
-            alt="Students on cooperative OJT immersion at PALCON Dairy MPC"
+            alt="Students on cooperative OJT immersion at Palcon Dairy Multipurpose Cooperative"
             class="youth-hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-in-out z-[1]"
             onerror="this.onerror=null; this.src='https://placehold.co/1000x600/098541/ffffff?text=youth-slide-2.jpg+(Cooperative+OJT+Immersion)';"
           />
@@ -1841,7 +2026,7 @@
             <span class="text-xs font-bold uppercase tracking-widest text-[#0BA652]">YOUTH &amp; ACADEME PARTNERSHIPS</span>
             <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Bridging Classroom Learning with Real-World Cooperative Practice</h3>
             <p class="text-gray-600 text-sm sm:text-base">
-              PALCON Dairy Multi-Purpose Cooperative actively collaborates with colleges and universities across Quezon Province—supporting student research, hands-on internships, and youth-led digital innovation.
+              Palcon Dairy Multipurpose Cooperative actively collaborates with colleges and universities across Quezon Province—supporting student research, hands-on internships, and youth-led digital innovation.
             </p>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
               <span class="px-3.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-bold text-brand-900">Southern Luzon State University (SLSU)</span>
@@ -1886,7 +2071,7 @@
               <div class="lg:col-span-6 lg:order-2 relative min-h-[260px] sm:min-h-[320px] bg-brand-900 overflow-hidden group">
                 <img
                   src="pup-mulanay.jpg"
-                  alt="PUP Mulanay Campus students during their OJT at PALCON Dairy MPC"
+                  alt="PUP Mulanay Campus students during their OJT at Palcon Dairy Multipurpose Cooperative"
                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   onerror="this.onerror=null; this.src='https://placehold.co/800x550/0BA652/ffffff?text=PUP+Mulanay+OJT';"
                 />
@@ -2081,7 +2266,7 @@
           <div class="bg-[#0BA652] rounded-3xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
             <div class="space-y-1 text-center md:text-left">
               <h3 class="text-2xl font-extrabold">Ready to start your Youth Agri-Fellowship journey?</h3>
-              <p class="text-brand-100 text-sm">Join Palcon Dairy Multi-Purpose Cooperative and build a sustainable career in modern dairy farming.</p>
+              <p class="text-brand-100 text-sm">Join Palcon Dairy Multipurpose Cooperative and build a sustainable career in modern dairy farming.</p>
             </div>
             <button onclick="switchTab('portal'); showPortalSubTab('register');" class="cta-emboss-light text-brand-900 font-bold px-6 py-3.5 rounded-full text-sm shrink-0 flex items-center gap-2">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -2149,7 +2334,7 @@
                     <span id="cnt-fb-lbl">Official Facebook Page</span>
                     <i data-lucide="external-link" class="w-3.5 h-3.5 text-gray-400 group-hover:text-[#0BA652] transition"></i>
                   </h4>
-                  <p class="text-xs text-[#0BA652] font-semibold mt-0.5">Palcon Dairy Multi-Purpose Cooperative</p>
+                  <p class="text-xs text-[#0BA652] font-semibold mt-0.5">Palcon Dairy Multipurpose Cooperative</p>
                   <p class="text-[11px] text-gray-500 break-all mt-0.5">https://www.facebook.com/palcondairy.mpc.9</p>
                 </div>
               </a>
@@ -2221,7 +2406,7 @@
                 allowfullscreen="" 
                 loading="lazy" 
                 referrerpolicy="no-referrer-when-downgrade"
-                title="Palcon Dairy Location Map - Contact Page">
+                title="Palcon Dairy Multipurpose Cooperative Location Map - Contact Page">
               </iframe>
             </div>
 
@@ -3520,7 +3705,7 @@
                 <input type="radio" id="radio-reg-new" name="regmode" checked class="mt-1 accent-[#0BA652]">
                 <div>
                   <h4 class="font-bold text-brand-900 text-sm" id="regtype-new-title">New Member Application</h4>
-                  <p class="text-[11px] text-gray-600 mt-0.5" id="regtype-new-desc">For dairy farmers in Sariaya/Quezon seeking to join Palcon Dairy Multi-Purpose Cooperative.</p>
+                  <p class="text-[11px] text-gray-600 mt-0.5" id="regtype-new-desc">For dairy farmers in Sariaya/Quezon seeking to join Palcon Dairy Multipurpose Cooperative.</p>
                 </div>
               </button>
 
@@ -3939,7 +4124,7 @@
               <form id="farmer-story-form" onsubmit="submitFarmerSuccessStory(event)" class="lg:col-span-2 space-y-5">
                 <!-- Interactive 5-Star Rating -->
                 <div>
-                  <label class="block text-sm font-bold text-brand-900 mb-2">Rate Palcon Dairy Multi-Purpose Cooperative *</label>
+                  <label class="block text-sm font-bold text-brand-900 mb-2">Rate Palcon Dairy Multipurpose Cooperative *</label>
                   <div class="flex flex-wrap items-center gap-3">
                     <div id="coop-star-rating" class="flex items-center gap-1.5" role="radiogroup" aria-label="Cooperative Rating">
                       <button type="button" onclick="setCoopRating(1)" data-star="1" aria-label="1 Star" class="coop-star-btn p-1.5 rounded-xl border border-brand-100 bg-brand-50/50 hover:bg-amber-50 transition cursor-pointer">
@@ -3984,7 +4169,7 @@
 
                 <div>
                   <label for="story-content" class="block text-sm font-bold text-brand-900 mb-2">Your Story &amp; Cooperative Review *</label>
-                  <textarea id="story-content" rows="4" required maxlength="600" placeholder="Share how Palcon Dairy Multi-Purpose Cooperative helped your dairy farm, milk income, or family..." class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#0BA652]"></textarea>
+                  <textarea id="story-content" rows="4" required maxlength="600" placeholder="Share how Palcon Dairy Multipurpose Cooperative helped your dairy farm, milk income, or family..." class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-[#0BA652]"></textarea>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -4176,7 +4361,7 @@
 
       <!-- Modal Footer Actions -->
       <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-        <span class="text-xs text-gray-500">Palcon Dairy Multi-Purpose Cooperative • Official Bulletin</span>
+        <span class="text-xs text-gray-500">Palcon Dairy Multipurpose Cooperative • Official Bulletin</span>
         <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
           <button type="button" onclick="closeArticleModal()" class="px-5 py-2.5 rounded-full border border-gray-300 text-gray-700 font-bold text-xs hover:bg-gray-100 transition cursor-pointer">
             Back to News Feed
@@ -4231,7 +4416,7 @@
                  style="width: 0.8in; height: 0.8in;" 
                  class="object-contain shrink-0" 
                  onerror="this.onerror=null; this.outerHTML='<div style=\'width: 0.8in; height: 0.8in;\' class=\'bg-[#0BA652] text-white font-bold flex items-center justify-center rounded\'>PD</div>';">
-            <span class="font-extrabold text-[#e4f0e7] text-base leading-snug">Palcon Dairy Multi-Purpose Cooperative</span>
+            <span class="font-extrabold text-[#e4f0e7] text-base leading-snug">Palcon Dairy Multipurpose Cooperative</span>
           </div>
           <p class="text-xs text-brand-200 leading-relaxed" id="footer-desc">
             Organized in 1990. Empowering local dairy producers, guaranteeing fair milk pricing, and delivering fresh agricultural produce.
@@ -4266,7 +4451,7 @@
             Email: palcondairympc@gmail.com
           </p>
           <div class="mt-3">
-            <a href="https://www.facebook.com/palcondairy.mpc.9" target="_blank" rel="noopener noreferrer" aria-label="Palcon Dairy Multi-Purpose Cooperative Official Facebook Page" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-100 hover:text-white bg-brand-800/70 hover:bg-[#0BA652] px-3 py-2 rounded-xl border border-brand-700/60 transition">
+            <a href="https://www.facebook.com/palcondairy.mpc.9" target="_blank" rel="noopener noreferrer" aria-label="Palcon Dairy Multipurpose Cooperative Official Facebook Page" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-100 hover:text-white bg-brand-800/70 hover:bg-[#0BA652] px-3 py-2 rounded-xl border border-brand-700/60 transition">
               <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
               </svg>
@@ -4278,7 +4463,7 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-300">
-        <p>&copy; 2026 Palcon Dairy Multi-Purpose Cooperative. All Rights Reserved.</p>
+        <p>&copy; 2026 Palcon Dairy Multipurpose Cooperative. All Rights Reserved.</p>
         <p class="mt-2 sm:mt-0 font-semibold">Kooperatiba ng Gatas</p>
       </div>
     </div>
@@ -5820,7 +6005,7 @@
 
               <div>
                 <div class="wd-auth-note">
-                  Received from <strong>Palcon Dairy Multi-Purpose Cooperative</strong> the sum stated above debited from my Voluntary Savings Account. Purpose: <em>${escapeHtml(wd.purpose || 'Voluntary Savings Withdrawal')}</em>.
+                  Received from <strong>PPalcon Dairy Multipurpose Cooperative</strong> the sum stated above debited from my Voluntary Savings Account. Purpose: <em>${escapeHtml(wd.purpose || 'Voluntary Savings Withdrawal')}</em>.
                 </div>
 
                 <!-- Signatures -->
@@ -6745,7 +6930,7 @@
               <img src="${escapeHtml(logoSrc)}" alt="Palcon Dairy Multi-Purpose Cooperative Logo" class="coop-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="coop-logo-fallback" style="display:none;">PD</div>
               <div class="coop-title-block">
-                <h1>Palcon Dairy Multi-Purpose Cooperative</h1>
+                <h1>Palcon Dairy Multipurpose Cooperative</h1>
                 <p class="tagline">Kooperatiba ng Gatas · CDA Registered (Feb 22, 1991)</p>
                 <p class="address">Brgy. Concepcion Palasan, Sariaya, Quezon, Philippines · Email: palcondairympc@gmail.com</p>
               </div>
@@ -6873,7 +7058,7 @@
               <ol class="terms-list">
                 <li><strong>Diminishing Balance &amp; Late Penalty:</strong> All cooperative loans are computed on a diminishing balance basis. Past-due amortizations shall incur a penalty of <strong>1% per month</strong> on the overdue monthly amortization.</li>
                 <li><strong>Share Capital &amp; Loanable Ceiling:</strong> Standard loanable eligibility is up to <strong>75% of the member's paid-up Share Capital</strong>, with the remaining 25% reserved for Emergency Loan coverage. High daily milk delivery volume may qualify the member for higher credit limits subject to Credit Committee evaluation.</li>
-                <li><strong>Collateral &amp; Security:</strong> The borrower's Share Capital, Voluntary Savings, and ongoing daily milk deliveries to Palcon Dairy Multi-Purpose Cooperative serve as primary collateral and security for this loan until fully paid.</li>
+                <li><strong>Collateral &amp; Security:</strong> The borrower's Share Capital, Voluntary Savings, and ongoing daily milk deliveries to Palcon Dairy Multipurpose Cooperative serve as primary collateral and security for this loan until fully paid.</li>
                 <li><strong>Automatic Milk Payout Deduction:</strong> The member expressly authorizes the Cooperative Treasurer and Bookkeeper to automatically deduct scheduled loan amortizations from the member's bi-monthly milk payouts every <strong>15th and 30th of the month</strong> (or agreed payment schedule).</li>
                 <li><strong>Credit Committee &amp; Board Governance:</strong> This loan is governed by the lending policies approved by the Board of Directors and reviewed by the Credit Committee (<em>Felicidad Quiminiano, Rosalia F. Cabatian, Ruperto T. Panaligan</em>).</li>
               </ol>
@@ -6892,7 +7077,7 @@
               <div class="sig-box">
                 <div class="sig-line">Felicidad Quiminiano / Edna F. Manalo</div>
                 <div class="sig-role">Credit Committee Chairperson / Cooperative Treasurer</div>
-                <div class="sig-role">Palcon Dairy Multi-Purpose Cooperative</div>
+                <div class="sig-role">Palcon Dairy Multipurpose Cooperative</div>
               </div>
             </div>
 
@@ -7191,7 +7376,7 @@
       const textBody = [
         `Dear ${memberName} (${memberCode}),`,
         ``,
-        `Your ${app.loan_type} request (${app.reference_code}) has been ${newStatus.toUpperCase()} by Palcon Dairy Multi-Purpose Cooperative.`,
+        `Your ${app.loan_type} request (${app.reference_code}) has been ${newStatus.toUpperCase()} by Palcon Dairy Multipurpose Cooperative.`,
         ``,
         `--- FINANCIAL BREAKDOWN & TERMS ---`,
         `Principal Amount: ${loanMoney(calc.principal)}`,
@@ -7210,7 +7395,7 @@
         `You may download your official Approved Loan Disclosure & Agreement PDF anytime inside your Member Portal.`,
         ``,
         `Warm regards,`,
-        `Palcon Dairy Multi-Purpose Cooperative`,
+        `Palcon Dairy Multipurpose Cooperative`,
         `Brgy. Concepcion Palasan, Sariaya, Quezon`
       ].join('\n');
 
