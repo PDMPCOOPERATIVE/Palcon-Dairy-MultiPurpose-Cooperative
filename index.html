@@ -2257,9 +2257,34 @@
     <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
 
       <!-- Search Input -->
-      <div class="relative flex-1">
-        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input type="text" id="store-search-input" onkeyup="filterStoreItems()" placeholder="Search feeds, equipment, basic goods, vet supplies..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition">
+      <div class="flex items-center gap-2 flex-1">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="store-search-input"
+            oninput="filterStoreItems()"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); filterStoreItems(); }"
+            placeholder="Search feeds, equipment, basic goods, vet supplies..."
+            class="w-full pl-10 pr-9 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0BA652]/30 focus:border-[#0BA652] transition"
+          >
+          <button
+            type="button"
+            id="store-search-clear"
+            onclick="document.getElementById('store-search-input').value = ''; filterStoreItems();"
+            title="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold px-1.5 py-0.5 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+        <button
+          type="button"
+          onclick="filterStoreItems()"
+          class="bg-[#0BA652] hover:bg-[#098f46] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl whitespace-nowrap transition cursor-pointer shadow-xs"
+        >
+          Search
+        </button>
       </div>
 
       <!-- Category Filter Pills -->
@@ -2964,7 +2989,14 @@
     };
 
     window.filterStoreItems = function () {
-      const query = (document.getElementById("store-search-input")?.value || "").trim().toLowerCase();
+      const inputEl = document.getElementById("store-search-input");
+      const clearBtn = document.getElementById("store-search-clear");
+      const query = (inputEl?.value || "").trim().toLowerCase();
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", query.length === 0);
+      }
+
       const filtered = allStoreProducts.filter((item) => {
         const cat = String(item.category || "").toUpperCase();
         const matchesCat = activeStoreCategory === "ALL" || cat === activeStoreCategory;
