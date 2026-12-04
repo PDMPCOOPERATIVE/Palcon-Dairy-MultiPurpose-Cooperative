@@ -6254,17 +6254,13 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
             ? new Date(order.created_at).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
             : '--';
           const itemsList = Array.isArray(order.items)
-            ? order.items.map(i => `${escapeHtml(i.name)} (x${i.qty})`).join(', ')
+            ? order.items.map(i => `${escapeHtml(i.name)} (x${i.qty ?? i.quantity ?? 1})`).join(', ')
             : 'Store Items';
           const payLabel = order.payment_method === 'milk_payout_deduction'
             ? 'Milk Payout Deduction'
             : 'Cash on Pickup';
           const status = normalizeStoreOrderStatus(order.status);
           const badgeCls = getStoreOrderBadgeClass(status);
-          const orderIdentifier = escapeHtml(String(order.id ?? order.order_ref ?? ''));
-          const statusOptionsHtml = STORE_ORDER_STATUSES.map(opt =>
-            `<option value="${escapeHtml(opt)}" ${opt === status ? 'selected' : ''}>${escapeHtml(opt)}</option>`
-          ).join('');
           return `
             <tr>
               <td class="py-3 px-4 font-bold text-brand-900">${escapeHtml(order.order_ref || '--')}</td>
@@ -6273,12 +6269,7 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
               <td class="py-3 px-4 text-xs">${escapeHtml(payLabel)}</td>
               <td class="py-3 px-4 font-bold text-[#0BA652]">${formatPHP(order.total_amount || 0)}</td>
               <td class="py-3 px-4">
-                <div class="flex items-center gap-2">
-                  <span class="${badgeCls} text-xs px-2.5 py-1 rounded-full font-bold whitespace-nowrap">${escapeHtml(status)}</span>
-                  <select aria-label="Update Order Status" onchange="updateStoreOrderStatus('${orderIdentifier}', '${escapeHtml(order.order_ref || '')}', this.value)" class="rounded-lg border border-brand-200 bg-white px-2 py-1 text-[11px] font-bold text-brand-900 focus:outline-none focus:border-[#0BA652] cursor-pointer">
-                    ${statusOptionsHtml}
-                  </select>
-                </div>
+                <span class="${badgeCls} text-xs px-2.5 py-1 rounded-full font-bold whitespace-nowrap">${escapeHtml(status)}</span>
               </td>
             </tr>
           `;
