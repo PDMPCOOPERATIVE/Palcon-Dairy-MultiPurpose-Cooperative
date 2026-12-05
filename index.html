@@ -8930,7 +8930,6 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     });
   
     // 11. Awards Moving Banner Strip & Lightbox Viewer
-    const coopAwardsGallery = [{"title": "2017\u20132018 Regional Gawad Saka: Outstanding Small Farmers' Organization", "issuer": "Department of Agriculture \u2014 RFO IV-A (2018)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "2018 Provincial Gawad Saka: Outstanding Small Farmer/Fisherfolk Organization", "issuer": "Province of Quezon \u2014 Office of the Provincial Veterinarian (2018)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Top 10 Performing Shared Service Facilities (SSF) in Quezon Province", "issuer": "Department of Trade and Industry (DTI-Quezon) (2022)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "One of the Oldest Dairy Organizations in Southern Luzon Area", "issuer": "National Dairy Authority \u2014 Southern Luzon Department (2023)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Certificate of Appreciation \u2014 Brigada Eskwela Support", "issuer": "Concepcion Ibaba Elementary School, Sariaya, Quezon (2013)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Gawad Dairy 2019 \u2014 Highest Dairy Cattle & Milk Production in the Philippines", "issuer": "National Dairy Authority (NDA) (2019)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Natatanging Kooperatiba sa Bayan ng Sariaya, Quezon", "issuer": "Office of the Municipal Mayor, Sariaya, Quezon (2018)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}, {"title": "Natatanging Kooperatiba sa Pagatasan (Outstanding Dairy Cooperative)", "issuer": "National Dairy Authority (NDA) \u2014 15th Dairy Congress (2012)", "src": "https://placehold.co/400x300/0BA652/ffffff?text=Award+Image"}];
     let currentAwardIdx = 0;
 
     function toggleAwardsMarquee() {
@@ -8947,14 +8946,23 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     }
 
     function openAwardLightbox(idx) {
-      currentAwardIdx = (idx + coopAwardsGallery.length) % coopAwardsGallery.length;
-      const item = coopAwardsGallery[currentAwardIdx];
+      const cards = document.querySelectorAll('#awards-marquee-track .award-banner-card');
+      const totalUnique = 8;
+      currentAwardIdx = ((idx % totalUnique) + totalUnique) % totalUnique;
+
+      const card = cards[currentAwardIdx];
       const modal = document.getElementById('award-lightbox-modal');
-      if (!item || !modal) return;
-      document.getElementById('award-lightbox-title').innerText = item.title;
-      document.getElementById('award-lightbox-issuer').innerText = item.issuer;
-      document.getElementById('award-lightbox-img').src = item.src;
-      document.getElementById('award-lightbox-counter').innerText = `${currentAwardIdx + 1} / ${coopAwardsGallery.length}`;
+      if (!card || !modal) return;
+
+      const cardImg = card.querySelector('img');
+      const cardTitle = card.querySelector('h4');
+      const cardIssuer = card.querySelector('p');
+
+      document.getElementById('award-lightbox-title').innerText = cardTitle ? cardTitle.innerText.trim() : '';
+      document.getElementById('award-lightbox-issuer').innerText = cardIssuer ? cardIssuer.innerText.trim() : '';
+      document.getElementById('award-lightbox-img').src = cardImg ? (cardImg.currentSrc || cardImg.src) : '';
+      document.getElementById('award-lightbox-counter').innerText = `${currentAwardIdx + 1} / ${totalUnique}`;
+
       modal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
       if (window.lucide) lucide.createIcons();
@@ -9038,7 +9046,6 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     if (document.querySelectorAll('.youth-hero-slide').length > 1) {
       youthFadeInterval = setInterval(() => renderYouthSlide(youthCurrentSlide + 1), 4000);
     }
-
     function togglePasswordVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
       if (!input) return;
