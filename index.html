@@ -8346,15 +8346,15 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
 
     function createSuccessStoryCardHtml(story) {
       const rating = Math.min(5, Math.max(1, Number(story.rating) || 5));
-      const badge = escapeHtml(story.badge_text || 'Active Member');
-      const quote = escapeHtml(story.story_text || '');
+      const badge = escapeHtml(story.badge_text || story.badge_label || 'Active Member');
+      const quote = escapeHtml(story.story_text || story.story_quote || '');
       const metricLabel = escapeHtml(story.metric_label || 'Cooperative Rating');
-      const metricValue = escapeHtml(story.metric_value || `${rating}.0 / 5.0 ★`);
-      const memberName = escapeHtml(story.member_name || 'Cooperative Member');
-      const memberRole = escapeHtml(story.member_role || 'Dairy Farmer | PDMPC Member');
+      const metricValue = escapeHtml(story.metric_value || story.highlight_metric || `${rating}.0 / 5.0 ★`);
+      const memberName = escapeHtml(story.member_name || story.author_name || 'Cooperative Member');
+      const memberRole = escapeHtml(story.member_role || story.location_or_role || 'Dairy Farmer | PDMPC Member');
       const initials = memberName.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase() || 'PD';
       const fallbackAvatar = `https://placehold.co/100x100/0BA652/ffffff?text=${encodeURIComponent(initials)}`;
-      const avatarSrc = escapeHtml(story.avatar_url || fallbackAvatar);
+      const avatarSrc = escapeHtml(story.avatar_url || story.photo_url || fallbackAvatar);
 
       return `
         <div class="dynamic-story-card bg-[#f0f7f2] rounded-3xl p-6 sm:p-8 border border-brand-200 shadow-xs hover:shadow-md transition flex flex-col justify-between relative group">
