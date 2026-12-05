@@ -4240,7 +4240,7 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
 
 
   <!-- AWARD LIGHTBOX MODAL -->
-<div id="award-lightbox" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeAwardLightbox()">
+<div id="award-lightbox-modal" class="fixed inset-0 z-[9999] hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeAwardLightbox()">
   <div class="relative bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-brand-200" onclick="event.stopPropagation()">
     <button type="button" onclick="closeAwardLightbox()" aria-label="Close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-brand-900/80 text-white hover:bg-brand-900 flex items-center justify-center font-bold text-lg cursor-pointer">
       &times;
@@ -4248,9 +4248,16 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
     <div class="bg-brand-50/50 p-4 sm:p-6 flex items-center justify-center max-h-[70vh]">
       <img id="award-lightbox-img" src="" alt="Award Preview" class="max-h-[65vh] w-auto object-contain rounded-xl">
     </div>
-    <div class="p-5 sm:p-6 bg-white border-t border-brand-100">
-      <h4 id="award-lightbox-title" class="font-extrabold text-brand-900 text-base sm:text-lg"></h4>
-      <p id="award-lightbox-issuer" class="text-xs sm:text-sm text-gray-500 mt-1"></p>
+    <div class="p-5 sm:p-6 bg-white border-t border-brand-100 flex items-center justify-between gap-4">
+      <div>
+        <h4 id="award-lightbox-title" class="font-extrabold text-brand-900 text-base sm:text-lg"></h4>
+        <p id="award-lightbox-issuer" class="text-xs sm:text-sm text-gray-500 mt-1"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="stepAwardLightbox(-1)" aria-label="Previous Award" class="w-9 h-9 rounded-full border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-900 font-bold flex items-center justify-center cursor-pointer">&larr;</button>
+        <span id="award-lightbox-counter" class="text-xs font-bold text-gray-500 px-1">1 / 8</span>
+        <button type="button" onclick="stepAwardLightbox(1)" aria-label="Next Award" class="w-9 h-9 rounded-full border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-900 font-bold flex items-center justify-center cursor-pointer">&rarr;</button>
+      </div>
     </div>
   </div>
 </div>
