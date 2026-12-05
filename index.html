@@ -8515,17 +8515,25 @@ True to its agricultural roots, Palcon Dairy Multipurpose Cooperative serves as 
       }
 
       const storyRef = 'STORY-' + Date.now();
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(currentUser.dbId || ''));
+
       const storyRecord = {
         story_ref: storyRef,
-        member_id: currentUser.dbId || null,
+        member_id: isUuid ? currentUser.dbId : null,
         member_code: currentUser.memberCode,
+        author_name: currentUser.name,
         member_name: currentUser.name,
+        location_or_role: memberRole,
         member_role: memberRole,
+        badge_label: badgeText,
         badge_text: badgeText,
+        highlight_metric: metricValue,
         metric_label: metricLabel,
         metric_value: metricValue,
         rating: rating,
+        story_quote: storyText,
         story_text: storyText,
+        photo_url: currentUser.avatarUrl || '',
         avatar_url: currentUser.avatarUrl || '',
         is_published: isPublished,
         created_at: new Date().toISOString()
